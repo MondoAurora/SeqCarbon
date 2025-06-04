@@ -10,9 +10,9 @@
         <jar destfile="${dir.jarfile}/SeqCarbonPoC.jar">
             <manifest>
                 <attribute name="Main-Class" value="org.eclipse.jdt.internal.jarinjarloader.JarRsrcLoader"/>
-                <attribute name="Rsrc-Main-Class" value="eco.earth21.seqcarbon.poc01.SCMain"/>
+                <attribute name="Rsrc-Main-Class" value="eco.earth21.dust.Dust"/>
                 <attribute name="Class-Path" value="."/>
-                <attribute name="Rsrc-Class-Path" value="./ jetty-http-9.3.7.v20160115.jar jetty-io-9.3.7.v20160115.jar jetty-security-9.3.7.v20160115.jar jetty-server-9.3.7.v20160115.jar jetty-servlet-9.3.7.v20160115.jar jetty-util-9.3.7.v20160115.jar jetty-webapp-9.3.7.v20160115.jar servlet-api-3.1.jar"/>
+                <attribute name="Rsrc-Class-Path" value="./ jetty-http-9.3.7.v20160115.jar jetty-io-9.3.7.v20160115.jar jetty-security-9.3.7.v20160115.jar jetty-server-9.3.7.v20160115.jar jetty-servlet-9.3.7.v20160115.jar jetty-util-9.3.7.v20160115.jar jetty-webapp-9.3.7.v20160115.jar servlet-api-3.1.jar json-simple-1.1.1.jar mvel2-2.4.15.Final.jar"/>
             </manifest>
             <zipfileset src="jar-in-jar-loader.zip"/>
             <fileset dir="${dir.jarfile}/bin"/>
@@ -24,6 +24,8 @@
             <zipfileset dir="${dir.jarfile}/lib/jetty" includes="jetty-util-9.3.7.v20160115.jar"/>
             <zipfileset dir="${dir.jarfile}/lib/jetty" includes="jetty-webapp-9.3.7.v20160115.jar"/>
             <zipfileset dir="${dir.jarfile}/lib/servlet" includes="servlet-api-3.1.jar"/>
+	          <zipfileset dir="${dir.jarfile}/lib/json" includes="json-simple-1.1.1.jar"/>
+	          <zipfileset dir="${dir.jarfile}/lib/expr" includes="mvel2-2.4.15.Final.jar"/>
         </jar>
     </target>
 </project>

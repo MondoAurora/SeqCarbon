@@ -1,0 +1,24 @@
+{
+	"meta": {
+		"author": "seqcarbon.earth21.eco",
+		"id": "core"
+	},
+	"entities": {
+		"SeqCarbon": {
+			"users": {
+				"lkedves": {
+					"name": "Lorand Kedves",
+					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
+					"email": "kedves.lorand@ga.sze.hu",
+					"roles": [
+						"admin"
+					]
+				}
+			},
+			"roles": [
+				"admin"
+			]
+		},
+		"last": {}
+	}
+}

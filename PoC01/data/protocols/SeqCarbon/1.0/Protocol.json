@@ -1,0 +1,44 @@
+{
+	"meta": {
+		"author": "seqcarbon.earth21.eco",
+		"id": "core"
+	},
+	"attributes": {
+		"userEntity": {
+			"type": "reference",
+			"refType": "Entity"
+		},
+		"userName": {
+			"type": "string"
+		},
+		"userPassword": {
+			"type": "string"
+		},
+		"last": {}
+	},
+	"types": {
+		"Login": {
+			"attributes": [
+				{
+					"id": "userEntity",
+					"flags": [
+						"mandatory"
+					]
+				},
+				{
+					"id": "userName",
+					"flags": [
+						"mandatory"
+					]
+				},
+				{
+					"id": "userPassword",
+					"flags": [
+						"mandatory", "password"
+					]
+				}
+			]
+		},
+		"last": {}
+	}
+}

@@ -1,0 +1,148 @@
+package eco.earth21.dust;
+
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+
+public interface DustConsts {
+
+	public enum EventLevel {
+		Exception, Error, Warning, Info, Trace, Debug, Context
+	};
+
+	enum MindCollType {
+		One, Set, Arr, Map
+	};
+
+	enum MindAccess {
+		Check, Peek, Get(true), Set(true), Insert(true), Delete, Reset;
+
+		public final boolean creator;
+
+		private MindAccess() {
+			creator = false;
+		}
+
+		private MindAccess(boolean c) {
+			creator = c;
+		}
+	};
+
+	enum MindStatus {
+		Waiting, Processing, Reject(true, false), Pass, Read, ReadAccept, Accept(true, true), Error(true, false);
+
+		public final boolean done;
+		public final boolean ok;
+
+		private MindStatus() {
+			this(false, true);
+		}
+
+		private MindStatus(boolean done, boolean ok) {
+			this.done = done;
+			this.ok = ok;
+		}
+	};
+
+	String XDC_command = "command";
+	String XDC_target = "target";
+	String XDC_DISPATCH = "dispatch";
+	String XDC_PREFIX = "prefix";
+	String XDC_agents = "agents";
+	String XDC_init = "init";
+
+	String XDC_path = "path";
+	String XDC_meta = "meta";
+	String XDC_type = "type";
+	String XDC_attributes = "attributes";
+	
+
+	String XDC_devFlags = "devFlags";
+	String XDC_devFlags_test = "test";
+
+	String XDC_CMD_GEN_SAVE = "save";
+	String XDC_CMD_GEN_LOAD = "load";
+	String XDC_CMD_GEN_REFRESH = "refresh";
+	String XDC_CMD_GEN_STOP = "stop";
+	String XDC_CMD_GEN_info = "info";
+	String XDC_CMD_GEN_DELETE = "delete";
+	String XDC_CMD_GEN_TEST01 = "test01";
+	String XDC_CMD_GEN_TEST02 = "test02";
+
+	public abstract class GenAgent {
+		private Map<String, Object> config;
+
+		protected Map<String, Object> getConfig() {
+			return config;
+		}
+		
+		public boolean chkDevFlags(String flag) {
+			return Dust.access(MindAccess.Check, flag, config, XDC_devFlags);
+		}
+
+
+		MindStatus agentInitProt(Map<String, Object> params) throws Exception {
+			this.config = params;
+			return agentInit(params);
+		}
+
+		protected MindStatus agentInit(Map<String, Object> params) throws Exception {
+			return MindStatus.Pass;
+		}
+
+		public MindStatus agentBegin(Map<String, Object> params) throws Exception {
+			return MindStatus.Pass;
+		}
+
+		public abstract MindStatus agentProcess(Map<String, Object> params) throws Exception;
+
+		public MindStatus agentEnd(Map<String, Object> params) throws Exception {
+			return MindStatus.Pass;
+		}
+
+		protected MindStatus agentRelease(Map<String, Object> params) throws Exception {
+			return MindStatus.Pass;
+		}
+
+		MindStatus agentReleaseProt(Map<String, Object> params) throws Exception {
+			return agentRelease(params);
+		}
+
+	}
+
+	String XDC_SEP_FILE = "_";
+	String XDC_SEP_PATH = ".";
+	String XDC_SEP_ID = ":";
+	String XDC_SEP_ITEMID = "#";
+
+	String XDC_CHARSET_UTF8 = StandardCharsets.UTF_8.name();// "UTF-8";
+	String XDC_FMT_TIMESTAMP = "yyyy-MM-dd'T'HH_mm_ss";
+	String XDC_FMT_DATE = "yyyy-MM-dd";
+
+	String XDC_FEXT_ZIP = ".zip";
+	String XDC_FEXT_LOG = ".log";
+	String XDC_FEXT_JSON = ".json";
+	String XDC_FEXT_CSV = ".csv";
+	String XDC_FEXT_XML = ".xml";
+	String XDC_FEXT_XHTML = ".xhtml";
+	String XDC_FEXT_HTML = ".html";
+	String XDC_FEXT_XBRL = ".xbrl";
+	String XDC_FEXT_SCHEMA = ".xsd";
+
+	String XDC_URL_PSEP = "://";
+	String XDC_URL_UP = "../";
+	String XDC_URL_HERE = "./";
+	String XDC_PATH_UP = ".." + File.separator;
+
+	String XDC_FNAME_CONFIG = "DustConfig.json";
+
+	String XDC_CFGTOKEN_env = "env";
+
+	String XDC_CFGTOKEN_javaClass = "javaClass";
+
+	String XDC_FLAG_ADMIN = "admin";
+
+	int KEY_ADD = -1;
+	int KEY_SIZE = -2;
+
+}

@@ -1,0 +1,60 @@
+{
+	"initTest": [
+		"expr"
+	],
+	"init": [
+		"auth", "expr", "portal"
+	],
+	"agents": {
+		"portal": {
+			"javaClass": "eco.earth21.dust.utils.net.httpsrv.DustHttpServerJetty",
+			"port": 8080,
+			"dispatch": [
+				{
+					"prefix": "admin",
+					"target": "portal"
+				},
+				{
+					"prefix": "login",
+					"target": "auth",
+					"targetStream": "targetStream",
+					"payloadName": "item"
+				}
+			]
+		},
+		"auth": {
+			"javaClass": "eco.earth21.dust.utils.aaa.DustAaaAgent",
+			"salt": "lRePwJR8WQSgFBVudfmCyw==",
+			"credAtt": "userPassword",
+			"roleAtt": "roles",
+			"template": "expr",
+			"devFlags": [
+					"test"
+			]
+		},
+		"expr": {
+			"javaClass": "eco.earth21.dust.utils.expr.DustExprMvelAgent",
+			"targetStream": "targetStream",
+			"path": "data/protocols/SeqCarbon/1.0/templates/PropertyEditor.mvel.html",
+			"meta": {
+				"seqcarbon" : "data/protocols/SeqCarbon/1.0/Protocol.json"
+			},
+			"type": "seqcarbon:types/Login",
+			"attributes": "seqcarbon:attributes",
+			"target": "/login",
+			"devFlags": [
+					"test"
+			]
+		},
+		"seqCarbon": {
+			"javaClass": "com.xbrldock.poc.meta.XbrlDockMetaManager",
+			"entities": "data/entities/entityCatalog.json",
+			"protocolRoot": "data/protocols",
+			"protocols": [
+				{
+					"seqcarbon": "SeqCarbon/1.0"
+				}
+			]
+		}
+	}
+}
