@@ -1,0 +1,64 @@
+{
+	"type": "seqcarbon:entityType:processor",
+	"id": "LabMerchant:Entity:0",
+	"nextId": "3",
+	"extId": {
+		"hmrc": "201"
+	},
+	"site": "LabMerchant:Site:1",
+	"activeItems": [
+		{
+			"id": "LabMerchant:Site:1",
+			"address": "123 Merchant Street, Smallville, AA11 2BB"
+		},
+		{
+			"id": "LabMerchant:Site:2",
+			"address": "456 Merchant Street, Smallville, AA11 2BB"
+		},
+		{
+			"type": "seqcarbon:assetType:silo",
+			"site": "LabMerchant:Site:2",
+			"id": "LabMerchant:Asset:3"
+		},
+		{
+			"type": "seqcarbon:assetType:silo",
+			"site": "LabMerchant:Site:2",
+			"id": "LabMerchant:Asset:4"
+		},
+		{
+			"type": "seqcarbon:productType:crop",
+			"facility": "LabMerchant:Asset:3",
+			"amount": {
+				"value": 90.72,
+				"unit": "ton"
+			},
+			"payload": {
+				"crop": "Spring Barley",
+				"variety": "Maris otter"
+			},
+			"id": "LabMerchant:Product:5"
+		},
+		{
+			"type": "seqcarbon:jobType:buy",
+			"target": "LabMerchant:Product:5",
+			"payload": {
+				"incoming": "LabFarm1:Product:"
+			},
+			"id": "LabMerchant:Job:6"
+		},
+		{
+			"type": "seqcarbon:productType:crop",
+			"facility": "LabMerchant:Asset:3",
+			"amount": {
+				"value": 30,
+				"unit": "ton"
+			},
+			"payload": {
+				"crop": "Spring Barley",
+				"variety": "Maris otter"
+			},
+			"id": "LabMerchant:Product:"
+		},
+		{}
+	]
+}

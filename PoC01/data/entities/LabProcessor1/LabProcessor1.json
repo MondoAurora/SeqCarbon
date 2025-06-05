@@ -1,0 +1,20 @@
+{
+	"type": "seqcarbon:entityType:processor",
+	"id": "LabProcessor1:Entity:0",
+	"nextId": "3",
+	"extId": {
+		"hmrc": "301"
+	},
+	"site": "LabProcessor1:Site:1",
+	"activeItems": [
+		{
+			"id": "LabProcessor1:Site:1",
+			"address": "123 Main Street, Smallville, AA11 2BB"
+		},
+		{
+			"id": "LabProcessor1:Site:2",
+			"address": "456 Main Street, Smallville, AA11 2BB"
+		},
+		{}
+	]
+}

@@ -1,0 +1,26 @@
+{
+	"type": "seqcarbon:entityType:processor",
+	"id": "LabFarm1:Entity:0",
+	"name": "Great Farm",
+	"nextId": "3",
+	"extId": {
+		"hmrc": "101"
+	},
+	"site": "LabFarm1:Site:1",
+	"activeItems": [
+		{
+			"id": "LabFarm1:Site:1",
+			"address": "Great Farm, Holkham"
+		},
+		{
+			"id": "LabFarm1:Parcel:2",
+			"name": "Great Farm 1",
+			"area": {
+				"value": 11.2,
+				"unit": "ha"
+			},
+			"site": "LabFarm1:Site:1"
+		},
+		{}
+	]
+}
