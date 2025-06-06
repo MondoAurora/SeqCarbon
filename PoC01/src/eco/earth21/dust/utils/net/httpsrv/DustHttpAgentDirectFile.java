@@ -16,7 +16,7 @@ import hu.sze.milab.dust.net.DustNetUtils;
 import hu.sze.milab.dust.stream.DustStreamConsts;
 import hu.sze.milab.dust.utils.DustUtils;
 
-public class DustHttpAgentDirectFile implements DustNetConsts, DustStreamConsts, DustConsts.MindAgent {
+public class DustHttpAgentDirectFile implements DustNetConsts, DustStreamConsts, SeqCarbonConsts.MindAgent {
 
 	@Override
 	public MindStatus agentExecAction(MindAction action) throws Exception {

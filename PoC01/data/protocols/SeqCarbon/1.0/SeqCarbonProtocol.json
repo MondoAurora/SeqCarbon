@@ -1,49 +1,61 @@
 {
 	"meta": {
 		"author": "seqcarbon.earth21.eco",
-		"id": "core"
+		"type": "Protocol",
+		"version": "1.0"
 	},
-	"units": {
-		"area" : ["ha"],
-		"volume" : ["l", "m3"],
-		"weight" : ["kg", "ton"]
-	},
-	"attributes": {
-		"userEntity": {
-			"type": "reference",
-			"refType": "Entity"
-		},
-		"userName": {
-			"type": "string"
-		},
-		"userPassword": {
-			"type": "string"
-		},
-		"last": {}
-	},
-	"types": {
-		"Login": {
-			"attributes": [
-				{
-					"id": "userEntity",
-					"flags": [
-						"mandatory"
-					]
-				},
-				{
-					"id": "userName",
-					"flags": [
-						"mandatory"
-					]
-				},
-				{
-					"id": "userPassword",
-					"flags": [
-						"mandatory", "password"
-					]
-				}
+	"data": {
+		"units": {
+			"area": [
+				"ha"
+			],
+			"volume": [
+				"l",
+				"m3"
+			],
+			"weight": [
+				"kg",
+				"ton"
 			]
 		},
-		"last": {}
+		"attributes": {
+			"userEntity": {
+				"type": "reference",
+				"refType": "Entity"
+			},
+			"userName": {
+				"type": "string"
+			},
+			"userPassword": {
+				"type": "string"
+			},
+			"last": {}
+		},
+		"types": {
+			"Login": {
+				"attributes": [
+					{
+						"id": "userEntity",
+						"flags": [
+							"mandatory"
+						]
+					},
+					{
+						"id": "userName",
+						"flags": [
+							"mandatory"
+						]
+					},
+					{
+						"id": "userPassword",
+						"flags": [
+							"mandatory",
+							"password"
+						]
+					}
+				]
+			},
+			"last": {}
+		}
 	}
 }

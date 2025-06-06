@@ -1,1 +1,9 @@
-{}
+{
+	"meta": {
+		"author": "seqcarbon.earth21.eco",
+		"type": "Entity",
+		"version": "1.0"
+	},
+	"data": {
+	}
+}

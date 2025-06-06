@@ -1,0 +1,20 @@
+package eco.earth21.seqcarbon.poc01;
+
+import eco.earth21.dust.DustConsts;
+import eco.earth21.dust.utils.net.DustNetConsts;
+import eco.earth21.dust.utils.stream.DustStreamConsts;
+
+public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamConsts {
+	
+	String SQC_FN_ENTITYCATALOG = "entityCatalog.json";
+	
+	String SQC_CFGTYPE_ENTITYCATALOG = "EntityCatalog";
+	String SQC_CFGTYPE_ENTITY = "Entity";
+	String SQC_CFGTYPE_PROTOCOL = "Protocol";
+	
+	String SQC_CFG_entities = "entities";
+	String CFG_protocolRoot = "protocolRoot";
+	String CFG_protocols = "protocols";
+	
+	String SQC_activeItems = "activeItems";
+}

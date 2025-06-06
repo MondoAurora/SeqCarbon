@@ -1,9 +1,12 @@
 {
-	"initTest": [
-		"expr"
+	"initx": [
+		"seqCarbon", "portal"
 	],
 	"init": [
-		"auth", "expr", "portal"
+		"seqCarbon",
+		"auth",
+		"expr",
+		"portal"
 	],
 	"agents": {
 		"portal": {
@@ -13,6 +16,12 @@
 				{
 					"prefix": "admin",
 					"target": "portal"
+				},
+				{
+					"prefix": "data",
+					"target": "seqCarbon"
+					"targetStream": "targetStream",
+					"payloadName": "item"
 				},
 				{
 					"prefix": "login",
@@ -29,7 +38,7 @@
 			"roleAtt": "roles",
 			"template": "expr",
 			"devFlags": [
-					"test"
+				"test"
 			]
 		},
 		"expr": {
@@ -37,24 +46,22 @@
 			"targetStream": "targetStream",
 			"path": "data/protocols/SeqCarbon/1.0/templates/PropertyEditor.mvel.html",
 			"meta": {
-				"seqcarbon" : "data/protocols/SeqCarbon/1.0/Protocol.json"
+				"seqcarbon": "data/protocols/SeqCarbon/1.0/Protocol.json"
 			},
 			"type": "seqcarbon:types/Login",
 			"attributes": "seqcarbon:attributes",
 			"target": "/login",
 			"devFlags": [
-					"test"
+				"test"
 			]
 		},
 		"seqCarbon": {
-			"javaClass": "com.xbrldock.poc.meta.XbrlDockMetaManager",
-			"entities": "data/entities/entityCatalog.json",
+			"javaClass": "eco.earth21.seqcarbon.poc01.SeqCarbonAgent",
+			"entities": "data/entities",
 			"protocolRoot": "data/protocols",
-			"protocols": [
-				{
-					"seqcarbon": "SeqCarbon/1.0"
-				}
-			]
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			}
 		}
 	}
 }

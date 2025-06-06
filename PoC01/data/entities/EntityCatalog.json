@@ -1,15 +1,16 @@
 {
 	"meta": {
 		"author": "seqcarbon.earth21.eco",
-		"id": "core"
+		"type": "EntityCatalog",
+		"version": "1.0"
 	},
-	"entities": {
+	"data": {
 		"SeqCarbon": {
 			"users": {
-				"lkedves": {
-					"name": "Lorand Kedves",
+				"test": {
+					"name": "Test SeqCarbon User",
 					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
-					"email": "kedves.lorand@ga.sze.hu",
+					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
 					]
@@ -21,10 +22,10 @@
 		},
 		"LabProcessor1": {
 			"users": {
-				"lkedves": {
-					"name": "Lorand Kedves",
+				"test": {
+					"name": "Test LabProcessor1 User",
 					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
-					"email": "kedves.lorand@ga.sze.hu",
+					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
 					]
@@ -36,10 +37,10 @@
 		},
 		"LabProcessor2": {
 			"users": {
-				"lkedves": {
-					"name": "Lorand Kedves",
+				"test": {
+					"name": "Test LabProcessor2 User",
 					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
-					"email": "kedves.lorand@ga.sze.hu",
+					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
 					]
@@ -51,10 +52,10 @@
 		},
 		"LabMerchant": {
 			"users": {
-				"lkedves": {
-					"name": "Lorand Kedves",
+				"test": {
+					"name": "Test LabMerchant User",
 					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
-					"email": "kedves.lorand@ga.sze.hu",
+					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
 					]
@@ -66,10 +67,10 @@
 		},
 		"LabFarm1": {
 			"users": {
-				"lkedves": {
-					"name": "Lorand Kedves",
+				"test": {
+					"name": "Test LabFarm1 User",
 					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
-					"email": "kedves.lorand@ga.sze.hu",
+					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
 					]
@@ -81,10 +82,10 @@
 		},
 		"LabFarm2": {
 			"users": {
-				"lkedves": {
-					"name": "Lorand Kedves",
+				"test": {
+					"name": "Test LabFarm2 User",
 					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
-					"email": "kedves.lorand@ga.sze.hu",
+					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
 					]
@@ -96,10 +97,10 @@
 		},
 		"LabFarm3": {
 			"users": {
-				"lkedves": {
-					"name": "Lorand Kedves",
+				"test": {
+					"name": "Test LabFarm3 User",
 					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
-					"email": "kedves.lorand@ga.sze.hu",
+					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
 					]
@@ -111,10 +112,10 @@
 		},
 		"LabFarm4": {
 			"users": {
-				"lkedves": {
-					"name": "Lorand Kedves",
+				"test": {
+					"name": "Test LabFarm4 User",
 					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
-					"email": "kedves.lorand@ga.sze.hu",
+					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
 					]
@@ -123,7 +124,6 @@
 			"roles": [
 				"admin"
 			]
-		},
-		"last": {}
+		}
 	}
 }

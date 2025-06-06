@@ -19,7 +19,7 @@ import hu.sze.milab.dust.net.DustNetConsts;
 import hu.sze.milab.dust.stream.DustStreamUtils;
 import hu.sze.milab.dust.stream.json.DustStreamJsonConsts;
 
-public class DustHttpAgentJsonApi implements DustStreamJsonConsts, DustNetConsts, DustMetaConsts, DustConsts.MindAgent {
+public class DustHttpAgentJsonApi implements DustStreamJsonConsts, DustNetConsts, DustMetaConsts, SeqCarbonConsts.MindAgent {
 	
 	private static final DustStreamUtils.TempFileFactory TTF = new DustStreamUtils.TempFileFactory("jsonOutQueue");
 	

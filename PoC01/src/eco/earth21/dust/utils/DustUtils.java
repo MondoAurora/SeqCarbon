@@ -139,7 +139,7 @@ public class DustUtils implements DustUtilsConsts {
 
 	public static MindCollType getCollType(Object coll) {
 		MindCollType ret = (null == coll) ? MindCollType.One
-				: (coll instanceof ArrayList) ? MindCollType.Arr : (coll instanceof Map) ? MindCollType.Map : (coll instanceof Set) ? MindCollType.Set : null;
+				: (coll instanceof ArrayList) ? MindCollType.Arr : (coll instanceof Map) ? MindCollType.Map : (coll instanceof Set) ? MindCollType.Set : MindCollType.One;
 
 		return ret;
 	}
@@ -284,6 +284,10 @@ public class DustUtils implements DustUtilsConsts {
 			target.add(o);
 			return true;
 		}
+	}
+
+	public static <RetType> RetType safeGet(RetType[] arr, RetType def, int idx) {
+		return ((null != arr) && ( 0 <= idx) && (idx < arr.length)) ? arr[idx] : def;
 	}
 
 }

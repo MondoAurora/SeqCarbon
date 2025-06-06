@@ -3,24 +3,33 @@ package eco.earth21.dust.utils.stream;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
 
 import org.json.simple.JSONValue;
 import org.json.simple.parser.JSONParser;
 
+import eco.earth21.dust.Dust;
+
 @SuppressWarnings("unchecked")
 public class DustStreamJson implements DustStreamConsts {
 
-	public static <RetType> RetType readJson(String fileName) throws Exception {
-		return readJson(new File(fileName));
+	public static <RetType> RetType readJson(String fileName, Object... path) throws Exception {
+		return readJson(new File(fileName), path);
 	}
 
-	public static <RetType> RetType readJson(File f) throws Exception {
+	public static <RetType> RetType readJson(File f, Object... path) throws Exception {
 		Object ret = null;
 
 		if (f.isFile()) {
 			try (FileReader r = new FileReader(f)) {
 				JSONParser p = new JSONParser();
 				ret = p.parse(r);
+
+				if (0 < path.length) {
+					ret = Dust.access(MindAccess.Peek, null, ret, path);
+				}
 			}
 		}
 
@@ -31,10 +40,20 @@ public class DustStreamJson implements DustStreamConsts {
 		writeJson(new File(fileName), ob);
 	}
 
+	public static void writeJson(OutputStream os, Object ob) throws Exception {
+		try (Writer w = new OutputStreamWriter(os)) {
+			writeJson(w, ob);
+		}
+	}
+
 	public static void writeJson(File f, Object ob) throws Exception {
 		try (FileWriter w = new FileWriter(f)) {
-			JSONValue.writeJSONString(ob, w);
+			writeJson(w, ob);
 		}
+	}
+
+	public static void writeJson(Writer w, Object ob) throws Exception {
+		JSONValue.writeJSONString(ob, w);
 	}
 
 }

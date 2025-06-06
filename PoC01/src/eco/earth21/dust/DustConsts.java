@@ -51,8 +51,10 @@ public interface DustConsts {
 	String XDC_agents = "agents";
 	String XDC_init = "init";
 
+	String XDC_id = "id";
 	String XDC_path = "path";
 	String XDC_meta = "meta";
+	String XDC_data = "data";
 	String XDC_type = "type";
 	String XDC_attributes = "attributes";
 	
@@ -60,6 +62,8 @@ public interface DustConsts {
 	String XDC_devFlags = "devFlags";
 	String XDC_devFlags_test = "test";
 
+	String XDC_CMD_GEN_list = "list";
+	String XDC_CMD_GEN_get = "get";
 	String XDC_CMD_GEN_SAVE = "save";
 	String XDC_CMD_GEN_LOAD = "load";
 	String XDC_CMD_GEN_REFRESH = "refresh";

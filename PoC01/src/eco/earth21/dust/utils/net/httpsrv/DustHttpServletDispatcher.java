@@ -38,11 +38,14 @@ class DustHttpServletDispatcher extends HttpServlet implements DustNetConsts, Du
 
 		try {
 			Object target = null;
+			String cmd = null;
+
 			for (Object agent : agents) {
 				String p = Dust.access( MindAccess.Peek, "@@@", agent, XDC_PREFIX);
 
 				if ( pathInfo.startsWith(p) ) {
 					target = agent;
+					cmd = pathInfo.substring(p.length()+1);
 					break;
 				}
 			}
@@ -53,7 +56,6 @@ class DustHttpServletDispatcher extends HttpServlet implements DustNetConsts, Du
 			}
 
 			GenAgent agent = Dust.getAgent( Dust.access( MindAccess.Peek, "@@@", target, XDC_target));
-			String cmd = DustUtils.getPostfix(pathInfo, "/");
 
 			Map<String, Object> call = new TreeMap<String, Object>();
 
