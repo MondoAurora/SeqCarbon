@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+	<div style="width:400px; margin:0 auto; padding: 5px;">
+		<table>
+			@foreach{att : Ctx.getAttIDs()} 
+			<tr>
+				<td>@{Ctx.getAttLabel(att)}</td>
+				<td>@{Ctx.getValueText(att)}</td>
+			</tr>			  
+			@end{}
+		</table>
+	</div>
+
+</body>
+</html>

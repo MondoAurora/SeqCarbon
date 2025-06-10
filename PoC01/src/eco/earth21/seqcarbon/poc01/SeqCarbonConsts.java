@@ -15,6 +15,9 @@ public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamCo
 	String SQC_CFG_entities = "entities";
 	String CFG_protocolRoot = "protocolRoot";
 	String CFG_protocols = "protocols";
+	String CFG_mainProtocol = "mainProtocol";
+	String CFG_templates = "templates";
+	String CFG_propertySheet = "propertySheet";
 	
 	String SQC_activeItems = "activeItems";
 }

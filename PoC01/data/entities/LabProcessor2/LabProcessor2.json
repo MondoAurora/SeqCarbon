@@ -4,24 +4,23 @@
 		"type": "Entity",
 		"version": "1.0"
 	},
-	"data": {
-		"type": "seqcarbon:entityType:processor",
-		"id": "LabProcessor2:Entity:0",
-		"nextId": "3",
-		"extId": {
-			"hmrc": "302"
+	"data": [
+		{
+			"entityType": "Processor",
+			"nextId": "3",
+			"extId": {
+				"hmrc": "302"
+			},
+			"site": "LabProcessor2:Site:2",
+			"id": "LabProcessor2:Entity:0"
 		},
-		"site": "LabProcessor2:Site:2",
-		"activeItems": [
-			{
-				"id": "LabProcessor2:Site:1",
-				"address": "123 Proc2 Street, Smallville, AA11 2BB"
-			},
-			{
-				"id": "LabProcessor2:Site:2",
-				"address": "456 Proc2 Street, Smallville, AA11 2BB"
-			},
-			{}
-		]
-	}
+		{
+			"id": "LabProcessor2:Site:1",
+			"address": "123 Proc2 Street, Smallville, AA11 2BB"
+		},
+		{
+			"id": "LabProcessor2:Site:2",
+			"address": "456 Proc2 Street, Smallville, AA11 2BB"
+		}
+	]
 }

@@ -1,6 +1,7 @@
 {
 	"initx": [
-		"seqCarbon", "portal"
+		"seqCarbon",
+		"portal"
 	],
 	"init": [
 		"seqCarbon",
@@ -19,7 +20,7 @@
 				},
 				{
 					"prefix": "data",
-					"target": "seqCarbon"
+					"target": "seqCarbon",
 					"targetStream": "targetStream",
 					"payloadName": "item"
 				},
@@ -61,6 +62,10 @@
 			"protocolRoot": "data/protocols",
 			"protocols": {
 				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"mainProtocol": "seqcarbon",
+			"templates": {
+				"propertySheet": "seqcarbon:PropertySheet.mvel.html"
 			}
 		}
 	}

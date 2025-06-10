@@ -33,40 +33,6 @@ public class DustHttpServerJetty extends DustConsts.GenAgent implements DustNetC
 
 	Set<String> ownPrefixes = new HashSet<>();
 
-//	@Override
-//	public MindStatus agentExecAction(MindAction action) throws Exception {
-//		switch ( action ) {
-//		case Begin:
-//			break;
-//		case End:
-//			break;
-//		case Init:
-//			init();
-//			break;
-//		case Process:
-//			Commands cmd = Commands.info;
-//
-//			String str = Dust.access(MindContext.LocalCtx, MindAccess.Peek, null, NET_ATT_SRVCALL_PATHINFO);
-//			if ( !DustUtils.isEmpty(str) ) {
-//				try {
-//					String sc = DustUtils.getPostfix(str, "/");
-//					cmd = Commands.valueOf(sc);
-//				} catch (Exception e) {
-////					DustException.swallow(e);
-//				}
-//			}
-//
-//			process(cmd);
-//
-//			break;
-//		case Release:
-//			release();
-//			break;
-//		}
-//
-//		return MindStatus.Accept;
-//	}
-
 	@Override
 	public MindStatus agentInit(Map<String, Object> params) throws Exception {
 		if (null == jetty) {

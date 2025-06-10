@@ -6,6 +6,7 @@ import java.util.Map;
 
 import eco.earth21.dust.Dust;
 import eco.earth21.dust.DustException;
+import eco.earth21.dust.utils.DustUtils;
 import eco.earth21.dust.utils.stream.DustStreamJson;
 
 public class SeqCarbonUtils implements SeqCarbonConsts {
@@ -19,6 +20,43 @@ public class SeqCarbonUtils implements SeqCarbonConsts {
 			DustException.wrap(null, "invalid meta type in configuration", f.getCanonicalPath(), meta, "Expected", type);
 		}
 		
-		return Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, full, XDC_data);
+		return Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, full, XDC_data);
 	}
+	
+	public static String camel2Label(String str) {
+		if (DustUtils.isEmpty(str)) {
+			return "";
+		}
+
+		StringBuilder sb = new StringBuilder();
+		boolean upBefore = true;
+		boolean toUpper = true;
+
+		for (int i = 0; i < str.length(); ++i) {
+			char c = str.charAt(i);
+
+			if (Character.isUpperCase(c)) {
+				if (!upBefore) {
+					sb.append(" ");
+					upBefore = true;
+				}
+			} else if (c == '_') {
+				sb.append("::");
+				toUpper = true;
+				continue;
+			} else {
+				upBefore = false;
+			}
+
+			if (toUpper) {
+				c = Character.toUpperCase(c);
+				toUpper = false;
+			}
+
+			sb.append(c);
+		}
+
+		return sb.toString();
+	}
+
 }

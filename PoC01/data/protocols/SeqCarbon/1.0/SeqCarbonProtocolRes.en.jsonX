@@ -1,0 +1,344 @@
+{
+	"meta": {
+		"author": "seqcarbon.earth21.eco",
+		"type": "Protocol",
+		"version": "1.0"
+	},
+	"data": {
+		"labels": {
+			"ha": "hectare",
+			"l": "litre",
+			"m3": "cubic meter",
+			"kg": "kilogram",
+			"ton": "mteric ton"
+			"userEntity": "Entity",
+			"userAccount": "User ID",
+			"userPassword": "password",
+			"id": {
+				"type": "string"
+			},
+			"name": {
+				"type": "string"
+			},
+			"unit": {
+				"type": "string"
+			},
+			"value": {
+				"type": "real"
+			},
+			"address": {
+				"type": "string"
+			},
+			"entityType": {
+				"type": "select",
+				"options": [
+					"Farm",
+					"Merchant",
+					"Processor"
+				]
+			},
+			"nextId": {
+				"type": "int"
+			},
+			"extId": {
+				"type": "map",
+				"mapValue": "string"
+			},
+			"site": {
+				"type": "reference",
+				"refType": "Site"
+			},
+			"productType": {
+				"type": "select",
+				"options": [
+					"Crop"
+				]
+			},
+			"startJob": {
+				"type": "reference",
+				"refType": "Job"
+			},
+			"endJob": {
+				"type": "reference",
+				"refType": "Job"
+			},
+			"amount": {
+				"type": "include",
+				"refType": "Measurement"
+			},
+			"crop": {
+				"type": "string"
+			},
+			"variety": {
+				"type": "string"
+			},
+			"jobType": {
+				"type": "select",
+				"options": [
+					"Buy",
+					"Split",
+					"Merge",
+					"Sell"
+				]
+			},
+			"incoming": {
+				"type": "reference",
+				"collType": "arr"
+			},
+			"outgoing": {
+				"type": "reference",
+				"collType": "arr"
+			},
+			"date": {
+				"type": "date"
+			},
+			"assetType": {
+				"type": "select",
+				"options": [
+					[
+						"Facility",
+						[
+							"Silo",
+							"Warehouse",
+							"Drier"
+						]
+					],
+					[
+						"Vehicle",
+						[
+							"Tractor",
+							"Truck",
+							"Combine"
+						]
+					],
+					[
+						"Equipment",
+						[
+							"Plough",
+							"Seeder",
+							"Sprayer",
+							"Spreader"
+						]
+					]
+				]
+			},
+			"materialType": {
+				"type": "select",
+				"options": [
+					"Fertiliser",
+					"Pesticide",
+					"Seed",
+					"Byproduct",
+					"Water"
+				]
+			},
+			"job": {
+				"type": "reference",
+				"refType": "Job"
+			},
+			"asset": {
+				"type": "reference",
+				"refType": "Asset"
+			},
+			"facility": {
+				"type": "reference",
+				"refType": "Asset",
+				"level": 2,
+				"filter": [
+					"Facility"
+				]
+			},
+			"protocol": {
+				"type": "string"
+			},
+			"indicatorType": {
+				"type": "select",
+				"options": [
+					"CO2",
+					"N2O",
+					"CH4"
+				]
+			},
+			"indicators": {
+				"type": "map",
+				"mapKey": "indicatorType",
+				"mapValue": "amount"
+			},
+			"geolocation": {
+				"type": "json"
+			},
+			"payload": {
+				"type": "json"
+			},
+			"Login": {
+				"attributes": [
+					{
+						"id": "userEntity",
+						"flags": [
+							"mandatory"
+						]
+					},
+					{
+						"id": "userAccount",
+						"flags": [
+							"mandatory"
+						]
+					},
+					{
+						"id": "userPassword",
+						"flags": [
+							"mandatory",
+							"password"
+						]
+					}
+				]
+			},
+			"Measurement": {
+				"attributes": [
+					{
+						"id": "unit"
+					},
+					{
+						"id": "value"
+					}
+				]
+			},
+			"Entity": {
+				"payload": "entityType",
+				"attributes": [
+					{
+						"id": "name"
+					},
+					{
+						"id": "entityType"
+					},
+					{
+						"id": "extId"
+					},
+					{
+						"id": "site"
+					},
+					{
+						"id": "nextId",
+						"flags": [
+							"hidden"
+						]
+					}
+				]
+			},
+			"Site": {
+				"attributes": [
+					{
+						"id": "address"
+					}
+				]
+			},
+			"Parcel": {
+				"attributes": [
+					{
+						"id": "site"
+					},
+					{
+						"id": "geolocation"
+					}
+				]
+			},
+			"Asset": {
+				"payload": "assetType",
+				"attributes": [
+					{
+						"id": "site"
+					},
+					{
+						"id": "assetType",
+						"level": 1
+					},
+					{
+						"id": "assetType",
+						"level": 2
+					}
+				]
+			},
+			"StockMaterial": {
+				"payload": "materialType",
+				"attributes": [
+					{
+						"id": "site"
+					},
+					{
+						"id": "materialType"
+					},
+					{
+						"id": "amount"
+					}
+				]
+			},
+			"Job": {
+				"payload": "jobType",
+				"attributes": [
+					{
+						"id": "date"
+					},
+					{
+						"id": "jobType"
+					},
+					{
+						"id": "target"
+					}
+				]
+			},
+			"JobAsset": {
+				"attributes": [
+					{
+						"id": "job"
+					},
+					{
+						"id": "asset"
+					}
+				]
+			},
+			"JobMaterial": {
+				"attributes": [
+					{
+						"id": "job"
+					},
+					{
+						"id": "materialType"
+					},
+					{
+						"id": "amount"
+					}
+				]
+			},
+			"Product": {
+				"attributes": [
+					{
+						"id": "startJob"
+					},
+					{
+						"id": "endJob"
+					},
+					{
+						"id": "facility"
+					},
+					{
+						"id": "amount"
+					}
+				]
+			},
+			"Footprint": {
+				"attributes": [
+					{
+						"id": "target"
+					},
+					{
+						"id": "protocol"
+					},
+					{
+						"id": "indicators"
+					}
+				]
+			}
+		}
+	}
+}

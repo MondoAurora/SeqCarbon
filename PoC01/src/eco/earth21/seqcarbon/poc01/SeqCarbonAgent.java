@@ -2,7 +2,6 @@ package eco.earth21.seqcarbon.poc01;
 
 import java.io.File;
 import java.io.OutputStream;
-import java.net.http.HttpResponse;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -11,23 +10,28 @@ import java.util.TreeMap;
 
 import javax.servlet.http.HttpServletResponse;
 
+import org.mvel2.templates.CompiledTemplate;
+import org.mvel2.templates.TemplateCompiler;
+import org.mvel2.templates.TemplateRuntime;
+
 import eco.earth21.dust.Dust;
 import eco.earth21.dust.DustConsts.GenAgent;
-import eco.earth21.dust.DustConsts.MindAccess;
 import eco.earth21.dust.DustException;
 import eco.earth21.dust.utils.DustUtils;
 import eco.earth21.dust.utils.DustUtilsFile;
 import eco.earth21.dust.utils.DustUtilsFile.FileProcessor;
 import eco.earth21.dust.utils.stream.DustStreamJson;
 
-@SuppressWarnings("unchecked")
+//@SuppressWarnings("unchecked")
 public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 	File dirEntities;
-	Map<String, Object> entityCatalog;
-	Map<String, Map<String, Object>> entities;
+	Map<String, Map<String, Object>> entityCatalog;
+	Map<String, Collection<Map<String, Object>>> entityItems;
 
 	Map<String, Map<String, Object>> protocols;
+	Map<String, Object> mainProtocol;
+	Map<String, CompiledTemplate> templates;
 
 	@Override
 	protected MindStatus agentInit(Map<String, Object> params) throws Exception {
@@ -38,39 +42,42 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		dirEntities = new File(str);
 
 		entityCatalog = SeqCarbonUtils.readJson(new File(dirEntities, SQC_FN_ENTITYCATALOG), SQC_CFGTYPE_ENTITYCATALOG);
-		entityCatalog = new TreeMap<String, Object>(entityCatalog);
-		
-		entities = new TreeMap<>();
-		for (String eid : entityCatalog.keySet() ) {
+		entityCatalog = new TreeMap<>(entityCatalog);
+
+		entityItems = new TreeMap<>();
+		for (Map.Entry<String, Map<String, Object>> ee : entityCatalog.entrySet()) {
+			String eid = ee.getKey();
 			readEntity(eid);
+			ee.getValue().put("id", eid + ":Entity:0");
 		}
 
 		Map<String, String> ap = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, params, CFG_protocols);
 		Map<String, String> activeProtocols = new TreeMap<String, String>();
-		for ( Map.Entry<String, String> ape : ap.entrySet() ) {
+		for (Map.Entry<String, String> ape : ap.entrySet()) {
 			activeProtocols.put(ape.getValue(), ape.getKey());
 		}
 
 		str = Dust.access(MindAccess.Peek, ".", params, CFG_protocolRoot);
 		File dirProtocols = new File(str);
 		int ppl = dirProtocols.getCanonicalPath().length();
-		
+
 		protocols = new TreeMap<>();
-		
+
 		DustUtilsFile.FileProcessor protLoader = new FileProcessor() {
-			
+
 			@Override
 			public boolean processFile(File f) {
 				try {
 					Map<String, Object> pDef = SeqCarbonUtils.readJson(f, SQC_CFGTYPE_PROTOCOL);
 
-					String p = f.getCanonicalPath().substring(ppl+1);
+					String p = f.getCanonicalPath().substring(ppl + 1);
 					p = DustUtils.cutPostfix(p, "/");
 
 					protocols.put(p, pDef);
-					
+					pDef.put(XDC_path, p);
+
 					String apName = activeProtocols.get(p);
-					if ( null != apName ) {
+					if (null != apName) {
 						protocols.put(apName, pDef);
 					}
 				} catch (Throwable e) {
@@ -79,48 +86,98 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 				return true;
 			}
 		};
-		
+
 		DustUtilsFile.procRecursive(dirProtocols, protLoader, new DustUtilsFile.ExtFilter(XDC_FEXT_JSON));
+		
+		str = Dust.access(MindAccess.Peek, "", params, CFG_mainProtocol);
+		mainProtocol = protocols.get(str);
+		
+		Map<String, String> t = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, params, CFG_templates);
+		templates = new TreeMap<>();
+		
+		for (  Map.Entry<String, String> te : t.entrySet()) {
+			String tkey = te.getKey();
+			String[] tName = te.getValue().split(XDC_SEP_ID);
+			Map<String, Object> pDef = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, protocols, tName[0]);
+			
+			File f = new File(dirProtocols, DustUtils.sbAppend(null, File.separator, false, pDef.get(XDC_path), CFG_templates, tName[1]).toString());
+			CompiledTemplate compiled = TemplateCompiler.compileTemplate(f);
+			
+			templates.put(tkey, compiled);
+		}
 
 		return MindStatus.Accept;
 	}
 
 	public void readEntity(String eid) throws Exception {
 		File f = new File(dirEntities, eid + File.separatorChar + eid + XDC_FEXT_JSON);
-		
-		if ( f.isFile() ) {
-			entities.put(eid, SeqCarbonUtils.readJson(f, SQC_CFGTYPE_ENTITY));
+
+		if (f.isFile()) {
+			entityItems.put(eid, SeqCarbonUtils.readJson(f, SQC_CFGTYPE_ENTITY));
 		}
 	}
 
 	@Override
 	public MindStatus agentProcess(Map<String, Object> params) throws Exception {
-		String[] cmd = ((String)Dust.access(MindAccess.Peek, "", params, XDC_command)).split("/");
-		
-		Map<String, Object> entity = entities.get(cmd[1]);
-		Collection<Map<String, Object>> items = (Collection<Map<String, Object>>) entity.get(SQC_activeItems);
-		
+		String c = (String) Dust.access(MindAccess.Peek, "", params, XDC_command);
+		String[] cmd = c.split("/");
+
+//		Map<String, Object> entity = (cmd.length > 1) ? entities.get(cmd[1]) : null;
+		Collection<Map<String, Object>> items = (cmd.length > 1) ? entityItems.get(cmd[1]) : entityCatalog.values();
+
 		Collection<Map<String, Object>> match = new ArrayList<>();
-		
+		Map<String, Object> item = null;
+
 		String type = DustUtils.safeGet(cmd, null, 2);
-		
-		switch ( cmd[0] ) {
+		String eid = (cmd.length > 3) ? c.substring(c.indexOf("/") + 1).replace('/', ':') : null;
+
+		switch (cmd[0]) {
 		case XDC_CMD_GEN_list:
-			for ( Map<String, Object> i : items ) {
+			for (Map<String, Object> i : items) {
 				String id = (String) i.get(XDC_id);
-				
+
 				if (!DustUtils.isEmpty(id)) {
-					if ( ( null == type ) || DustUtils.isEqual(type, id.split(XDC_SEP_ID)[1]) ) {
+					if (null != eid) {
+						if (DustUtils.isEqual(eid, id)) {
+							match.add(i);
+						}
+					} else if ((null == type) || DustUtils.isEqual(type, id.split(XDC_SEP_ID)[1])) {
 						match.add(i);
 					}
 				}
 			}
 			break;
+		case XDC_CMD_GEN_get:
+			for (Map<String, Object> i : items) {
+				String id = (String) i.get(XDC_id);
+
+				if (DustUtils.isEqual(id, eid)) {
+					item = i;
+					break;
+				}
+			}
+
+			break;
 		}
-		
-		if ( !match.isEmpty() ) {
-			OutputStream os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
+
+		if (null != item) {
+			CompiledTemplate compiled = templates.get(CFG_propertySheet);
+			Map<String, Object> vars = new TreeMap<>();
 			
+			SeqCarbonMvelCtx ctx = new SeqCarbonMvelCtx(mainProtocol);
+			ctx.setSingleItem(item);
+			
+			vars.put("Ctx", ctx);
+			
+			OutputStream os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
+			((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_UTF8_HTML);
+
+			TemplateRuntime.execute(compiled, (Map<String, Object>) vars, os);
+
+
+		} else if (!match.isEmpty()) {
+			OutputStream os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
+
 			((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_JSON);
 			DustStreamJson.writeJson(os, match);
 		}
