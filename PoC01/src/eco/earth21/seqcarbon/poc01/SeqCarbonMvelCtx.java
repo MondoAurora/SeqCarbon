@@ -3,7 +3,9 @@ package eco.earth21.seqcarbon.poc01;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 import eco.earth21.dust.Dust;
 import eco.earth21.dust.utils.DustUtils;
@@ -11,56 +13,112 @@ import eco.earth21.dust.utils.DustUtils;
 @SuppressWarnings("unchecked")
 public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 
+	SeqCarbonAgent seqCarbon;
 	Object protocol;
+
 	Object item;
+	String itemId;
+	String itemType;
+	Map<String, Collection<Map<String, Object>>> refItems = new TreeMap<>();
 
-	public SeqCarbonMvelCtx(Object protocol) {
-		this.protocol = protocol;
-
+	public SeqCarbonMvelCtx(SeqCarbonAgent seqCarbon) {
+		this.seqCarbon = seqCarbon;
+		this.protocol = seqCarbon.mainProtocol;
 	}
 
-	public void setSingleItem(Object item) {
+	public void setSingleItem(Object item, Collection<Map<String, Object>> allItems) {
 		this.item = item;
+
+		refItems.clear();
+		itemId = Dust.access(MindAccess.Peek, "", item, XDC_id);
+		itemType = SeqCarbonUtils.getTypeFromId(itemId);
+		
+		for (Map<String, Object> i : allItems) {
+			if (item != i) {
+				if (DustUtils.isEqual("Entity",  itemType) || DustUtils.findRec(itemId, i) ) {
+					DustUtils.safeGet(refItems, SeqCarbonUtils.getType(i), ARRAY_CREATOR).add(i);
+				}
+			}
+		}
+	}
+	
+	public Collection<String> getRefTypes() {
+		return refItems.keySet();
 	}
 
-	public Collection<String> getAttIDs() {
-		ArrayList<String> ret = new ArrayList<String>();
+	public Collection<Map<String, Object>> getRefItems(String type) {
+		return refItems.get(type);
+	}
 
-		String id = Dust.access(MindAccess.Peek, "", item, XDC_id);
+	public Collection<Map<String, Object>> getAtts() {
+		return getAtts(itemType);
+	}
 
-		Collection<Map<String, Object>> aDefs = Dust.access(MindAccess.Peek, "", protocol, "types", id.split(XDC_SEP_ID)[1], "attributes");
+	public Collection<Map<String, Object>> getAtts(String iType) {
+		ArrayList<Map<String, Object>> ret = new ArrayList<Map<String, Object>>();
+
+		Collection<Map<String, Object>> aDefs = Dust.access(MindAccess.Peek, "", protocol, "types", iType, "attributes");
 
 		for (Map<String, Object> ad : aDefs) {
-			String aid = (String) ad.get(XDC_id);
-			ret.add(aid);
+			ret.add(ad);
 		}
 
 		Object payload = Dust.access(MindAccess.Peek, null, item, "payload");
 
 		if (null != payload) {
-			String plid = Dust.access(MindAccess.Peek, "", protocol, "types", id.split(XDC_SEP_ID)[1], "payload");
-			String pl = Dust.access(MindAccess.Peek, null, item, plid);
+			String plid = Dust.access(MindAccess.Peek, "", protocol, "types", iType, "payload");
+			String[] pls = ((String) Dust.access(MindAccess.Peek, "", item, plid)).split("/");
 
-			ret.add("-- " + pl + " --");
+			for (String pl : pls) {
+				aDefs = Dust.access(MindAccess.Peek, null, protocol, "types", pl, "attributes");
 
-			aDefs = Dust.access(MindAccess.Peek, "", protocol, "types", pl, "attributes");
-			for (Map<String, Object> ad : aDefs) {
-				String aid = (String) ad.get(XDC_id);
-				ret.add(aid);
+				if (null != aDefs) {
+					Map<String, Object> m = new HashMap<>();
+					m.put(XDC_id, "-- " + pl + " --");
+					ret.add(m);
+
+					for (Map<String, Object> ad : aDefs) {
+						ret.add(ad);
+					}
+				}
 			}
 		}
 
 		return ret;
 	}
 
-	public String getAttLabel(String attId) {
-		return SeqCarbonUtils.camel2Label(attId);
+	public String getItemHead() {
+		return getItemHead(item);
 	}
 
-	public String getValueText(String attId) {
-		Object ret = Dust.access(MindAccess.Peek, null, item, attId);
+	public String getItemHead(Object i) {
+		Map<String, Object> aDef = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, protocol, "attributes", XDC_id);
+		aDef.put(XDC_id, XDC_id);
+
+		return getValueText(i, aDef);
+	}
+
+	public String getAttLabel(Map<String, Object> attDef) {
+		String ret = SeqCarbonUtils.camel2Label((String) attDef.get(XDC_id));
+
+		long level = Dust.access(MindAccess.Peek, 0L, attDef, "level");
+		if (0 < level) {
+			ret = ret + " [" + level + "]";
+		}
+
+		return ret;
+	}
+
+	public String getValueText(Map<String, Object> attDef) {
+		return getValueText(item, attDef);
+	}
+
+	public String getValueText(Object i, Map<String, Object> attDef) {
+		String attId = (String) attDef.get(XDC_id);
+
+		Object ret = Dust.access(MindAccess.Peek, null, i, attId);
 		if (null == ret) {
-			ret = Dust.access(MindAccess.Peek, null, item, "payload", attId);
+			ret = Dust.access(MindAccess.Peek, null, i, "payload", attId);
 		}
 
 		if (null != ret) {
@@ -75,6 +133,11 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 					ret = DustUtils.sbAppend(sb, "\n", true, "</ol>").toString();
 				} else {
 					ret = "<a href=\"/data/get/" + ((String) ret).replace(XDC_SEP_ID, "/") + "\">" + ret + "</a>";
+				}
+			} else {
+				long level = Dust.access(MindAccess.Peek, 0L, attDef, "level");
+				if (0 < level) {
+					ret = ((String) ret).split("/")[(int) level - 1];
 				}
 			}
 		}

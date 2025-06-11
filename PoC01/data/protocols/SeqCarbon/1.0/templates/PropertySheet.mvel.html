@@ -1,17 +1,59 @@
 <!DOCTYPE html>
 <html>
+	<style>
+		table {
+		  border:1px solid black;
+		}
+		th, td {
+			border:1px solid black;
+			padding: 5px;
+		}
+	</style>
 <body>
 
 	<div style="width:400px; margin:0 auto; padding: 5px;">
 		<table>
-			@foreach{att : Ctx.getAttIDs()} 
 			<tr>
-				<td>@{Ctx.getAttLabel(att)}</td>
-				<td>@{Ctx.getValueText(att)}</td>
+			  <th colspan=2>@{Ctx.getItemHead()}</th>
+			</tr>
+
+			@foreach{attDef : Ctx.getAtts()} 
+			<tr>
+				<th >@{Ctx.getAttLabel(attDef)}</th>
+				<td >@{Ctx.getValueText(attDef)}</td>
 			</tr>			  
 			@end{}
 		</table>
 	</div>
+
+		
+	@foreach{refType : Ctx.getRefTypes()} 
+		@code{ typeAtts = Ctx.getAtts(refType) }
+		<hr/>
+
+		<table>
+			<tr>
+			  <th colspan=@{typeAtts.size() + 1}>@{refType}</th>
+			</tr>
+	
+			<tr>
+				<th>Item</th>
+				@foreach{attDef : typeAtts} 
+					<th >@{Ctx.getAttLabel(attDef)}</th>
+				@end{}
+			</tr>			  
+			
+			@foreach{refItem : Ctx.getRefItems(refType)} 
+				<tr>
+					<td>@{Ctx.getItemHead(refItem)}</td>
+					@foreach{attDef : typeAtts}
+						<td >@{Ctx.getValueText(refItem, attDef)}</td>
+					@end{}
+				</tr>		
+			@end{}	  
+		</table>
+	@end{}
+
 
 </body>
 </html>

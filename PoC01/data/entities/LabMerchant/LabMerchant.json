@@ -23,12 +23,12 @@
 			"address": "456 Merchant Street, Smallville, AA11 2BB"
 		},
 		{
-			"type": "seqcarbon:assetType:silo",
+			"assetType": "Facility/Silo",
 			"site": "LabMerchant:Site:2",
 			"id": "LabMerchant:Asset:3"
 		},
 		{
-			"type": "seqcarbon:assetType:silo",
+			"assetType": "Facility/Silo",
 			"site": "LabMerchant:Site:2",
 			"id": "LabMerchant:Asset:4"
 		},
@@ -50,8 +50,16 @@
 			"jobType": "Buy",
 			"target": "LabMerchant:Product:5",
 			"date": "2025-03-06T06:45:12Z",
+			"consumption": {
+				"Diesel": {
+					"value": 95,
+					"unit": "l"
+				}
+			},
 			"payload": {
-				"incoming": "LabFarm1:Product:100"
+				"from": [
+					"LabFarm1:Product:100"
+				]
 			},
 			"id": "LabMerchant:Job:6"
 		},
@@ -60,7 +68,7 @@
 			"target": "LabMerchant:Product:5",
 			"date": "2025-03-06T06:50:12Z",
 			"payload": {
-				"outgoing": [
+				"to": [
 					"LabMerchant:Product:8",
 					"LabMerchant:Product:9"
 				],
@@ -118,8 +126,16 @@
 			"jobType": "Buy",
 			"target": "LabMerchant:Product:10",
 			"date": "2025-03-10T06:45:12Z",
+			"consumption": {
+				"Diesel": {
+					"value": 75,
+					"unit": "l"
+				}
+			},
 			"payload": {
-				"incoming": "LabFarm1:Product:102"
+				"from": [
+					"LabFarm1:Product:102"
+				]
 			},
 			"id": "LabMerchant:Job:11"
 		},
@@ -128,7 +144,7 @@
 			"target": "LabMerchant:Product:13",
 			"date": "2025-03-10T06:50:12Z",
 			"payload": {
-				"incoming": [
+				"from": [
 					"LabMerchant:Product:9",
 					"LabMerchant:Product:10"
 				]
@@ -155,7 +171,7 @@
 			"target": "LabMerchant:Product:13",
 			"date": "2025-04-06T06:45:12Z",
 			"payload": {
-				"outgoing": [
+				"to": [
 					"LabMerchant:Product:15",
 					"LabMerchant:Product:16"
 				]
@@ -178,10 +194,11 @@
 		},
 		{
 			"productType": "Crop",
+			"storeFacility": "LabMerchant:Asset:17",
 			"startJob": "LabMerchant:Job:14",
-			"endJob": "LabMerchant:Job:17",
+			"endJob": "LabMerchant:Job:23",
 			"amount": {
-				"value": 15,
+				"value": 14.5,
 				"unit": "ton"
 			},
 			"payload": {
@@ -191,15 +208,166 @@
 			"id": "LabMerchant:Product:16"
 		},
 		{
+			"assetType": "Facility/Drier",
+			"site": "LabMerchant:Site:1",
+			"id": "LabMerchant:Asset:17"
+		},
+		{
+			"assetType": "Vehicle/Truck",
+			"site": "LabMerchant:Site:2",
+			"payload": {
+				"fuelType": "Diesel"
+			},
+			"id": "LabMerchant:Asset:18"
+		},
+		{
+			"jobType": "Transport",
+			"target": "LabMerchant:Product:16",
+			"date": "2025-04-06T06:50:12Z",
+			"consumption": {
+				"Diesel": {
+					"value": 45,
+					"unit": "l"
+				}
+			},
+			"payload": {
+				"to": [
+					"LabMerchant:Asset:17"
+				]
+			},
+			"id": "LabMerchant:Job:19"
+		},
+		{
+			"job": "LabMerchant:Job:19",
+			"asset": "LabMerchant:Asset:18",
+			"id": "LabMerchant:JobAsset:20"
+		},
+		{
+			"jobType": "Drying",
+			"target": "LabMerchant:Product:16",
+			"date": "2025-04-06T07:00:00Z",
+			"duration": "P2H30M",
+			"consumption": {
+				"Electricity": {
+					"value": 450,
+					"unit": "kWh"
+				}
+			},
+			"payload": {
+				"difference": {
+					"value": -0.5,
+					"unit": "ton"
+				}
+			},
+			"id": "LabMerchant:Job:21"
+		},
+		{
+			"job": "LabMerchant:Job:21",
+			"asset": "LabMerchant:Asset:17",
+			"id": "LabMerchant:JobAsset:22"
+		},
+		{
 			"jobType": "Sell",
-			"target": "LabMerchant:Product:13",
+			"target": "LabMerchant:Product:16",
 			"date": "2025-04-06T06:50:12Z",
 			"payload": {
-				"outgoing": [
+				"to": [
 					"LabProcessor1:Product:100"
 				]
 			},
-			"id": "LabMerchant:Job:17"
+			"id": "LabMerchant:Job:23"
+		},
+		{
+			"target": "LabMerchant:Product:5",
+			"date": "2025-03-10T06:45:12Z",
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"indicators": {
+				"CO2": {
+					"value": 16,
+					"unit": "ton"
+				},
+				"N2O": {
+					"value": 30,
+					"unit": "ton"
+				}
+			},
+			"id": "LabMerchant:Footprint:201"
+		},
+		{
+			"target": "LabMerchant:Product:10",
+			"date": "2025-03-10T06:45:12Z",
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"indicators": {
+				"CO2": {
+					"value": 5,
+					"unit": "ton"
+				},
+				"N2O": {
+					"value": 9,
+					"unit": "ton"
+				}
+			},
+			"id": "LabMerchant:Footprint:202"
+		},
+		{
+			"target": "LabMerchant:Job:6",
+			"date": "2025-03-10T06:45:12Z",
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"indicators": {
+				"CO2": {
+					"value": 200,
+					"unit": "kg"
+				}
+			},
+			"id": "LabMerchant:Footprint:203"
+		},
+		{
+			"target": "LabMerchant:Job:11",
+			"date": "2025-03-10T06:45:12Z",
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"indicators": {
+				"CO2": {
+					"value": 160,
+					"unit": "kg"
+				}
+			},
+			"id": "LabMerchant:Footprint:204"
+		},
+		{
+			"target": "LabMerchant:Job:19",
+			"date": "2025-03-10T06:45:12Z",
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"indicators": {
+				"CO2": {
+					"value": 100,
+					"unit": "kg"
+				}
+			},
+			"id": "LabMerchant:Footprint:205"
+		},
+		{
+			"target": "LabMerchant:Job:21",
+			"date": "2025-03-10T06:45:12Z",
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"indicators": {
+				"Electricity": {
+					"value": 450,
+					"unit": "kWh"
+				}
+			},
+			"id": "LabMerchant:Footprint:206"
 		}
 	]
 }

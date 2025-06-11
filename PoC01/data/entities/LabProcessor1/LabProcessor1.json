@@ -26,7 +26,7 @@
 			"productType": "Crop",
 			"startJob": "LabProcessor1:Job:101",
 			"amount": {
-				"value": 15,
+				"value": 14.5,
 				"unit": "ton"
 			},
 			"payload": {
@@ -40,11 +40,31 @@
 			"target": "LabProcessor1:Product:100",
 			"date": "2025-04-06T06:50:12Z",
 			"payload": {
-				"incoming": [
+				"from": [
 					"LabMerchant:Product:16"
 				]
 			},
+			"consumption": {
+				"Diesel": {
+					"value": 350,
+					"unit": "l"
+				}
+			},
 			"id": "LabProcessor1:Job:101"
+		},
+		{
+			"target": "LabProcessor1:Job:101",
+			"date": "2025-03-10T06:45:12Z",
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"indicators": {
+				"CO2": {
+					"value": 750,
+					"unit": "kg"
+				}
+			},
+			"id": "LabProcessor1:Footprint:200"
 		}
 	]
 }

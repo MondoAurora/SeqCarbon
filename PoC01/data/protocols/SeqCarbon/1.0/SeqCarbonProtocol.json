@@ -9,6 +9,9 @@
 			"area": [
 				"ha"
 			],
+			"energy": [
+				"kWh"
+			],
 			"volume": [
 				"l",
 				"m3"
@@ -30,7 +33,7 @@
 				"type": "string"
 			},
 			"id": {
-				"type": "string"
+				"type": "reference"
 			},
 			"name": {
 				"type": "string"
@@ -103,16 +106,19 @@
 					"Sell"
 				]
 			},
-			"incoming": {
+			"from": {
 				"type": "reference",
 				"collType": "arr"
 			},
-			"outgoing": {
+			"to": {
 				"type": "reference",
 				"collType": "arr"
 			},
 			"date": {
 				"type": "date"
+			},
+			"duration": {
+				"type": "duration"
 			},
 			"assetType": {
 				"type": "select",
@@ -171,14 +177,29 @@
 				]
 			},
 			"protocol": {
-				"type": "string"
+				"type": "map"
+			},
+			"fuelType": {
+				"type": "select",
+				"options": [
+					"Diesel",
+					"Gas",
+					"Gasoline",
+					"Electricity"
+				]
+			},
+			"consumption": {
+				"type": "map",
+				"mapKey": "fuelType",
+				"mapValue": "amount"
 			},
 			"indicatorType": {
 				"type": "select",
 				"options": [
 					"CO2",
 					"N2O",
-					"CH4"
+					"CH4",
+					"Electricity"
 				]
 			},
 			"indicators": {
@@ -304,17 +325,37 @@
 						"id": "date"
 					},
 					{
+						"id": "duration"
+					},
+					{
 						"id": "jobType"
 					},
 					{
 						"id": "target"
+					},
+					{
+						"id": "consumption"
+					}
+				]
+			},
+			"Drying": {
+				"attributes": [
+					{
+						"id": "difference"
+					}
+				]
+			},
+			"Transport": {
+				"attributes": [
+					{
+						"id": "to"
 					}
 				]
 			},
 			"Split": {
 				"attributes": [
 					{
-						"id": "outgoing"
+						"id": "to"
 					},
 					{
 						"id": "difference"
@@ -324,21 +365,21 @@
 			"Sell": {
 				"attributes": [
 					{
-						"id": "outgoing"
+						"id": "to"
 					}
 				]
 			},
 			"Buy": {
 				"attributes": [
 					{
-						"id": "incoming"
+						"id": "from"
 					}
 				]
 			},
 			"Merge": {
 				"attributes": [
 					{
-						"id": "incoming"
+						"id": "from"
 					}
 				]
 			},
@@ -372,16 +413,16 @@
 						"id": "productType"
 					},
 					{
-						"id": "startJob"
-					},
-					{
-						"id": "endJob"
+						"id": "amount"
 					},
 					{
 						"id": "facility"
 					},
 					{
-						"id": "amount"
+						"id": "startJob"
+					},
+					{
+						"id": "endJob"
 					}
 				]
 			},
@@ -395,13 +436,23 @@
 					}
 				]
 			},
+			"Vehicle": {
+				"attributes": [
+					{
+						"id": "fuelType"
+					}
+				]
+			},
 			"Footprint": {
 				"attributes": [
 					{
 						"id": "target"
 					},
 					{
-						"id": "protocol"
+						"id": "date"
+					},
+					{
+						"id": "protocols"
 					},
 					{
 						"id": "indicators"

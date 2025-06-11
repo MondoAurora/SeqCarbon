@@ -139,11 +139,11 @@ public class DustUtils implements DustUtilsConsts {
 
 	public static MindCollType getCollType(Object coll) {
 		MindCollType ret = (null == coll) ? MindCollType.One
-				: (coll instanceof ArrayList) ? MindCollType.Arr : (coll instanceof Map) ? MindCollType.Map : (coll instanceof Set) ? MindCollType.Set : MindCollType.One;
+				: (coll instanceof ArrayList) ? MindCollType.Arr
+						: (coll instanceof Map) ? MindCollType.Map : (coll instanceof Set) ? MindCollType.Set : MindCollType.One;
 
 		return ret;
 	}
-
 
 	public static String getPostfix(String strSrc, String pfSep) {
 		if (isEmpty(strSrc)) {
@@ -287,7 +287,42 @@ public class DustUtils implements DustUtilsConsts {
 	}
 
 	public static <RetType> RetType safeGet(RetType[] arr, RetType def, int idx) {
-		return ((null != arr) && ( 0 <= idx) && (idx < arr.length)) ? arr[idx] : def;
+		return ((null != arr) && (0 <= idx) && (idx < arr.length)) ? arr[idx] : def;
+	}
+
+	public static boolean findRec(Object item, Object where) {
+		if (where instanceof Map) {
+			if (findRec(item, (Map) where)) {
+				return true;
+			}
+		} else if (where instanceof Collection) {
+			if (findRec(item, (Collection) where)) {
+				return true;
+			}
+		} else {
+			return DustUtils.isEqual(where, item);
+		}
+
+		return false;
+	}
+
+	public static boolean findRec(Object item, Collection coll) {
+		for (Object o : coll) {
+			if (findRec(item, o)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public static boolean findRec(Object item, Map map) {
+		for (Object o : map.values()) {
+			if (findRec(item, o)) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 }

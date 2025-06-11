@@ -11,6 +11,15 @@ import eco.earth21.dust.utils.stream.DustStreamJson;
 
 public class SeqCarbonUtils implements SeqCarbonConsts {
 
+	public static String getType(Object item) {
+		String id = Dust.access(MindAccess.Peek, "", item, XDC_id);
+		return id.split(XDC_SEP_ID)[1];
+	}
+
+	public static String getTypeFromId(String id) {
+		return id.split(XDC_SEP_ID)[1];
+	}
+
 	public static <RetType> RetType readJson(File f, String type, Object... path) throws Exception {
 		Map<String, Object> full = DustStreamJson.readJson(f);
 		

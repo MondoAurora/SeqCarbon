@@ -1,6 +1,7 @@
 package eco.earth21.seqcarbon.poc01;
 
 import java.io.File;
+import java.io.IOException;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -32,10 +33,18 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 	Map<String, Map<String, Object>> protocols;
 	Map<String, Object> mainProtocol;
 	Map<String, CompiledTemplate> templates;
+	Map<String, File> templateFiles;
 
 	@Override
 	protected MindStatus agentInit(Map<String, Object> params) throws Exception {
 
+		loadStore();
+
+		return MindStatus.Accept;
+	}
+
+	public void loadStore() throws Exception, IOException {
+		Map<String, Object> params = getConfig();
 		String str;
 
 		str = Dust.access(MindAccess.Peek, ".", params, SQC_CFG_entities);
@@ -93,6 +102,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		mainProtocol = protocols.get(str);
 		
 		Map<String, String> t = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, params, CFG_templates);
+		templateFiles = new TreeMap<>();
 		templates = new TreeMap<>();
 		
 		for (  Map.Entry<String, String> te : t.entrySet()) {
@@ -103,10 +113,9 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 			File f = new File(dirProtocols, DustUtils.sbAppend(null, File.separator, false, pDef.get(XDC_path), CFG_templates, tName[1]).toString());
 			CompiledTemplate compiled = TemplateCompiler.compileTemplate(f);
 			
+			templateFiles.put(tkey, f);
 			templates.put(tkey, compiled);
 		}
-
-		return MindStatus.Accept;
 	}
 
 	public void readEntity(String eid) throws Exception {
@@ -132,6 +141,9 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		String eid = (cmd.length > 3) ? c.substring(c.indexOf("/") + 1).replace('/', ':') : null;
 
 		switch (cmd[0]) {
+		case XDC_CMD_GEN_REFRESH:
+			loadStore();
+			break;
 		case XDC_CMD_GEN_list:
 			for (Map<String, Object> i : items) {
 				String id = (String) i.get(XDC_id);
@@ -161,11 +173,16 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		}
 
 		if (null != item) {
-			CompiledTemplate compiled = templates.get(CFG_propertySheet);
+			CompiledTemplate compiled;
+//			compiled = templates.get(CFG_propertySheet);
+			
+			File f = templateFiles.get(CFG_propertySheet);
+			compiled = TemplateCompiler.compileTemplate(f);
+
 			Map<String, Object> vars = new TreeMap<>();
 			
-			SeqCarbonMvelCtx ctx = new SeqCarbonMvelCtx(mainProtocol);
-			ctx.setSingleItem(item);
+			SeqCarbonMvelCtx ctx = new SeqCarbonMvelCtx(this);
+			ctx.setSingleItem(item, items);
 			
 			vars.put("Ctx", ctx);
 			

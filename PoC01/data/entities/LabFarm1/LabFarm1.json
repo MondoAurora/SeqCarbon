@@ -46,7 +46,7 @@
 			"target": "LabFarm1:Product:100",
 			"date": "2025-03-06T06:45:12Z",
 			"payload": {
-				"outgoing": [
+				"to": [
 					"LabMerchant:Product:5"
 				]
 			},
@@ -70,11 +70,47 @@
 			"target": "LabFarm1:Product:102",
 			"date": "2025-03-10T06:45:12Z",
 			"payload": {
-				"outgoing": [
+				"to": [
 					"LabMerchant:Product:10"
 				]
 			},
 			"id": "LabFarm1:Job:103"
+		},
+		{
+			"target": "LabFarm1:Product:100",
+			"date": "2025-03-10T06:45:12Z",
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"indicators": {
+				"CO2": {
+					"value": 16,
+					"unit": "ton"
+				},
+				"N2O": {
+					"value": 30,
+					"unit": "ton"
+				}
+			},
+			"id": "LabFarm1:Footprint:201"
+		},
+		{
+			"target": "LabFarm1:Product:102",
+			"date": "2025-03-10T06:45:12Z",
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"indicators": {
+				"CO2": {
+					"value": 5,
+					"unit": "ton"
+				},
+				"N2O": {
+					"value": 9,
+					"unit": "ton"
+				}
+			},
+			"id": "LabFarm1:Footprint:202"
 		}
 	]
 }
