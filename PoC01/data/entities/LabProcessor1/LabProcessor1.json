@@ -46,7 +46,7 @@
 			},
 			"consumption": {
 				"Diesel": {
-					"value": 350,
+					"value": 350.0,
 					"unit": "l"
 				}
 			},
@@ -60,7 +60,7 @@
 			},
 			"indicators": {
 				"CO2": {
-					"value": 750,
+					"value": 750.0,
 					"unit": "kg"
 				}
 			},

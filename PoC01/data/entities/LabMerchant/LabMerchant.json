@@ -52,7 +52,7 @@
 			"date": "2025-03-06T06:45:12Z",
 			"consumption": {
 				"Diesel": {
-					"value": 95,
+					"value": 95.0,
 					"unit": "l"
 				}
 			},
@@ -84,7 +84,7 @@
 			"storeFacility": "LabMerchant:Asset:3",
 			"startJob": "LabMerchant:Job:7",
 			"amount": {
-				"value": 60,
+				"value": 60.0,
 				"unit": "ton"
 			},
 			"payload": {
@@ -99,7 +99,7 @@
 			"startJob": "LabMerchant:Job:7",
 			"endJob": "LabMerchant:Job:12",
 			"amount": {
-				"value": 30,
+				"value": 30.0,
 				"unit": "ton"
 			},
 			"payload": {
@@ -113,7 +113,7 @@
 			"startJob": "LabMerchant:Job:11",
 			"endJob": "LabMerchant:Job:12",
 			"amount": {
-				"value": 20,
+				"value": 20.0,
 				"unit": "ton"
 			},
 			"payload": {
@@ -128,7 +128,7 @@
 			"date": "2025-03-10T06:45:12Z",
 			"consumption": {
 				"Diesel": {
-					"value": 75,
+					"value": 75.0,
 					"unit": "l"
 				}
 			},
@@ -157,7 +157,7 @@
 			"startJob": "LabMerchant:Job:12",
 			"endJob": "LabMerchant:Job:14",
 			"amount": {
-				"value": 50,
+				"value": 50.0,
 				"unit": "ton"
 			},
 			"payload": {
@@ -183,7 +183,7 @@
 			"storeFacility": "LabMerchant:Asset:4",
 			"startJob": "LabMerchant:Job:14",
 			"amount": {
-				"value": 35,
+				"value": 35.0,
 				"unit": "ton"
 			},
 			"payload": {
@@ -226,7 +226,7 @@
 			"date": "2025-04-06T06:50:12Z",
 			"consumption": {
 				"Diesel": {
-					"value": 45,
+					"value": 45.0,
 					"unit": "l"
 				}
 			},
@@ -238,7 +238,7 @@
 			"id": "LabMerchant:Job:19"
 		},
 		{
-			"job": "LabMerchant:Job:19",
+			"target": "LabMerchant:Job:19",
 			"asset": "LabMerchant:Asset:18",
 			"id": "LabMerchant:JobAsset:20"
 		},
@@ -249,7 +249,7 @@
 			"duration": "P2H30M",
 			"consumption": {
 				"Electricity": {
-					"value": 450,
+					"value": 450.0,
 					"unit": "kWh"
 				}
 			},
@@ -262,7 +262,7 @@
 			"id": "LabMerchant:Job:21"
 		},
 		{
-			"job": "LabMerchant:Job:21",
+			"target": "LabMerchant:Job:21",
 			"asset": "LabMerchant:Asset:17",
 			"id": "LabMerchant:JobAsset:22"
 		},
@@ -285,11 +285,11 @@
 			},
 			"indicators": {
 				"CO2": {
-					"value": 16,
+					"value": 16.0,
 					"unit": "ton"
 				},
 				"N2O": {
-					"value": 30,
+					"value": 30.0,
 					"unit": "ton"
 				}
 			},
@@ -303,11 +303,11 @@
 			},
 			"indicators": {
 				"CO2": {
-					"value": 5,
+					"value": 5.0,
 					"unit": "ton"
 				},
 				"N2O": {
-					"value": 9,
+					"value": 9.0,
 					"unit": "ton"
 				}
 			},
@@ -319,12 +319,6 @@
 			"protocols": {
 				"seqcarbon": "SeqCarbon/1.0"
 			},
-			"indicators": {
-				"CO2": {
-					"value": 200,
-					"unit": "kg"
-				}
-			},
 			"id": "LabMerchant:Footprint:203"
 		},
 		{
@@ -332,12 +326,6 @@
 			"date": "2025-03-10T06:45:12Z",
 			"protocols": {
 				"seqcarbon": "SeqCarbon/1.0"
-			},
-			"indicators": {
-				"CO2": {
-					"value": 160,
-					"unit": "kg"
-				}
 			},
 			"id": "LabMerchant:Footprint:204"
 		},
@@ -347,12 +335,6 @@
 			"protocols": {
 				"seqcarbon": "SeqCarbon/1.0"
 			},
-			"indicators": {
-				"CO2": {
-					"value": 100,
-					"unit": "kg"
-				}
-			},
 			"id": "LabMerchant:Footprint:205"
 		},
 		{
@@ -360,12 +342,6 @@
 			"date": "2025-03-10T06:45:12Z",
 			"protocols": {
 				"seqcarbon": "SeqCarbon/1.0"
-			},
-			"indicators": {
-				"Electricity": {
-					"value": 450,
-					"unit": "kWh"
-				}
 			},
 			"id": "LabMerchant:Footprint:206"
 		}

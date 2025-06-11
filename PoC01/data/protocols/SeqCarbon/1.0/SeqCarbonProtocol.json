@@ -160,10 +160,6 @@
 					"Water"
 				]
 			},
-			"job": {
-				"type": "reference",
-				"refType": "Job"
-			},
 			"asset": {
 				"type": "reference",
 				"refType": "Asset"
@@ -212,6 +208,32 @@
 			},
 			"payload": {
 				"type": "json"
+			}
+		},
+		"infoTables": {
+			"consumption": {
+				"Diesel": {
+					"CO2": {
+						"l": {
+							"value": 2.1,
+							"unit": "kg"
+						}
+					},
+					"N2O": {
+						"l": {
+							"value": 0.002,
+							"unit": "kg"
+						}
+					}
+				},
+				"Electricity": {
+					"Electricity": {
+						"kWh": {
+							"value": 1.0,
+							"unit": "kWh"
+						}
+					}
+				}
 			}
 		},
 		"types": {
@@ -339,6 +361,9 @@
 				]
 			},
 			"Drying": {
+				"footprint": [
+					"from"
+				],
 				"attributes": [
 					{
 						"id": "difference"
@@ -346,6 +371,9 @@
 				]
 			},
 			"Transport": {
+				"footprint": [
+					"from"
+				],
 				"attributes": [
 					{
 						"id": "to"
@@ -353,6 +381,9 @@
 				]
 			},
 			"Split": {
+				"footprint": [
+					"target"
+				],
 				"attributes": [
 					{
 						"id": "to"
@@ -363,6 +394,9 @@
 				]
 			},
 			"Sell": {
+				"footprint": [
+					"target"
+				],
 				"attributes": [
 					{
 						"id": "to"
@@ -370,6 +404,9 @@
 				]
 			},
 			"Buy": {
+				"footprint": [
+					"from"
+				],
 				"attributes": [
 					{
 						"id": "from"
@@ -377,6 +414,9 @@
 				]
 			},
 			"Merge": {
+				"footprint": [
+					"from"
+				],
 				"attributes": [
 					{
 						"id": "from"
@@ -386,7 +426,7 @@
 			"JobAsset": {
 				"attributes": [
 					{
-						"id": "job"
+						"id": "target"
 					},
 					{
 						"id": "asset"
@@ -396,7 +436,7 @@
 			"JobMaterial": {
 				"attributes": [
 					{
-						"id": "job"
+						"id": "target"
 					},
 					{
 						"id": "materialType"

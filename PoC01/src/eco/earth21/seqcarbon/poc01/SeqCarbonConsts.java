@@ -20,4 +20,11 @@ public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamCo
 	String CFG_propertySheet = "propertySheet";
 	
 	String SQC_activeItems = "activeItems";
+	
+	String SQC_Footprint = "Footprint";
+	String SQC_Job = "Job";
+	String SQC_JobAsset = "JobAsset";
+	String SQC_Product = "Product";
+	String SQC_JobMaterial = "JobMaterial";
+	
 }

@@ -56,7 +56,7 @@
 			"productType": "Crop",
 			"endJob": "LabFarm1:Job:103",
 			"amount": {
-				"value": 20,
+				"value": 20.0,
 				"unit": "ton"
 			},
 			"payload": {
@@ -84,11 +84,11 @@
 			},
 			"indicators": {
 				"CO2": {
-					"value": 16,
+					"value": 16.0,
 					"unit": "ton"
 				},
 				"N2O": {
-					"value": 30,
+					"value": 30.0,
 					"unit": "ton"
 				}
 			},
@@ -102,11 +102,11 @@
 			},
 			"indicators": {
 				"CO2": {
-					"value": 5,
+					"value": 5.0,
 					"unit": "ton"
 				},
 				"N2O": {
-					"value": 9,
+					"value": 9.0,
 					"unit": "ton"
 				}
 			},
