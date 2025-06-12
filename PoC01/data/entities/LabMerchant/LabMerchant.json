@@ -7,7 +7,7 @@
 	"data": [
 		{
 			"entityType": "Merchant",
-			"nextId": "3",
+			"nextId": 100,
 			"extId": {
 				"hmrc": "201"
 			},
@@ -57,6 +57,16 @@
 				}
 			},
 			"payload": {
+				"indicators": {
+					"CO2": {
+						"value": 1600.0,
+						"unit": "kg"
+					},
+					"N2O": {
+						"value": 300.0,
+						"unit": "kg"
+					}
+				},
 				"from": [
 					"LabFarm1:Product:100"
 				]
@@ -133,6 +143,16 @@
 				}
 			},
 			"payload": {
+				"indicators": {
+					"CO2": {
+						"value": 500.0,
+						"unit": "kg"
+					},
+					"N2O": {
+						"value": 90.0,
+						"unit": "kg"
+					}
+				},
 				"from": [
 					"LabFarm1:Product:102"
 				]
@@ -276,74 +296,6 @@
 				]
 			},
 			"id": "LabMerchant:Job:23"
-		},
-		{
-			"target": "LabMerchant:Product:5",
-			"date": "2025-03-10T06:45:12Z",
-			"protocols": {
-				"seqcarbon": "SeqCarbon/1.0"
-			},
-			"indicators": {
-				"CO2": {
-					"value": 16.0,
-					"unit": "ton"
-				},
-				"N2O": {
-					"value": 30.0,
-					"unit": "ton"
-				}
-			},
-			"id": "LabMerchant:Footprint:201"
-		},
-		{
-			"target": "LabMerchant:Product:10",
-			"date": "2025-03-10T06:45:12Z",
-			"protocols": {
-				"seqcarbon": "SeqCarbon/1.0"
-			},
-			"indicators": {
-				"CO2": {
-					"value": 5.0,
-					"unit": "ton"
-				},
-				"N2O": {
-					"value": 9.0,
-					"unit": "ton"
-				}
-			},
-			"id": "LabMerchant:Footprint:202"
-		},
-		{
-			"target": "LabMerchant:Job:6",
-			"date": "2025-03-10T06:45:12Z",
-			"protocols": {
-				"seqcarbon": "SeqCarbon/1.0"
-			},
-			"id": "LabMerchant:Footprint:203"
-		},
-		{
-			"target": "LabMerchant:Job:11",
-			"date": "2025-03-10T06:45:12Z",
-			"protocols": {
-				"seqcarbon": "SeqCarbon/1.0"
-			},
-			"id": "LabMerchant:Footprint:204"
-		},
-		{
-			"target": "LabMerchant:Job:19",
-			"date": "2025-03-10T06:45:12Z",
-			"protocols": {
-				"seqcarbon": "SeqCarbon/1.0"
-			},
-			"id": "LabMerchant:Footprint:205"
-		},
-		{
-			"target": "LabMerchant:Job:21",
-			"date": "2025-03-10T06:45:12Z",
-			"protocols": {
-				"seqcarbon": "SeqCarbon/1.0"
-			},
-			"id": "LabMerchant:Footprint:206"
 		}
 	]
 }

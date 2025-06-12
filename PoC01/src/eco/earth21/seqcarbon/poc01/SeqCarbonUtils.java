@@ -19,6 +19,19 @@ public class SeqCarbonUtils implements SeqCarbonConsts {
 	public static String getTypeFromId(String id) {
 		return id.split(XDC_SEP_ID)[1];
 	}
+	
+	public static <RetType> RetType getValue(Object item, String key) {
+		return getValue(item, key, null);
+	}
+	
+	public static <RetType> RetType getValue(Object item, String key, RetType defVal) {
+		RetType ret = Dust.access(MindAccess.Peek, null, item, key);
+		if ( null == ret ) {
+			ret = Dust.access(MindAccess.Peek, null, item, XDC_payload, key);
+		}
+		
+		return (null == ret) ? defVal : ret;
+	}
 
 	public static <RetType> RetType readJson(File f, String type, Object... path) throws Exception {
 		Map<String, Object> full = DustStreamJson.readJson(f);

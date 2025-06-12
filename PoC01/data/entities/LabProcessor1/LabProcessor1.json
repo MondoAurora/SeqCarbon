@@ -7,7 +7,7 @@
 	"data": [
 		{
 			"entityType": "Processor",
-			"nextId": "3",
+			"nextId": 300,
 			"extId": {
 				"hmrc": "301"
 			},

@@ -3,6 +3,7 @@ package eco.earth21.dust.utils;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -325,4 +326,49 @@ public class DustUtils implements DustUtilsConsts {
 		return false;
 	}
 
+	public static long getNext(Map map, String key) {
+		long val = (long) map.getOrDefault(key, 0L);
+		map.put(key, val + 1);
+		return val;
+	}
+	
+	public static class MapComparator implements Comparator<Map> {
+		String[] sf;
+		int sfl;
+		int[] sgn;
+
+		public MapComparator(String fieldList, String sep) {
+			this(fieldList.split(sep));
+		}
+
+		public MapComparator(String... fieldList) {
+			sf = fieldList;
+			sfl = sf.length;
+			sgn = new int[sfl];
+
+			for (int i = 0; i < sfl; ++i) {
+				sf[i] = sf[i].trim();
+				if ( sf[i].startsWith("-") ) {
+					sf[i] = sf[i].substring(1);
+					sgn[i] = -1;
+				} else {
+					sgn[i] = 1;
+				}
+			}
+		}
+
+		@Override
+		public int compare(Map o1, Map o2) {
+			int ret = 0;
+
+			for (int i = 0; i < sfl; ++i) {
+				ret = sgn[i] * DustUtils.safeCompare(o1.get(sf[i]), o2.get(sf[i]));
+				if ( 0 != ret ) {
+					return ret;
+				}
+			}
+
+			return ret;
+		}
+	};
 }

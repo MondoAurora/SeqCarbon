@@ -57,8 +57,18 @@ public interface DustConsts {
 	String XDC_data = "data";
 	String XDC_type = "type";
 	String XDC_attributes = "attributes";
-	
 
+	String XDC_payload = "payload";
+	String XDC_value = "value";
+	String XDC_unit = "unit";
+	String XDC_from = "from";
+	String XDC_to = "to";
+	String XDC_date = "date";
+
+	
+	String XDC_update = "update";
+	String XDC_flags = "flags";
+	
 	String XDC_devFlags = "devFlags";
 	String XDC_devFlags_test = "test";
 
