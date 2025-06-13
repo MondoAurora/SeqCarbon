@@ -2,6 +2,7 @@ package eco.earth21.dust.utils.net.httpsrv;
 
 import java.io.IOException;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Enumeration;
 import java.util.Map;
 import java.util.TreeMap;
@@ -23,8 +24,11 @@ class DustHttpServletDispatcher extends HttpServlet implements DustNetConsts, Du
 	
 	private final Collection<Object> agents;
 	
-	public DustHttpServletDispatcher(Collection<Object> agents) {
-		this.agents = agents;
+	String fallback;
+	
+	public DustHttpServletDispatcher(Map<String, Object> params) {
+		this.agents = Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, params, XDC_DISPATCH);
+		this.fallback = Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, params, "fallback");
 	}
 
 	@Override
@@ -51,7 +55,8 @@ class DustHttpServletDispatcher extends HttpServlet implements DustNetConsts, Du
 			}
 			
 			if ( null == target ) {
-				response.setStatus(HttpServletResponse.SC_NOT_IMPLEMENTED);
+//				response.setStatus(HttpServletResponse.SC_NOT_IMPLEMENTED);
+				response.sendRedirect(fallback);
 				return;
 			}
 
@@ -96,14 +101,25 @@ class DustHttpServletDispatcher extends HttpServlet implements DustNetConsts, Du
 			}
 			
 			
-			MindStatus s = agent.agentProcess(call);
+			MindStatus s;
+			
+			synchronized (agent) {
+				s = agent.agentProcess(call);				
+			}
 
 			int status = Dust.access(MindAccess.Peek, DustNetUtils.statusToRespCode(s), call, NET_ATT_SRVCALL_STATUS);
 
+			if ( s == MindStatus.Pass ) {
+				response.sendRedirect(fallback);
+				return;
+			}
+			
 			if ( null != sos ) {
 				sos.flush();
 				sos.close();
 			}
+			
+			
 			response.setStatus(status);
 		} catch (Throwable t) {
 			exception = t;

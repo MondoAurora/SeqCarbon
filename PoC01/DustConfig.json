@@ -36,7 +36,8 @@
 					"targetStream": "targetStream",
 					"payloadName": "item"
 				}
-			]
+			],
+			"fallback": "/data/get/LabMerchant/Entity/0"
 		},
 		"auth": {
 			"javaClass": "eco.earth21.dust.utils.aaa.DustAaaAgent",

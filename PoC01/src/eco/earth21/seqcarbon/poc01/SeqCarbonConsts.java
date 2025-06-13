@@ -8,7 +8,7 @@ public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamCo
 
 	String SQC_seqCarbon = "seqCarbon";
 
-	String SQC_FN_ENTITYCATALOG = "entityCatalog.json";
+	String SQC_FN_ENTITYCATALOG = "EntityCatalog.json";
 	
 	String SQC_CFGTYPE_ENTITYCATALOG = "EntityCatalog";
 	String SQC_CFGTYPE_ENTITY = "Entity";

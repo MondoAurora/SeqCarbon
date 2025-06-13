@@ -1,8 +1,6 @@
 package eco.earth21.dust.utils.net.httpsrv;
 
 import java.io.PrintWriter;
-import java.util.Collection;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Properties;
@@ -37,7 +35,6 @@ public class DustHttpServerJetty extends DustConsts.GenAgent implements DustNetC
 	public MindStatus agentInit(Map<String, Object> params) throws Exception {
 		if (null == jetty) {
 			long port = Dust.access(MindAccess.Peek, 8080, params, NET_ATT_HOST_PORT);
-			Collection<Object> dispatch = Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, params, XDC_DISPATCH);
 
 			jetty = new Server();
 			handlers = new HandlerList();
@@ -79,7 +76,7 @@ public class DustHttpServerJetty extends DustConsts.GenAgent implements DustNetC
 			ctxHandler.setContextPath("/*");
 			handlers.addHandler(ctxHandler);
 
-			ctxHandler.addServlet(new ServletHolder(new DustHttpServletDispatcher(dispatch)), "/*");
+			ctxHandler.addServlet(new ServletHolder(new DustHttpServletDispatcher(params)), "/*");
 
 			jetty.setHandler(handlers);
 			jetty.start();

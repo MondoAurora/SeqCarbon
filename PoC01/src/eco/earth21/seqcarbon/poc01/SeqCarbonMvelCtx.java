@@ -10,7 +10,7 @@ import java.util.TreeMap;
 import eco.earth21.dust.Dust;
 import eco.earth21.dust.utils.DustUtils;
 
-@SuppressWarnings("unchecked")
+@SuppressWarnings({ "rawtypes", "unchecked" })
 public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 
 	SeqCarbonAgent seqCarbon;
@@ -32,16 +32,16 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 		refItems.clear();
 		itemId = Dust.access(MindAccess.Peek, "", item, XDC_id);
 		itemType = SeqCarbonUtils.getTypeFromId(itemId);
-		
+
 		for (Map<String, Object> i : allItems) {
 			if (item != i) {
-				if (DustUtils.isEqual("Entity",  itemType) || DustUtils.findRec(itemId, i) ) {
+				if (DustUtils.isEqual("Entity", itemType) || DustUtils.findRec(itemId, i)) {
 					DustUtils.safeGet(refItems, SeqCarbonUtils.getType(i), ARRAY_CREATOR).add(i);
 				}
 			}
 		}
 	}
-	
+
 	public Collection<String> getRefTypes() {
 		return refItems.keySet();
 	}
@@ -91,11 +91,24 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 		return getItemHead(item);
 	}
 
+	public String optGetXbrlLink() {
+		String ret = "";
+		
+		if ( SQC_Footprint.equals(SeqCarbonUtils.getType(item)) ) {
+			String path = itemId.replace(':', '/');
+			ret = " || <a href=\"/xbrl/" + path + "\" target=\"_blank\">XBRL</a>";
+
+		}
+		return ret;
+	}
+
 	public String getItemHead(Object i) {
 		Map<String, Object> aDef = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, protocol, "attributes", XDC_id);
 		aDef.put(XDC_id, XDC_id);
 
-		return getValueText(i, aDef);
+		String ret = getValueText(i, aDef);
+
+		return ret;
 	}
 
 	public String getAttLabel(Map<String, Object> attDef) {

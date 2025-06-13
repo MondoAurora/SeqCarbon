@@ -131,6 +131,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 	@Override
 	public MindStatus agentProcess(Map<String, Object> params) throws Exception {
+		MindStatus ret = MindStatus.Accept;
 		String c = (String) Dust.access(MindAccess.Peek, "", params, XDC_command);
 		String[] cmd = c.split("/");
 
@@ -157,9 +158,11 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		switch (cmd[0]) {
 		case XDC_CMD_GEN_LOAD:
 			loadStore();
+			ret = MindStatus.Pass;
 			break;
 		case XDC_CMD_GEN_REFRESH:
 			fpCalc.recalc(cmd[1]);
+			ret = MindStatus.Pass;
 			break;
 		case SQC_CMD_xbrl:
 			
@@ -210,7 +213,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 			break;
 		}
 
-		return MindStatus.Accept;
+		return ret;
 	}
 
 	public Map<String, Object> getItem(String itemId) {
@@ -226,8 +229,13 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		return null;
 	}
 
-	public synchronized Map<String, Object> getFootprint(String entity, Object itemId) {
+	public synchronized Map<String, Object> getFootprint(Object itemId) {
+		return getFootprint(itemId, true);
+	}
+
+	public synchronized Map<String, Object> getFootprint(Object itemId, boolean createMissing) {
 		Map<String, Object> fp = null;
+		String entity = DustUtils.getPrefix((String) itemId, XDC_SEP_ID);
 		Collection<Map<String, Object>> items = entityItems.get(entity);
 
 		for (Map<String, Object> i : items) {
@@ -239,7 +247,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 			}
 		}
 
-		if (null == fp) {
+		if ((null == fp) && createMissing) {
 			fp = createItem(entity, SQC_Footprint);
 
 			fp.put(XDC_target, itemId);

@@ -10,11 +10,19 @@
 		}
 	</style>
 <body>
+	
+	<table>
+		<tr>
+			<td><a href="/data/get/LabMerchant/Entity/0">Default page</a> </td>
+			<td><a href="/data/load">Reset all data</a> </td>
+			<td><a href="/data/refresh/LabMerchant">Recalculate all footprints</a> </td>
+		</tr>
+	</table>
 
 	<div style="width:400px; margin:0 auto; padding: 5px;">
 		<table>
 			<tr>
-			  <th colspan=2>@{Ctx.getItemHead()}</th>
+			  <th colspan=2>@{Ctx.getItemHead()}  @{Ctx.optGetXbrlLink()}</th>
 			</tr>
 
 			@foreach{attDef : Ctx.getAtts()} 
