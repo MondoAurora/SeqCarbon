@@ -3,6 +3,15 @@ package eco.earth21.dust.utils;
 import java.io.File;
 import java.io.FileFilter;
 import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.file.Files;
+import java.util.Enumeration;
+
+import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
+import org.apache.commons.compress.archivers.zip.ZipFile;
+import org.apache.commons.compress.utils.IOUtils;
+
+import eco.earth21.dust.Dust;
 
 public class DustUtilsFile extends DustUtils implements DustUtilsConsts {
 
@@ -107,5 +116,63 @@ public class DustUtilsFile extends DustUtils implements DustUtilsConsts {
 
 		return count;
 	}
+
+
+
+	public static boolean checkPathBound(File root, String path) throws IOException {
+		File f = new File(root, path);
+		return f.getCanonicalPath().startsWith(root.getCanonicalPath());
+	}
+
+	public static boolean storeRelativePath(File root, File f, Object target, Object... keyPath) throws IOException {
+		if (null != f) {
+			String path = f.getCanonicalPath().substring(root.getCanonicalPath().length() + 1);
+			Dust.access(MindAccess.Set, path, target, keyPath);
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+
+
+	public static File ensureDir(String fName) throws Exception {
+		if ( DustUtils.isEmpty(fName)) {
+			return null;
+		}
+		File f = new File(fName);
+		ensureDir(f);
+		return f;
+	}
+
+	public static void extractWithApacheZipFile(File destFile, File zipFile, String name) throws Exception {
+		try (ZipFile zf = new ZipFile(zipFile, XDC_CHARSET_UTF8)) {
+
+			if (null == name) {
+
+				for (Enumeration<ZipArchiveEntry> ee = zf.getEntries(); ee.hasMoreElements();) {
+					ZipArchiveEntry ze = ee.nextElement();
+					File f = new File(destFile, ze.getName());
+					if (ze.isDirectory()) {
+						ensureDir(f);
+					} else {
+						unzipEntry(zf, ze, f);
+					}
+				}
+
+			} else {
+				ZipArchiveEntry ze = zf.getEntry(name);
+				unzipEntry(zf, ze, destFile);
+			}
+		}
+	}
+
+	public static void unzipEntry(ZipFile zipFile, ZipArchiveEntry zipEntry, File toFile) throws Exception {
+		ensureDir(toFile.getParentFile());
+		try (OutputStream o = Files.newOutputStream(toFile.toPath())) {
+			IOUtils.copy(zipFile.getInputStream(zipEntry), o);
+		}
+	}
+
 
 }

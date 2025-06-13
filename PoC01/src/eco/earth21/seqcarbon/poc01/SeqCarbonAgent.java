@@ -23,7 +23,7 @@ import eco.earth21.dust.utils.DustUtilsFile;
 import eco.earth21.dust.utils.DustUtilsFile.FileProcessor;
 import eco.earth21.dust.utils.stream.DustStreamJson;
 
-//@SuppressWarnings({ "unchecked", "rawtypes" })
+@SuppressWarnings({ "unchecked" /*, "rawtypes" */ })
 public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 	File dirEntities;
@@ -42,7 +42,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 	protected MindStatus agentInit(Map<String, Object> params) throws Exception {
 
 		loadStore();
-
+		
 		return MindStatus.Accept;
 	}
 
@@ -142,6 +142,17 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 		String type = DustUtils.safeGet(cmd, null, 2);
 		String eid = (cmd.length > 3) ? c.substring(c.indexOf("/") + 1).replace('/', ':') : null;
+		
+		if ( null != eid ) {
+			for (Map<String, Object> i : items) {
+				String id = (String) i.get(XDC_id);
+
+				if (DustUtils.isEqual(id, eid)) {
+					item = i;
+					break;
+				}
+			}
+		}
 
 		switch (cmd[0]) {
 		case XDC_CMD_GEN_LOAD:
@@ -149,6 +160,9 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 			break;
 		case XDC_CMD_GEN_REFRESH:
 			fpCalc.recalc(cmd[1]);
+			break;
+		case SQC_CMD_xbrl:
+			
 			break;
 		case XDC_CMD_GEN_list:
 			for (Map<String, Object> i : items) {
@@ -164,155 +178,53 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 					}
 				}
 			}
+			
+			if (!match.isEmpty()) {
+				OutputStream os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
+
+				((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_JSON);
+				DustStreamJson.writeJson(os, match);
+			}
+			
 			break;
 		case XDC_CMD_GEN_get:
-			for (Map<String, Object> i : items) {
-				String id = (String) i.get(XDC_id);
+			if (null != item) {
+				CompiledTemplate compiled;
 
-				if (DustUtils.isEqual(id, eid)) {
-					item = i;
-					break;
-				}
+				File f = templateFiles.get(CFG_propertySheet);
+				compiled = TemplateCompiler.compileTemplate(f);
+
+				Map<String, Object> vars = new TreeMap<>();
+
+				SeqCarbonMvelCtx ctx = new SeqCarbonMvelCtx(this);
+				ctx.setSingleItem(item, items);
+
+				vars.put("Ctx", ctx);
+
+				OutputStream os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
+				((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_UTF8_HTML);
+
+				TemplateRuntime.execute(compiled, (Map<String, Object>) vars, os);
 			}
-
+			
 			break;
-		}
-
-		if (null != item) {
-			CompiledTemplate compiled;
-//			compiled = templates.get(CFG_propertySheet);
-
-			File f = templateFiles.get(CFG_propertySheet);
-			compiled = TemplateCompiler.compileTemplate(f);
-
-			Map<String, Object> vars = new TreeMap<>();
-
-			SeqCarbonMvelCtx ctx = new SeqCarbonMvelCtx(this);
-			ctx.setSingleItem(item, items);
-
-			vars.put("Ctx", ctx);
-
-			OutputStream os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
-			((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_UTF8_HTML);
-
-			TemplateRuntime.execute(compiled, (Map<String, Object>) vars, os);
-
-		} else if (!match.isEmpty()) {
-			OutputStream os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
-
-			((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_JSON);
-			DustStreamJson.writeJson(os, match);
 		}
 
 		return MindStatus.Accept;
 	}
 
-//	void calcProductFootprint(String entity) {
-//		Collection<Map<String, Object>> items = entityItems.get(entity);
-//
-//		Collection<Map<String, Object>> jobs = new ArrayList<>();
-//		Map<String, Map<String, Object>> products = new TreeMap<>();
-//		Map<String, Collection<Map<String, Object>>> jobInfo = new TreeMap<>();
-//		Map<String, Map<String, Object>> footprint = new TreeMap<>();
-//
-//		Set<String> footprintReady = new TreeSet<>();
-//
-//		Map<String, Collection<String>> jobDependency = new TreeMap<>();
-//
-//		for (Map<String, Object> i : items) {
-//			String id = Dust.access(MindAccess.Peek, null, i, XDC_id);
-//			String type = SeqCarbonUtils.getType(id);
-//			String target = Dust.access(MindAccess.Peek, null, i, XDC_target);
-//
-//			switch (type) {
-//			case SQC_JobAsset:
-//			case SQC_JobMaterial:
-//				DustUtils.safeGet(jobInfo, target, ARRAY_CREATOR).add(i);
-//				break;
-//			case SQC_Job:
-//				String jt = Dust.access(MindAccess.Peek, null, i, "jobType");
-//				jobDependency.put(jt, Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, mainProtocol, "types", jt, "footprint"));
-//				jobs.add(i);
-//				break;
-//			case SQC_Product:
-//				products.put(id, i);
-//				break;
-//			case SQC_Footprint:
-//				footprint.put(target, i);
-//				break;
-//			}
-//		}
-//
-//		Map<String, Map<String, Object>> infoTable = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, mainProtocol, "infoTables");
-//
-//		for (Map<String, Object> job : jobs) {
-//			Map<String, Object> fp = footprint.get(job.get(XDC_id));
-//
-//			calcJobFootprint(infoTable, job, fp);
-//		}
-//
-////		for (boolean changed = true; changed;) {
-//		for (Iterator<Map<String, Object>> iJob = jobs.iterator(); iJob.hasNext();) {
-//			Map<String, Object> job = iJob.next();
-//			Map<String, Object> pl = (Map<String, Object>) job.get("payload");
-//			String jt = Dust.access(MindAccess.Peek, null, job, "jobType");
-//			Collection<String> depList = jobDependency.get(jt);
-//
-//			boolean canCalc = true;
-//
-//			for (String dep : depList) {
-//				Object ref = job.get(dep);
-//				if (null == ref) {
-//					ref = pl.get(dep);
-//				}
-//				if (null == ref) {
-//					continue;
-//				}
-//				if (ref instanceof Collection) {
-//					for (Object r : (Collection) ref) {
-//						if (!footprintReady.contains(r)) {
-//							canCalc = false;
-//						}
-//					}
-//				} else if (!footprintReady.contains(ref)) {
-//					canCalc = false;
-//				}
-//			}
-//
-//			if (canCalc) {
-//
-//			}
-//		}
-////		}
-//	}
+	public Map<String, Object> getItem(String itemId) {
+		String entity = DustUtils.getPrefix(itemId, ":");
+		Collection<Map<String, Object>> items = entityItems.getOrDefault(entity, Collections.EMPTY_LIST);
 
-//	public void calcJobFootprint(Map<String, Map<String, Object>> infoTable, Map<String, Object> job, Map<String, Object> fp) {
-//		for (String infoField : infoTable.keySet()) {
-//			Map<String, Map<String, Object>> iv = (Map) job.getOrDefault(infoField, Collections.EMPTY_MAP);
-//
-//			for (Map.Entry<String, Map<String, Object>> ive : iv.entrySet()) {
-//				Map<String, Object> ivv = ive.getValue();
-//				Map<String, Map<String, Map<String, Object>>> tv = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, infoTable, infoField, ive.getKey());
-//
-//				Double amount = (Double) ivv.getOrDefault("value", 0.0);
-//
-//				for (Map.Entry<String, Map<String, Map<String, Object>>> tve : tv.entrySet()) {
-//					String eType = tve.getKey();
-//					Map<String, Object> eFactor = Dust.access(MindAccess.Peek, 1.0, tve.getValue(), ivv.get("unit"));
-//
-//					Double multiplier = (Double) eFactor.getOrDefault("value", 0.0);
-//
-//					Double eVal = amount * multiplier;
-//
-//					Map<String, Object> indicators = DustUtils.safeGet(fp, "indicators", MAP_CREATOR);
-//					Map<String, Object> ei = DustUtils.safeGet(indicators, eType, MAP_CREATOR);
-//
-//					ei.put("unit", eFactor.get("unit"));
-//					ei.put("value", eVal);
-//				}
-//			}
-//		}
-//	}
+		for (Map<String, Object> i : items) {
+			if (DustUtils.isEqual(itemId, i.get(XDC_id))) {
+				return i;
+			}
+		}
+		
+		return null;
+	}
 
 	public synchronized Map<String, Object> getFootprint(String entity, Object itemId) {
 		Map<String, Object> fp = null;

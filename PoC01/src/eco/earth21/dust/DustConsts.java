@@ -52,7 +52,9 @@ public interface DustConsts {
 	String XDC_init = "init";
 
 	String XDC_id = "id";
+	String XDC_name = "name";
 	String XDC_path = "path";
+	String XDC_uri = "uri";
 	String XDC_meta = "meta";
 	String XDC_data = "data";
 	String XDC_type = "type";
@@ -64,6 +66,9 @@ public interface DustConsts {
 	String XDC_from = "from";
 	String XDC_to = "to";
 	String XDC_date = "date";
+
+	String XDC_root = "root";
+	String XDC_node = "node";
 
 	
 	String XDC_update = "update";

@@ -7,6 +7,7 @@
 		"seqCarbon",
 		"auth",
 		"expr",
+		"xbrl",
 		"portal"
 	],
 	"agents": {
@@ -23,6 +24,11 @@
 					"target": "seqCarbon",
 					"targetStream": "targetStream",
 					"payloadName": "item"
+				},
+				{
+					"prefix": "xbrl",
+					"target": "xbrl",
+					"targetStream": "targetStream"
 				},
 				{
 					"prefix": "login",
@@ -52,6 +58,14 @@
 			"type": "seqcarbon:types/Login",
 			"attributes": "seqcarbon:attributes",
 			"target": "/login",
+			"devFlags": [
+				"test"
+			]
+		},
+		"xbrl": {
+			"javaClass": "eco.earth21.seqcarbon.poc01.SeqCarbonXbrlAgent",
+			"targetStream": "targetStream",
+			"seqCarbon": "seqCarbon",
 			"devFlags": [
 				"test"
 			]

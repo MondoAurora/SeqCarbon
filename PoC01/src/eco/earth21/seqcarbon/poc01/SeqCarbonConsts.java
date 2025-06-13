@@ -5,7 +5,9 @@ import eco.earth21.dust.utils.net.DustNetConsts;
 import eco.earth21.dust.utils.stream.DustStreamConsts;
 
 public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamConsts {
-	
+
+	String SQC_seqCarbon = "seqCarbon";
+
 	String SQC_FN_ENTITYCATALOG = "entityCatalog.json";
 	
 	String SQC_CFGTYPE_ENTITYCATALOG = "EntityCatalog";
@@ -34,6 +36,10 @@ public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamCo
 	
 	String SQC_amount = "amount";
 	String SQC_startJob = "startJob";
+	String SQC_endJob = "endJob";
+	
+
+	String SQC_CMD_xbrl = "xbrl";
 	
 
 	

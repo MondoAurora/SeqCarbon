@@ -117,7 +117,7 @@ public class Dust implements DustConsts, DustUtilsConsts {
 		target.flush();
 	}
 
-	public static synchronized GenAgent getAgent(String agentId) {
+	public static synchronized <RetType extends GenAgent> RetType getAgent(String agentId) {
 		GenAgent agent = AGENTS.get(agentId);
 
 		if (null == agent) {
@@ -143,7 +143,7 @@ public class Dust implements DustConsts, DustUtilsConsts {
 			agent = access(MindAccess.Get, agentCreator, AGENTS, agentId);
 		}
 
-		return agent;
+		return (RetType) agent;
 	}
 
 	public static <RetType> RetType access(MindAccess cmd, Object val, Object root, Object... path) {

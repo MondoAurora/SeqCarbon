@@ -9,7 +9,8 @@
 			"entityType": "Merchant",
 			"nextId": 100,
 			"extId": {
-				"hmrc": "201"
+				"hmrc": "201",
+				"LEI": "TestCode1234"
 			},
 			"site": "LabMerchant:Site:1",
 			"id": "LabMerchant:Entity:0"
@@ -289,7 +290,7 @@
 		{
 			"jobType": "Sell",
 			"target": "LabMerchant:Product:16",
-			"date": "2025-04-06T06:50:12Z",
+			"date": "2025-04-16T06:50:12Z",
 			"payload": {
 				"to": [
 					"LabProcessor1:Product:100"

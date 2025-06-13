@@ -162,6 +162,14 @@ public class DustUtils implements DustUtilsConsts {
 		return (-1 == sep) ? strSrc : strSrc.substring(0, sep);
 	}
 
+	public static String getPrefix(String strSrc, String pfSep) {
+		if (isEmpty(strSrc)) {
+			return "";
+		}
+		int sep = strSrc.indexOf(pfSep);
+		return (-1 == sep) ? strSrc : strSrc.substring(0, sep);
+	}
+
 	public static String replacePostfix(String strSrc, String pfSep, String postfix) {
 		if (isEmpty(strSrc)) {
 			return "";
