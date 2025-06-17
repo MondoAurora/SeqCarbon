@@ -37,6 +37,11 @@ public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamCo
 	String SQC_amount = "amount";
 	String SQC_startJob = "startJob";
 	String SQC_endJob = "endJob";
+
+	String SQC_binaryType = "binaryType";
+	String SQC_binaryPath = "binaryPath";
+	
+	
 	
 
 	String SQC_CMD_xbrl = "xbrl";

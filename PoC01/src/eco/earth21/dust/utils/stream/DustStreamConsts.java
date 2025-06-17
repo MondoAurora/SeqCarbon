@@ -6,6 +6,8 @@ public interface DustStreamConsts extends DustUtilsConsts {
 	
 	String XDC_targetStream = "targetStream";
 
-	String XDC_SPREADHSEET_TOKEN_sheet = "sheet";
+	String XDC_workbook = "workbook";
+	String XDC_worksheet = "worksheet";
+	String XDC_row = "row";
 
 }

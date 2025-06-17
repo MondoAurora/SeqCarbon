@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <classpath>
-	<classpathentry kind="src" path="src"/>
+	<classpathentry excluding="eco/earth21/dust/utils/net/httpsrv/DustHttpAgentDirectFile.java|eco/earth21/dust/utils/net/httpsrv/DustHttpAgentJsonApi.java|eco/earth21/dust/utils/net/httpsrv/DustHttpServletDirectFile.java" kind="src" path="src"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER">
 		<attributes>
 			<attribute name="module" value="true"/>
@@ -17,5 +17,9 @@
 	<classpathentry kind="lib" path="lib/json/json-simple-1.1.1.jar"/>
 	<classpathentry kind="lib" path="lib/expr/mvel2-2.4.15.Final.jar"/>
 	<classpathentry kind="lib" path="lib/zip/commons-compress-1.23.0.jar"/>
+	<classpathentry kind="lib" path="lib/poi/poi-3.14-20160307.jar"/>
+	<classpathentry kind="lib" path="lib/poi/poi-ooxml-3.14-20160307.jar"/>
+	<classpathentry kind="lib" path="lib/poi/poi-ooxml-schemas-3.14-20160307.jar"/>
+	<classpathentry kind="lib" path="lib/poi/xmlbeans-2.6.0.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

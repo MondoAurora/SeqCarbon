@@ -92,7 +92,7 @@
 		},
 		{
 			"productType": "Crop",
-			"storeFacility": "LabMerchant:Asset:3",
+			"facility": "LabMerchant:Asset:3",
 			"startJob": "LabMerchant:Job:7",
 			"amount": {
 				"value": 60.0,
@@ -106,7 +106,7 @@
 		},
 		{
 			"productType": "Crop",
-			"storeFacility": "LabMerchant:Asset:4",
+			"facility": "LabMerchant:Asset:4",
 			"startJob": "LabMerchant:Job:7",
 			"endJob": "LabMerchant:Job:12",
 			"amount": {
@@ -174,7 +174,7 @@
 		},
 		{
 			"productType": "Crop",
-			"storeFacility": "LabMerchant:Asset:4",
+			"facility": "LabMerchant:Asset:4",
 			"startJob": "LabMerchant:Job:12",
 			"endJob": "LabMerchant:Job:14",
 			"amount": {
@@ -201,7 +201,7 @@
 		},
 		{
 			"productType": "Crop",
-			"storeFacility": "LabMerchant:Asset:4",
+			"facility": "LabMerchant:Asset:4",
 			"startJob": "LabMerchant:Job:14",
 			"amount": {
 				"value": 35.0,
@@ -215,7 +215,7 @@
 		},
 		{
 			"productType": "Crop",
-			"storeFacility": "LabMerchant:Asset:17",
+			"facility": "LabMerchant:Asset:17",
 			"startJob": "LabMerchant:Job:14",
 			"endJob": "LabMerchant:Job:23",
 			"amount": {

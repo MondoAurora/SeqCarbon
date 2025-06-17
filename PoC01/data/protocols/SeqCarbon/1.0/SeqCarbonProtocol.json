@@ -6,6 +6,11 @@
 	},
 	"data": {
 		"units": {
+			"": [
+				"%",
+				"ratio",
+				"count"
+			],
 			"area": [
 				"ha"
 			],
@@ -14,7 +19,8 @@
 			],
 			"volume": [
 				"l",
-				"m3"
+				"m3",
+				"bale"
 			],
 			"weight": [
 				"kg",
@@ -47,6 +53,13 @@
 			"address": {
 				"type": "string"
 			},
+			"area": {
+				"type": "include",
+				"refType": "Measurement"
+			},
+			"season": {
+				"type": "string"
+			},
 			"entityType": {
 				"type": "select",
 				"options": [
@@ -74,6 +87,9 @@
 				"options": [
 					"Crop"
 				]
+			},
+			"extItemType": {
+				"type": "select"
 			},
 			"startJob": {
 				"type": "reference",
@@ -103,7 +119,12 @@
 					"Buy",
 					"Split",
 					"Merge",
-					"Sell"
+					"Sell",
+					"Drying",
+					"Transport",
+					"Cultivation",
+					"Sowing",
+					"Harvesting"
 				]
 			},
 			"from": {
@@ -136,13 +157,15 @@
 						[
 							"Tractor",
 							"Truck",
-							"Combine"
+							"CombineHarvester"
 						]
 					],
 					[
 						"Equipment",
 						[
 							"Plough",
+							"Heavy Disc",
+							"Disc",
 							"Seeder",
 							"Sprayer",
 							"Spreader"
@@ -154,6 +177,8 @@
 				"type": "select",
 				"options": [
 					"Fertiliser",
+					"Herbicide",
+					"Fungicide",
 					"Pesticide",
 					"Seed",
 					"Byproduct",
@@ -163,6 +188,10 @@
 			"asset": {
 				"type": "reference",
 				"refType": "Asset"
+			},
+			"stockMaterial": {
+				"type": "reference",
+				"refType": "StockMaterial"
 			},
 			"facility": {
 				"type": "reference",
@@ -208,6 +237,24 @@
 			},
 			"payload": {
 				"type": "json"
+			},
+			"binaryType": {
+				"type": "select",
+				"options": [
+					"entityUpload"
+				]
+			},
+			"binaryFormat": {
+				"type": "select",
+				"options": [
+					"xlsx"
+				]
+			},
+			"path": {
+				"type": "string"
+			},
+			"signature": {
+				"type": "string"
 			}
 		},
 		"infoTables": {
@@ -274,10 +321,10 @@
 				"payload": "entityType",
 				"attributes": [
 					{
-						"id": "name"
+						"id": "entityType"
 					},
 					{
-						"id": "entityType"
+						"id": "name"
 					},
 					{
 						"id": "extId"
@@ -296,12 +343,21 @@
 			"Site": {
 				"attributes": [
 					{
-						"id": "address"
+						"id": "address",
+						"flags": [
+							"unique"
+						]
 					}
 				]
 			},
 			"Parcel": {
 				"attributes": [
+					{
+						"id": "name"
+					},
+					{
+						"id": "area"
+					},
 					{
 						"id": "site"
 					},
@@ -310,11 +366,63 @@
 					}
 				]
 			},
+			"Plantation": {
+				"payload": "productType",
+				"attributes": [
+					{
+						"id": "target"
+					},
+					{
+						"id": "productType"
+					},
+					{
+						"id": "season",
+						"flags": [
+							"unique"
+						]
+					},
+					{
+						"id": "amount"
+					},
+					{
+						"id": "area",
+						"flags": [
+							"optional"
+						]
+					},
+					{
+						"id": "geolocation",
+						"flags": [
+							"optional"
+						]
+					}
+				]
+			},
+			"Yield": {
+				"payload": "productType",
+				"attributes": [
+					{
+						"id": "target"
+					},
+					{
+						"id": "season",
+						"flags": [
+							"unique"
+						]
+					},
+					{
+						"id": "amount"
+					}
+				]
+			},
 			"Asset": {
 				"payload": "assetType",
 				"attributes": [
 					{
-						"id": "site"
+						"id": "site",
+						"flags": [
+							"optional"
+						]
 					},
 					{
 						"id": "assetType",
@@ -323,6 +431,9 @@
 					{
 						"id": "assetType",
 						"level": 2
+					},
+					{
+						"id": "extId"
 					}
 				]
 			},
@@ -330,19 +441,22 @@
 				"payload": "materialType",
 				"attributes": [
 					{
-						"id": "site"
-					},
-					{
 						"id": "materialType"
 					},
 					{
 						"id": "amount"
+					},
+					{
+						"id": "extId"
 					}
 				]
 			},
 			"Job": {
 				"payload": "jobType",
 				"attributes": [
+					{
+						"id": "target"
+					},
 					{
 						"id": "date"
 					},
@@ -351,9 +465,6 @@
 					},
 					{
 						"id": "jobType"
-					},
-					{
-						"id": "target"
 					},
 					{
 						"id": "consumption"
@@ -387,6 +498,13 @@
 					},
 					{
 						"id": "difference"
+					}
+				]
+			},
+			"Harvesting": {
+				"attributes": [
+					{
+						"id": "to"
 					}
 				]
 			},
@@ -430,7 +548,7 @@
 						"id": "target"
 					},
 					{
-						"id": "materialType"
+						"id": "stockMaterial"
 					},
 					{
 						"id": "amount"
@@ -448,6 +566,29 @@
 					},
 					{
 						"id": "facility"
+					},
+					{
+						"id": "startJob"
+					},
+					{
+						"id": "endJob"
+					},
+					{
+						"id": "extId",
+						"flags": [
+							"optional"
+						]
+					}
+				]
+			},
+			"ExtItem": {
+				"payload": "extItemType",
+				"attributes": [
+					{
+						"id": "extItemType"
+					},
+					{
+						"id": "target"
 					},
 					{
 						"id": "startJob"
@@ -487,6 +628,28 @@
 					},
 					{
 						"id": "indicators"
+					}
+				]
+			},
+			"Binary": {
+				"attributes": [
+					{
+						"id": "target"
+					},
+					{
+						"id": "startJob"
+					},
+					{
+						"id": "binaryType"
+					},
+					{
+						"id": "binaryFormat"
+					},
+					{
+						"id": "path"
+					},
+					{
+						"id": "signature"
 					}
 				]
 			}

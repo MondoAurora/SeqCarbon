@@ -58,8 +58,13 @@ public interface DustConsts {
 	String XDC_meta = "meta";
 	String XDC_data = "data";
 	String XDC_type = "type";
+	String XDC_size = "size";
+	
 	String XDC_attributes = "attributes";
-
+	String XDC_members = "members";
+	String XDC_index = "index";
+	String XDC_item = "item";
+	
 	String XDC_payload = "payload";
 	String XDC_value = "value";
 	String XDC_unit = "unit";
@@ -82,6 +87,12 @@ public interface DustConsts {
 	String XDC_CMD_GEN_SAVE = "save";
 	String XDC_CMD_GEN_LOAD = "load";
 	String XDC_CMD_GEN_REFRESH = "refresh";
+	String XDC_CMD_GEN_import = "import";
+	
+	String XDC_CMD_GEN_begin = "begin";
+	String XDC_CMD_GEN_process = "process";
+	String XDC_CMD_GEN_end = "end";
+	
 	String XDC_CMD_GEN_STOP = "stop";
 	String XDC_CMD_GEN_info = "info";
 	String XDC_CMD_GEN_DELETE = "delete";
@@ -126,7 +137,6 @@ public interface DustConsts {
 		MindStatus agentReleaseProt(Map<String, Object> params) throws Exception {
 			return agentRelease(params);
 		}
-
 	}
 
 	String XDC_SEP_FILE = "_";

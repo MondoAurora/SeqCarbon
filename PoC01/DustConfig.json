@@ -81,7 +81,8 @@
 			"mainProtocol": "seqcarbon",
 			"templates": {
 				"propertySheet": "seqcarbon:PropertySheet.mvel.html"
-			}
+			},
+			"binaryPath": "files"
 		}
 	}
 }

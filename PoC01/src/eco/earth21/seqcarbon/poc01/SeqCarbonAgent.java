@@ -6,6 +6,7 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -21,14 +22,16 @@ import eco.earth21.dust.DustException;
 import eco.earth21.dust.utils.DustUtils;
 import eco.earth21.dust.utils.DustUtilsFile;
 import eco.earth21.dust.utils.DustUtilsFile.FileProcessor;
+import eco.earth21.dust.utils.dev.DustDevAgentLog;
 import eco.earth21.dust.utils.stream.DustStreamJson;
+import eco.earth21.dust.utils.stream.DustStreamXlsx;
 
-@SuppressWarnings({ "unchecked" /*, "rawtypes" */ })
+@SuppressWarnings({ "unchecked" /* , "rawtypes" */ })
 public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 	File dirEntities;
 	Map<String, Map<String, Object>> entityCatalog;
-	Map<String, Collection<Map<String, Object>>> entityItems;
+	Map<String, List<Map<String, Object>>> entityItems;
 
 	Map<String, Map<String, Object>> protocols;
 	Map<String, String> activeProtocols;
@@ -42,7 +45,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 	protected MindStatus agentInit(Map<String, Object> params) throws Exception {
 
 		loadStore();
-		
+
 		return MindStatus.Accept;
 	}
 
@@ -143,8 +146,10 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 		String type = DustUtils.safeGet(cmd, null, 2);
 		String eid = (cmd.length > 3) ? c.substring(c.indexOf("/") + 1).replace('/', ':') : null;
-		
-		if ( null != eid ) {
+
+		File f;
+
+		if (null != eid) {
 			for (Map<String, Object> i : items) {
 				String id = (String) i.get(XDC_id);
 
@@ -164,8 +169,36 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 			fpCalc.recalc(cmd[1]);
 			ret = MindStatus.Pass;
 			break;
-		case SQC_CMD_xbrl:
+		case XDC_CMD_GEN_import:
+
+			String name = DustUtils.buildKey(item, File.separator, ".", SQC_binaryType, XDC_path);
+			String ip = DustUtils.sbAppend(null, File.separator, false, cmd[1], Dust.access(MindAccess.Peek, ".", getConfig(), SQC_binaryPath), name).toString();
+			f = new File(dirEntities, ip);
+
+//			GenAgent importer = new GenAgent() {
+//				Map<String, Object> entity = ((List<Map<String, Object>>) items).get(0);
+//
+//				@Override
+//				public MindStatus agentBegin(Map<String, Object> params) throws Exception {
+//					
+//					return MindStatus.Accept;
+//				}
+//
+//				@Override
+//				public MindStatus agentProcess(Map<String, Object> params) throws Exception {
+//					return MindStatus.Accept;
+//				}
+//
+//				@Override
+//				public MindStatus agentEnd(Map<String, Object> params) throws Exception {
+//					return MindStatus.Accept;
+//				}
+//			};
 			
+			GenAgent importer = new DustDevAgentLog("Excel import");
+
+			DustStreamXlsx.parseWorkbook(f, importer, XDC_CMD_GEN_import, XDC_type, XDC_item);
+
 			break;
 		case XDC_CMD_GEN_list:
 			for (Map<String, Object> i : items) {
@@ -181,20 +214,20 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 					}
 				}
 			}
-			
+
 			if (!match.isEmpty()) {
 				OutputStream os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
 
 				((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_JSON);
 				DustStreamJson.writeJson(os, match);
 			}
-			
+
 			break;
 		case XDC_CMD_GEN_get:
 			if (null != item) {
 				CompiledTemplate compiled;
 
-				File f = templateFiles.get(CFG_propertySheet);
+				f = templateFiles.get(CFG_propertySheet);
 				compiled = TemplateCompiler.compileTemplate(f);
 
 				Map<String, Object> vars = new TreeMap<>();
@@ -209,7 +242,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 				TemplateRuntime.execute(compiled, (Map<String, Object>) vars, os);
 			}
-			
+
 			break;
 		}
 
@@ -225,7 +258,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 				return i;
 			}
 		}
-		
+
 		return null;
 	}
 
@@ -273,7 +306,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		Map<String, Object> iNew = new TreeMap<>();
 		iKey = DustUtils.sbAppend(null, XDC_SEP_ID, false, entity, type, DustUtils.getNext(iEntity, "nextId")).toString();
 		iNew.put(XDC_id, iKey);
-		
+
 		items.add(iNew);
 
 		return iNew;
