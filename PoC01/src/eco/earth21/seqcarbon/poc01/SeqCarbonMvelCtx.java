@@ -1,9 +1,7 @@
 package eco.earth21.seqcarbon.poc01;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -35,8 +33,13 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 
 		for (Map<String, Object> i : allItems) {
 			if (item != i) {
+				String type = SeqCarbonUtils.getType(i);
+				boolean h = Dust.access(MindAccess.Check, "hidden", protocol, "types", type, XDC_flags);
+				if ( h ) {
+					continue;
+				}
 				if (DustUtils.isEqual("Entity", itemType) || DustUtils.findRec(itemId, i)) {
-					DustUtils.safeGet(refItems, SeqCarbonUtils.getType(i), ARRAY_CREATOR).add(i);
+					DustUtils.safeGet(refItems, type, ARRAY_CREATOR).add(i);
 				}
 			}
 		}
@@ -54,37 +57,8 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 		return getAtts(itemType);
 	}
 
-	public Collection<Map<String, Object>> getAtts(String iType) {
-		ArrayList<Map<String, Object>> ret = new ArrayList<Map<String, Object>>();
-
-		Collection<Map<String, Object>> aDefs = Dust.access(MindAccess.Peek, "", protocol, "types", iType, "attributes");
-
-		for (Map<String, Object> ad : aDefs) {
-			ret.add(ad);
-		}
-
-		Object payload = Dust.access(MindAccess.Peek, null, item, "payload");
-
-		if (null != payload) {
-			String plid = Dust.access(MindAccess.Peek, "", protocol, "types", iType, "payload");
-			String[] pls = ((String) Dust.access(MindAccess.Peek, "", item, plid)).split("/");
-
-			for (String pl : pls) {
-				aDefs = Dust.access(MindAccess.Peek, null, protocol, "types", pl, "attributes");
-
-				if (null != aDefs) {
-					Map<String, Object> m = new HashMap<>();
-					m.put(XDC_id, "-- " + pl + " --");
-					ret.add(m);
-
-					for (Map<String, Object> ad : aDefs) {
-						ret.add(ad);
-					}
-				}
-			}
-		}
-
-		return ret;
+	public Collection<Map<String, Object>> getAtts(String typeId) {
+		return seqCarbon.getAttDefs(typeId, item);
 	}
 
 	public String getItemHead() {
@@ -144,6 +118,14 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 						DustUtils.sbAppend(sb, "", true, "<li><a href=\"/data/get/" + rc.replace(XDC_SEP_ID, "/") + "\">" + rc + "</a></li>");
 					}
 					ret = DustUtils.sbAppend(sb, "\n", true, "</ol>").toString();
+				} else if (ret instanceof Map) {
+					StringBuilder sb = new StringBuilder("<ol>");
+					for ( Map.Entry<Object, Object> e : ((Map<Object, Object>)ret).entrySet()) {
+						String rc = (String) e.getValue();
+						DustUtils.sbAppend(sb, "", true, "<li>\"" + e.getKey() + "\": <a href=\"/data/get/" + rc.replace(XDC_SEP_ID, "/") + "\">" + rc + "</a></li>");
+					}
+					ret = DustUtils.sbAppend(sb, "\n", true, "</ol>").toString();
+
 				} else {
 					ret = "<a href=\"/data/get/" + ((String) ret).replace(XDC_SEP_ID, "/") + "\">" + ret + "</a>";
 				}

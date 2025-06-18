@@ -72,8 +72,11 @@
 				"type": "int"
 			},
 			"extId": {
-				"type": "map",
-				"mapValue": "string"
+				"collType": "map",
+				"type": "string",
+				"flags": [
+					"unique"
+				]
 			},
 			"target": {
 				"type": "reference"
@@ -202,7 +205,7 @@
 				]
 			},
 			"protocol": {
-				"type": "map"
+				"collType": "map"
 			},
 			"fuelType": {
 				"type": "select",
@@ -214,9 +217,9 @@
 				]
 			},
 			"consumption": {
-				"type": "map",
+				"collType": "map",
 				"mapKey": "fuelType",
-				"mapValue": "amount"
+				"type": "amount"
 			},
 			"indicatorType": {
 				"type": "select",
@@ -228,9 +231,9 @@
 				]
 			},
 			"indicators": {
-				"type": "map",
+				"collType": "map",
 				"mapKey": "indicatorType",
-				"mapValue": "amount"
+				"type": "amount"
 			},
 			"geolocation": {
 				"type": "json"
@@ -249,6 +252,10 @@
 				"options": [
 					"xlsx"
 				]
+			},
+			"itemMap": {
+				"collType": "map",
+				"type": "reference"
 			},
 			"path": {
 				"type": "string"
@@ -353,7 +360,10 @@
 			"Parcel": {
 				"attributes": [
 					{
-						"id": "name"
+						"id": "name",
+						"flags": [
+							"unique"
+						]
 					},
 					{
 						"id": "area"
@@ -637,6 +647,12 @@
 						"id": "target"
 					},
 					{
+						"id": "itemMap",
+						"flags": [
+							"optional"
+						]
+					},
+					{
 						"id": "startJob"
 					},
 					{
@@ -651,6 +667,9 @@
 					{
 						"id": "signature"
 					}
+				],
+				"flags": [
+					"hidden"
 				]
 			}
 		},

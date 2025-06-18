@@ -8,6 +8,7 @@
 		"auth",
 		"expr",
 		"xbrl",
+		"binary",
 		"portal"
 	],
 	"agents": {
@@ -28,6 +29,11 @@
 				{
 					"prefix": "xbrl",
 					"target": "xbrl",
+					"targetStream": "targetStream"
+				},
+				{
+					"prefix": "binary",
+					"target": "binary",
 					"targetStream": "targetStream"
 				},
 				{
@@ -71,6 +77,14 @@
 				"test"
 			]
 		},
+		"binary": {
+			"javaClass": "eco.earth21.seqcarbon.poc01.SeqCarbonBinaryAgent",
+			"seqCarbon": "seqCarbon",
+			"path": "files",
+			"devFlags": [
+				"test"
+			]
+		},
 		"seqCarbon": {
 			"javaClass": "eco.earth21.seqcarbon.poc01.SeqCarbonAgent",
 			"entities": "data/entities",
@@ -81,8 +95,7 @@
 			"mainProtocol": "seqcarbon",
 			"templates": {
 				"propertySheet": "seqcarbon:PropertySheet.mvel.html"
-			},
-			"binaryPath": "files"
+			}
 		}
 	}
 }

@@ -6,6 +6,7 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -22,11 +23,9 @@ import eco.earth21.dust.DustException;
 import eco.earth21.dust.utils.DustUtils;
 import eco.earth21.dust.utils.DustUtilsFile;
 import eco.earth21.dust.utils.DustUtilsFile.FileProcessor;
-import eco.earth21.dust.utils.dev.DustDevAgentLog;
 import eco.earth21.dust.utils.stream.DustStreamJson;
-import eco.earth21.dust.utils.stream.DustStreamXlsx;
 
-@SuppressWarnings({ "unchecked" /* , "rawtypes" */ })
+@SuppressWarnings({ "unchecked" , "rawtypes" })
 public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 	File dirEntities;
@@ -169,37 +168,6 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 			fpCalc.recalc(cmd[1]);
 			ret = MindStatus.Pass;
 			break;
-		case XDC_CMD_GEN_import:
-
-			String name = DustUtils.buildKey(item, File.separator, ".", SQC_binaryType, XDC_path);
-			String ip = DustUtils.sbAppend(null, File.separator, false, cmd[1], Dust.access(MindAccess.Peek, ".", getConfig(), SQC_binaryPath), name).toString();
-			f = new File(dirEntities, ip);
-
-//			GenAgent importer = new GenAgent() {
-//				Map<String, Object> entity = ((List<Map<String, Object>>) items).get(0);
-//
-//				@Override
-//				public MindStatus agentBegin(Map<String, Object> params) throws Exception {
-//					
-//					return MindStatus.Accept;
-//				}
-//
-//				@Override
-//				public MindStatus agentProcess(Map<String, Object> params) throws Exception {
-//					return MindStatus.Accept;
-//				}
-//
-//				@Override
-//				public MindStatus agentEnd(Map<String, Object> params) throws Exception {
-//					return MindStatus.Accept;
-//				}
-//			};
-			
-			GenAgent importer = new DustDevAgentLog("Excel import");
-
-			DustStreamXlsx.parseWorkbook(f, importer, XDC_CMD_GEN_import, XDC_type, XDC_item);
-
-			break;
 		case XDC_CMD_GEN_list:
 			for (Map<String, Object> i : items) {
 				String id = (String) i.get(XDC_id);
@@ -262,6 +230,69 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		return null;
 	}
 
+	public Map<String, Object> getAttDef(Object attId, Object typeId) {
+		Object protocol = mainProtocol; // later, use prefixes
+		
+		Map<String, Object> attDef = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, protocol, "attributes", attId);
+		Map<String, Object> ret = new TreeMap<String, Object>(attDef);
+		
+		if ( null != typeId ) {
+			Collection<Map<String, Object>> aDefs = Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, protocol, "types", typeId, "attributes");
+
+			for (Map<String, Object> ad : aDefs) {
+				if ( attId.equals(ad.get(XDC_id))) {
+					ret.putAll(ad);
+					return ret;
+				}
+			}
+		}
+
+		return ret;
+	}
+
+	public Collection<Map<String, Object>> getAttDefs(Object typeId, Object item) {
+		Object protocol = mainProtocol; // later, use prefixes
+		ArrayList<Map<String, Object>> ret = new ArrayList<Map<String, Object>>();
+
+		collectAttsFromType(typeId, ret, null);
+
+		if (null != item) {
+			Object payload = Dust.access(MindAccess.Peek, null, item, "payload");
+
+			if (null != payload) {
+				String plid = Dust.access(MindAccess.Peek, "", protocol, "types", typeId, "payload");
+				String[] pls = ((String) Dust.access(MindAccess.Peek, "", item, plid)).split("/");
+
+				for (String pl : pls) {
+					collectAttsFromType(pl, ret, "-- " + pl + " --");
+				}
+			}
+		}
+
+		return ret;
+	}
+
+	public void collectAttsFromType(Object typeId, ArrayList<Map<String, Object>> ret, String delimitText) {
+		Object protocol = mainProtocol; // later, use prefixes
+
+		Collection<Map<String, Object>> aDefs = Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, protocol, "types", typeId, "attributes");
+
+		for (Map<String, Object> ad : aDefs) {
+			Map<String, Object> attDef = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, protocol, "attributes", ad.get(XDC_id));
+			Map<String, Object> retDef = new TreeMap<>(attDef);
+			retDef.putAll(ad);
+
+			if ((null != delimitText) && !ret.isEmpty()) {
+				Map<String, Object> m = new HashMap<>();
+				m.put(XDC_id, delimitText);
+				ret.add(m);
+				delimitText = null;
+			}
+
+			ret.add(retDef);
+		}
+	}
+
 	public synchronized Map<String, Object> getFootprint(Object itemId) {
 		return getFootprint(itemId, true);
 	}
@@ -310,6 +341,85 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		items.add(iNew);
 
 		return iNew;
+	}
+
+	public Collection<Map<String, Object>> getEntityItems(String entityId, boolean createMissing) {
+		Collection<Map<String, Object>> ret = entityItems.get(entityId);
+
+		if ((null == ret)) {
+			if (createMissing) {
+				ret = Collections.EMPTY_LIST;
+			} else {
+				ret = Collections.EMPTY_LIST;
+			}
+		}
+		return ret;
+	}
+
+	public Map<String, Object> findByData(String entityId, String type, Map<String, Object> data, boolean createMissing) {
+		Collection<Map<String, Object>> attDefs = getAttDefs(type, null);
+
+		Object extIdAtt = null;
+		Object extIdVal = null;
+		String collType = "";
+
+		for (Map<String, Object> ad : attDefs) {
+			Object key = ad.get(XDC_id);
+			Object plv = data.get(key);
+
+			if (null != key) {
+				boolean unique = Dust.access(MindAccess.Check, XDC_unique, ad, XDC_flags);
+				if (unique) {
+					extIdAtt = key;
+					extIdVal = plv;
+					collType = (String) ad.getOrDefault(XDC_collType, XDC_one);
+					break;
+				}
+			}
+		}
+
+		if (null != extIdAtt) {
+			for (Map<String, Object> item : getEntityItems(entityId, false)) {
+				Object iv = item.get(extIdAtt);
+				boolean match = false;
+				
+				if (null != iv) {
+					switch (collType) {
+					case XDC_arr:
+					case XDC_set:
+						for ( Object v : ((Collection)iv)) {
+							if ( DustUtils.isEqual(extIdVal, v)) {
+								match = true;
+								break;
+							}
+						}
+						break;
+					case XDC_map:
+						for ( Map.Entry<Object, Object> e : ((Map<Object, Object>)iv).entrySet()) {
+							String s = DustUtils.sbAppend(null, ":", true, e.getKey(), e.getValue()).toString();
+							if ( DustUtils.isEqual(extIdVal, s)) {
+								match = true;
+								break;
+							}
+						}
+						break;
+					case XDC_one:
+						match = DustUtils.isEqual(extIdVal, iv);
+						break;
+					}
+				}
+				
+				if ( match ) {
+					return item;
+				}
+			}
+		}
+		
+		if ( createMissing ) {
+			return createItem(entityId, type);
+		}
+
+		return null;
 	}
 
 }

@@ -60,6 +60,12 @@ public interface DustConsts {
 	String XDC_type = "type";
 	String XDC_size = "size";
 	
+	String XDC_collType = "collType";
+	String XDC_one = "one";
+	String XDC_arr = "arr";
+	String XDC_set = "set";
+	String XDC_map = "map";
+	
 	String XDC_attributes = "attributes";
 	String XDC_members = "members";
 	String XDC_index = "index";
@@ -78,6 +84,7 @@ public interface DustConsts {
 	
 	String XDC_update = "update";
 	String XDC_flags = "flags";
+	String XDC_unique = "unique";
 	
 	String XDC_devFlags = "devFlags";
 	String XDC_devFlags_test = "test";

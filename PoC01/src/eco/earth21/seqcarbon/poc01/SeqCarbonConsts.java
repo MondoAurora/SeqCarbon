@@ -30,6 +30,7 @@ public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamCo
 	String SQC_JobAsset = "JobAsset";
 	String SQC_Product = "Product";
 	String SQC_JobMaterial = "JobMaterial";
+	String SQC_Binary = "Binary";
 	
 	String SQC_infoTables = "infoTables";
 	String SQC_indicators = "indicators";
@@ -40,7 +41,7 @@ public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamCo
 
 	String SQC_binaryType = "binaryType";
 	String SQC_binaryPath = "binaryPath";
-	
+	String SQC_itemMap = "itemMap";
 	
 	
 

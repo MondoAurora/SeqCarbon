@@ -28,7 +28,8 @@ public class DustStreamXlsx implements DustStreamConsts {
 		try (FileInputStream file = new FileInputStream(from); Workbook wb = new XSSFWorkbook(file)) {
 			int sc = wb.getNumberOfSheets();
 
-//			data.put(XDC_path, from.getAbsolutePath());
+			String wbPath = from.getParentFile().getAbsolutePath();
+			data.put(XDC_path, wbPath);
 			data.put(XDC_name, from.getName());
 			data.put(XDC_size, sc);
 			data.put(XDC_command, cmdWB);
@@ -57,6 +58,8 @@ public class DustStreamXlsx implements DustStreamConsts {
 				data.put(XDC_members, atts);
 				data.put(XDC_size, rc - 1);
 				data.put(XDC_command, cmdSheet);
+				data.remove(XDC_path);
+
 				reader.agentBegin(data);
 
 				Map<CellRangeAddress, Object> mrv = new HashMap<CellRangeAddress, Object>();
@@ -139,6 +142,7 @@ public class DustStreamXlsx implements DustStreamConsts {
 			
 			data.put(XDC_command, cmdWB);
 			data.put(XDC_name, from.getName());
+			data.put(XDC_path, wbPath);
 			reader.agentEnd(data);
 		}
 	}
