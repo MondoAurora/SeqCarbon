@@ -44,17 +44,23 @@
 		{
 			"jobType": "Sell",
 			"target": "LabFarm1:Product:100",
+			"jobStatus": "Done",
 			"date": "2025-03-06T06:45:12Z",
-			"payload": {
-				"to": [
-					"LabMerchant:Product:5"
-				]
-			},
 			"id": "LabFarm1:Job:101"
 		},
 		{
+			"job": "LabFarm1:Job:101",
+			"jobItemType": "ProductOut",
+			"target": "LabMerchant:Product:5",
+			"amount": {
+				"value": 90.72,
+				"unit": "ton"
+			},
+			"id": "LabFarm1:JobItem:102"
+		},
+		{
 			"productType": "Crop",
-			"endJob": "LabFarm1:Job:103",
+			"endJob": "LabFarm1:Job:104",
 			"amount": {
 				"value": 20.0,
 				"unit": "ton"
@@ -63,18 +69,24 @@
 				"crop": "Spring Barley",
 				"variety": "Maris otter"
 			},
-			"id": "LabFarm1:Product:102"
+			"id": "LabFarm1:Product:103"
 		},
 		{
 			"jobType": "Sell",
 			"target": "LabFarm1:Product:102",
+			"jobStatus": "Done",
 			"date": "2025-03-10T06:45:12Z",
-			"payload": {
-				"to": [
-					"LabMerchant:Product:10"
-				]
+			"id": "LabFarm1:Job:104"
+		},
+		{
+			"job": "LabFarm1:Job:104",
+			"jobItemType": "ProductOut",
+			"target": "LabMerchant:Product:10",
+			"amount": {
+				"value": 20.0,
+				"unit": "ton"
 			},
-			"id": "LabFarm1:Job:103"
+			"id": "LabFarm1:JobItem:105"
 		},
 		{
 			"target": "LabFarm1:Product:100",
@@ -103,7 +115,7 @@
 			"indicators": {
 				"CO2": {
 					"value": 500.0,
-					"unit": "ton"
+					"unit": "kg"
 				},
 				"N2O": {
 					"value": 90.0,

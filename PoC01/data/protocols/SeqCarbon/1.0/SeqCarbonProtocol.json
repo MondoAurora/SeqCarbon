@@ -95,6 +95,10 @@
 			"extItemType": {
 				"type": "select"
 			},
+			"job": {
+				"type": "reference",
+				"refType": "Job"
+			},
 			"startJob": {
 				"type": "reference",
 				"refType": "Job"
@@ -140,19 +144,35 @@
 					"Harvesting"
 				]
 			},
-			"from": {
-				"type": "reference",
-				"collType": "arr"
-			},
-			"to": {
-				"type": "reference",
-				"collType": "arr"
+			"jobItemType": {
+				"type": "select",
+				"options": [
+					"ProductIn",
+					"ProductOut",
+					"Target",
+					"Vehicle",
+					"Equipment",
+					"Facility",
+					"Material"
+				]
 			},
 			"date": {
 				"type": "date"
 			},
 			"duration": {
 				"type": "duration"
+			},
+			"materialType": {
+				"type": "select",
+				"options": [
+					"Fertiliser",
+					"Herbicide",
+					"Fungicide",
+					"Pesticide",
+					"Seed",
+					"Byproduct",
+					"Water"
+				]
 			},
 			"assetType": {
 				"type": "select",
@@ -185,26 +205,6 @@
 						]
 					]
 				]
-			},
-			"materialType": {
-				"type": "select",
-				"options": [
-					"Fertiliser",
-					"Herbicide",
-					"Fungicide",
-					"Pesticide",
-					"Seed",
-					"Byproduct",
-					"Water"
-				]
-			},
-			"asset": {
-				"type": "reference",
-				"refType": "Asset"
-			},
-			"stockMaterial": {
-				"type": "reference",
-				"refType": "StockMaterial"
 			},
 			"facility": {
 				"type": "reference",
@@ -327,9 +327,6 @@
 			"Measurement": {
 				"attributes": [
 					{
-						"id": "target"
-					},
-					{
 						"id": "unit"
 					},
 					{
@@ -339,6 +336,10 @@
 			},
 			"Entity": {
 				"payload": "entityType",
+				"toStrFlds": [
+					"entityType",
+					"name"
+				],
 				"attributes": [
 					{
 						"id": "entityType"
@@ -361,6 +362,9 @@
 				]
 			},
 			"Site": {
+				"toStrFlds": [
+					"address"
+				],
 				"attributes": [
 					{
 						"id": "address",
@@ -371,6 +375,9 @@
 				]
 			},
 			"Parcel": {
+				"toStrFlds": [
+					"name"
+				],
 				"attributes": [
 					{
 						"id": "name",
@@ -417,6 +424,7 @@
 			},
 			"Asset": {
 				"payload": "assetType",
+				"toStrFlds": ["assetType", "extId"],
 				"attributes": [
 					{
 						"id": "site",
@@ -438,6 +446,7 @@
 				]
 			},
 			"StockMaterial": {
+				"toStrFlds": ["materialType", "extId"],
 				"payload": "materialType",
 				"attributes": [
 					{
@@ -453,9 +462,13 @@
 			},
 			"Job": {
 				"payload": "jobType",
+				"toStrFlds": ["jobType"],
 				"attributes": [
 					{
 						"id": "target"
+					},
+					{
+						"id": "jobType"
 					},
 					{
 						"id": "jobStatus"
@@ -464,102 +477,51 @@
 						"id": "date"
 					},
 					{
-						"id": "duration"
+						"id": "duration",
+						"flags": [
+							"optional"
+						]
 					},
 					{
-						"id": "jobType"
+						"id": "difference",
+						"flags": [
+							"optional"
+						]
 					},
 					{
-						"id": "consumption"
+						"id": "consumption",
+						"flags": [
+							"optional"
+						]
 					}
 				]
 			},
-			"Drying": {
-				"flags": [
-					"update"
-				],
+			"JobItem": {
+				"toStrFlds": ["jobItemType"],
 				"attributes": [
 					{
-						"id": "difference"
-					}
-				]
-			},
-			"Transport": {
-				"flags": [
-					"update"
-				],
-				"attributes": [
-					{
-						"id": "to"
-					}
-				]
-			},
-			"Split": {
-				"attributes": [
-					{
-						"id": "to"
+						"id": "job"
 					},
 					{
-						"id": "difference"
-					}
-				]
-			},
-			"Harvesting": {
-				"attributes": [
-					{
-						"id": "to"
-					}
-				]
-			},
-			"Sell": {
-				"attributes": [
-					{
-						"id": "to"
-					}
-				]
-			},
-			"Buy": {
-				"attributes": [
-					{
-						"id": "from"
+						"id": "jobItemType"
 					},
-					{
-						"id": "indicators"
-					}
-				]
-			},
-			"Merge": {
-				"attributes": [
-					{
-						"id": "from"
-					}
-				]
-			},
-			"JobAsset": {
-				"attributes": [
 					{
 						"id": "target"
-					},
-					{
-						"id": "asset"
-					}
-				]
-			},
-			"JobMaterial": {
-				"attributes": [
-					{
-						"id": "target"
-					},
-					{
-						"id": "stockMaterial"
 					},
 					{
 						"id": "amount"
+					},
+					{
+						"id": "indicators",
+						"flags": [
+							"optional"
+						]
 					}
 				]
 			},
 			"Product": {
 				"payload": "productType",
+				"toStrFlds": ["productType", "extId"],
 				"attributes": [
 					{
 						"id": "productType"

@@ -28,17 +28,17 @@ public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamCo
 	
 	String SQC_Entity = "Entity";
 	
-	String SQC_Footprint = "Footprint";
 	String SQC_Job = "Job";
-	String SQC_JobAsset = "JobAsset";
+	String SQC_JobItem = "JobItem";
 	String SQC_Product = "Product";
-	String SQC_JobMaterial = "JobMaterial";
+	String SQC_Footprint = "Footprint";
 	String SQC_Binary = "Binary";
 	
 	String SQC_infoTables = "infoTables";
 	String SQC_indicators = "indicators";
 	
 	String SQC_amount = "amount";
+	String SQC_job = "job";
 	String SQC_startJob = "startJob";
 	String SQC_endJob = "endJob";
 

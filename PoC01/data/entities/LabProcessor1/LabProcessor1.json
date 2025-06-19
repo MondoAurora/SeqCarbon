@@ -26,7 +26,7 @@
 			"productType": "Crop",
 			"startJob": "LabProcessor1:Job:101",
 			"amount": {
-				"value": 14.5,
+				"value": 14.0,
 				"unit": "ton"
 			},
 			"payload": {
@@ -38,12 +38,8 @@
 		{
 			"jobType": "Buy",
 			"target": "LabProcessor1:Product:100",
+			"jobStatus": "Done",
 			"date": "2025-04-06T06:50:12Z",
-			"payload": {
-				"from": [
-					"LabMerchant:Product:16"
-				]
-			},
 			"consumption": {
 				"Diesel": {
 					"value": 350.0,
@@ -51,6 +47,16 @@
 				}
 			},
 			"id": "LabProcessor1:Job:101"
+		},
+		{
+			"job": "LabProcessor1:Job:101",
+			"target": "LabMerchant:Product:16",
+			"jobItemType": "ProductIn",
+			"amount": {
+				"value": 14.0,
+				"unit": "ton"
+			},
+			"id": "LabProcessor1:JobItem:102"
 		},
 		{
 			"target": "LabProcessor1:Job:101",

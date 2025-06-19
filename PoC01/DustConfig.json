@@ -1,8 +1,4 @@
 {
-	"initx": [
-		"seqCarbon",
-		"portal"
-	],
 	"init": [
 		"seqCarbon",
 		"auth",

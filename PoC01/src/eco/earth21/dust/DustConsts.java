@@ -83,6 +83,9 @@ public interface DustConsts {
 
 	String XDC_root = "root";
 	String XDC_node = "node";
+	String XDC_toStrFlds = "toStrFlds";
+	
+	
 
 	String XDC_update = "update";
 	String XDC_flags = "flags";

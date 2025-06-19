@@ -82,25 +82,54 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 
 				@Override
 				public MindStatus agentProcess(Map<String, Object> params) throws Exception {
-					Map<String, Object> targetItem = null;
-
 					Map<String, Object> payload = Dust.access(MindAccess.Peek, "", params, XDC_payload);
 					Object binId = payload.get("#");
+					Object tId = safeGetTarget(entityId, itemMap, type, binId, binaryMap, payload);
+
+					TreeMap<String, Object> pl = new TreeMap<>(payload);
+					payloads.put(tId, pl);
+					
+					if ( SQC_Job.equals(type)) {
+						for ( int ii = 1; ; ++ii ) {
+							String prefix = SQC_JobItem + "." + ii + ".";
+							Object it = payload.get(prefix + XDC_target);
+							
+							if ( null == it ) {
+								break;
+							}
+							
+							String jobItemBinId = binId + "." + DustUtils.cutPostfix(prefix, ".");
+							Object jobItemId = safeGetTarget(entityId, itemMap, SQC_JobItem, jobItemBinId, binaryMap, null);
+							
+							TreeMap<String, Object> plItem = new TreeMap<>();
+							plItem.put(SQC_job, binId);
+							for ( Map.Entry<String, Object> epli : payload.entrySet()) {
+								String k = epli.getKey();
+								if ( k.startsWith(prefix) ) {
+									plItem.put(k.substring(prefix.length()), epli.getValue());
+								}
+							}
+							payloads.put(jobItemId, plItem);
+						}
+					}
+
+					return MindStatus.Accept;
+				}
+
+				public Object safeGetTarget(String entityId, Map<Object, Map<String, Object>> itemMap, String type, Object binId, Map<Object, Object> binaryMap,
+						Map<String, Object> payload) {
+					Map<String, Object> targetItem;
 					Object tId = binaryMap.get(binId);
 
 					if (null == tId) {
-						targetItem = seqCarbon.findByData(entityId, type, payload, true);
+						targetItem = (null == payload) ? seqCarbon.createItem(entityId, type) : seqCarbon.findByData(entityId, type, payload, true);
 						tId = targetItem.get(XDC_id);
 						binaryMap.put(binId, tId);
 						itemMap.put(tId, targetItem);
 					} else {
 						targetItem = itemMap.get(tId);
 					}
-
-					TreeMap<String, Object> pl = new TreeMap<>(payload);
-					payloads.put(tId, pl);
-
-					return MindStatus.Accept;
+					return tId;
 				}
 
 				@Override

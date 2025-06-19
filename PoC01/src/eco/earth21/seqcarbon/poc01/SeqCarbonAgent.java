@@ -359,6 +359,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 	}
 
 	public Map<String, Object> findByData(String entityId, String type, Map<String, Object> data, boolean createMissing) {
+		
 		Collection<Map<String, Object>> attDefs = getAttDefs(type, null);
 
 		Object extIdAtt = null;

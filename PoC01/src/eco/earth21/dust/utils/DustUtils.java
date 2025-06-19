@@ -79,6 +79,41 @@ public class DustUtils implements DustUtilsConsts {
 		}
 	}
 
+	public static String camel2Label(String str) {
+		if (DustUtils.isEmpty(str)) {
+			return "";
+		}
+
+		StringBuilder sb = new StringBuilder();
+		boolean upBefore = true;
+		boolean toUpper = true;
+
+		for (int i = 0; i < str.length(); ++i) {
+			char c = str.charAt(i);
+
+			if (Character.isUpperCase(c)) {
+				if (!upBefore) {
+					sb.append(" ");
+					upBefore = true;
+				}
+			} else if (c == '_') {
+				sb.append("::");
+				toUpper = true;
+				continue;
+			} else {
+				upBefore = false;
+			}
+
+			if (toUpper) {
+				c = Character.toUpperCase(c);
+				toUpper = false;
+			}
+
+			sb.append(c);
+		}
+
+		return sb.toString();
+	}
 	public static StringBuilder sbAppend(StringBuilder sb, Object sep, boolean strict, Object... objects) {
 		for (Object ob : objects) {
 			String str = toString(ob);
@@ -266,10 +301,10 @@ public class DustUtils implements DustUtilsConsts {
 		return optCleanUrl(realRef);
 	}
 
-	public static String buildKey(Map from, String sep, String missing, String... keys) {
+	public static String buildKey(Map from, String sep, String missing, Object... keys) {
 		StringBuilder sb = null;
 
-		for (String k : keys) {
+		for (Object k : keys) {
 			sb = sbAppend(sb, sep, true, from.getOrDefault(k, missing));
 		}
 
