@@ -119,8 +119,8 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 				Map<String, Object> targetItem = itemMap.get(tId);
 				Map<String, Object> payload = pe.getValue();
 				Object type = SeqCarbonUtils.getTypeFromId((String) tId);
-				
-				if ( SQC_Entity.equals(type) ) {
+
+				if (SQC_Entity.equals(type)) {
 					Dust.log(EventLevel.Info, "hopp");
 				}
 
@@ -163,7 +163,7 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 							}
 							om.put(m.substring(0, sep).trim(), val);
 						}
-						
+
 						pv = om;
 						break;
 					}
@@ -246,6 +246,14 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 //					}
 //				}
 			}
+			
+			if (chkDevFlags(XDC_devFlags_test)) {
+				String fn = f.getName();
+				fn = "temp/" + DustUtils.cutPostfix(fn, ".") + "." + DustUtils.strTime() + XDC_FEXT_JSON;
+
+				SeqCarbonUtils.writeJson(new File(fn), SQC_Entity, seqCarbon.getEntityItems(entityId, false));
+			}
+
 			break;
 
 		case XDC_CMD_GEN_get:

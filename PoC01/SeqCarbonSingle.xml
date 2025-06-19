@@ -7,7 +7,7 @@
     <property name="dir.workspace" value="/Users/lkedves/work/eclipse"/>
     <property name="dir.jarfile" value="${dir.buildfile}"/>
     <target name="create_run_jar">
-        <jar destfile="${dir.jarfile}/SeqCarbonPoC.jar">
+        <jar destfile="${dir.jarfile}/SeqCarbonSingle.jar">
             <manifest>
                 <attribute name="Main-Class" value="org.eclipse.jdt.internal.jarinjarloader.JarRsrcLoader"/>
                 <attribute name="Rsrc-Main-Class" value="eco.earth21.dust.Dust"/>

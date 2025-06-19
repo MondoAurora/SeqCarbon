@@ -6,6 +6,9 @@ import eco.earth21.dust.utils.stream.DustStreamConsts;
 
 public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamConsts {
 
+	String SQC_META_author = "seqcarbon.earth21.eco";
+	String SQC_META_version = "1.0";
+
 	String SQC_seqCarbon = "seqCarbon";
 
 	String SQC_FN_ENTITYCATALOG = "EntityCatalog.json";

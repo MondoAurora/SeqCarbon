@@ -42,6 +42,8 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 	@Override
 	protected MindStatus agentInit(Map<String, Object> params) throws Exception {
+		
+		DustUtilsFile.ensureDir("temp");
 
 		loadStore();
 

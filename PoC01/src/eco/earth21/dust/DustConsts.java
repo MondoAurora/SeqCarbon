@@ -44,6 +44,9 @@ public interface DustConsts {
 		}
 	};
 
+	String XDC_author = "author";
+	String XDC_version = "version";
+
 	String XDC_command = "command";
 	String XDC_target = "target";
 	String XDC_DISPATCH = "dispatch";
@@ -59,18 +62,18 @@ public interface DustConsts {
 	String XDC_data = "data";
 	String XDC_type = "type";
 	String XDC_size = "size";
-	
+
 	String XDC_collType = "collType";
 	String XDC_one = "one";
 	String XDC_arr = "arr";
 	String XDC_set = "set";
 	String XDC_map = "map";
-	
+
 	String XDC_attributes = "attributes";
 	String XDC_members = "members";
 	String XDC_index = "index";
 	String XDC_item = "item";
-	
+
 	String XDC_payload = "payload";
 	String XDC_value = "value";
 	String XDC_unit = "unit";
@@ -81,11 +84,10 @@ public interface DustConsts {
 	String XDC_root = "root";
 	String XDC_node = "node";
 
-	
 	String XDC_update = "update";
 	String XDC_flags = "flags";
 	String XDC_unique = "unique";
-	
+
 	String XDC_devFlags = "devFlags";
 	String XDC_devFlags_test = "test";
 
@@ -95,11 +97,11 @@ public interface DustConsts {
 	String XDC_CMD_GEN_LOAD = "load";
 	String XDC_CMD_GEN_REFRESH = "refresh";
 	String XDC_CMD_GEN_import = "import";
-	
+
 	String XDC_CMD_GEN_begin = "begin";
 	String XDC_CMD_GEN_process = "process";
 	String XDC_CMD_GEN_end = "end";
-	
+
 	String XDC_CMD_GEN_STOP = "stop";
 	String XDC_CMD_GEN_info = "info";
 	String XDC_CMD_GEN_DELETE = "delete";
@@ -112,11 +114,10 @@ public interface DustConsts {
 		protected Map<String, Object> getConfig() {
 			return config;
 		}
-		
+
 		public boolean chkDevFlags(String flag) {
 			return Dust.access(MindAccess.Check, flag, config, XDC_devFlags);
 		}
-
 
 		MindStatus agentInitProt(Map<String, Object> params) throws Exception {
 			this.config = params;

@@ -2,7 +2,9 @@ package eco.earth21.seqcarbon.poc01;
 
 import java.io.File;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 import eco.earth21.dust.Dust;
 import eco.earth21.dust.DustException;
@@ -33,7 +35,22 @@ public class SeqCarbonUtils implements SeqCarbonConsts {
 		return (null == ret) ? defVal : ret;
 	}
 
-	public static <RetType> RetType readJson(File f, String type, Object... path) throws Exception {
+	public static void writeJson(File f, String type, Object data) throws Exception {
+		Map<String, Object> full = new HashMap<String, Object>();
+		
+		Map<String, Object> meta = new TreeMap<String, Object>();
+		meta.put(XDC_type, type);
+		meta.put(XDC_author, SQC_META_author);
+		meta.put(XDC_version, SQC_META_version);
+		meta.put(XDC_date, DustUtils.strTime());
+		
+		full.put(XDC_meta, meta);
+		full.put(XDC_data, data);
+
+		DustStreamJson.writeJson(f, full);
+	}
+
+	public static <RetType> RetType readJson(File f, String type) throws Exception {
 		Map<String, Object> full = DustStreamJson.readJson(f);
 		
 		Map<String, Object> meta = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, full, XDC_meta);

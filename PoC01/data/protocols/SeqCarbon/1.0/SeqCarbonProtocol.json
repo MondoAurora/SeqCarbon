@@ -57,8 +57,9 @@
 				"type": "include",
 				"refType": "Measurement"
 			},
-			"season": {
-				"type": "string"
+			"yield": {
+				"type": "reference",
+				"refType": "Product"
 			},
 			"entityType": {
 				"type": "select",
@@ -115,6 +116,15 @@
 			},
 			"variety": {
 				"type": "string"
+			},
+			"jobStatus": {
+				"type": "select",
+				"options": [
+					"Planned",
+					"Late",
+					"Done",
+					"Dropped"
+				]
 			},
 			"jobType": {
 				"type": "select",
@@ -317,6 +327,9 @@
 			"Measurement": {
 				"attributes": [
 					{
+						"id": "target"
+					},
+					{
 						"id": "unit"
 					},
 					{
@@ -386,13 +399,7 @@
 						"id": "productType"
 					},
 					{
-						"id": "season",
-						"flags": [
-							"unique"
-						]
-					},
-					{
-						"id": "amount"
+						"id": "yield"
 					},
 					{
 						"id": "area",
@@ -405,23 +412,6 @@
 						"flags": [
 							"optional"
 						]
-					}
-				]
-			},
-			"Yield": {
-				"payload": "productType",
-				"attributes": [
-					{
-						"id": "target"
-					},
-					{
-						"id": "season",
-						"flags": [
-							"unique"
-						]
-					},
-					{
-						"id": "amount"
 					}
 				]
 			},
@@ -466,6 +456,9 @@
 				"attributes": [
 					{
 						"id": "target"
+					},
+					{
+						"id": "jobStatus"
 					},
 					{
 						"id": "date"

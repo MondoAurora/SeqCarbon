@@ -1,0 +1,631 @@
+{
+	"data": [
+		{
+			"nextId": 135,
+			"site": "LabFarm2:Site:1",
+			"entityType": "Farm",
+			"name": "Heavy Land",
+			"extId": {
+				"LEI": "HeavyLand"
+			},
+			"id": "LabFarm2:Entity:0"
+		},
+		{
+			"address": "Heavy Land, Norfolk",
+			"id": "LabFarm2:Site:1"
+		},
+		{
+			"area": {
+				"unit": "ha",
+				"value": 5.0
+			},
+			"site": "LabFarm2:Site:1",
+			"name": "Heavy Land, Parcel 1",
+			"id": "LabFarm2:Parcel:2"
+		},
+		{
+			"binaryFormat": "xlsx",
+			"path": "LabFarm2_2024.xlsx",
+			"id": "LabFarm2:Binary:3",
+			"binaryType": "entityUpload"
+		},
+		{
+			"id": "LabFarm2:Plantation:100",
+			"payload": {
+				"variety": "SoftWhite",
+				"crop": "Wheat"
+			},
+			"productType": "Crop",
+			"target": "LabFarm2:Parcel:2",
+			"yield": "LabFarm2:Product:133"
+		},
+		{
+			"assetType": "Vehicle/Tractor",
+			"extId": {
+				"plateNum": "LF02 AAA"
+			},
+			"id": "LabFarm2:Asset:101",
+			"payload": {
+				"fuelType": "Diesel"
+			}
+		},
+		{
+			"assetType": "Equipment/HeavyDisc",
+			"extId": {
+				"inventoryNum": "HD01"
+			},
+			"id": "LabFarm2:Asset:102"
+		},
+		{
+			"assetType": "Equipment/Plough",
+			"extId": {
+				"inventoryNum": "Plough01"
+			},
+			"id": "LabFarm2:Asset:103"
+		},
+		{
+			"assetType": "Equipment/Disc",
+			"extId": {
+				"inventoryNum": "Disc01"
+			},
+			"id": "LabFarm2:Asset:104"
+		},
+		{
+			"assetType": "Equipment/Sprayer",
+			"extId": {
+				"inventoryNum": "Sprayer01"
+			},
+			"id": "LabFarm2:Asset:105"
+		},
+		{
+			"assetType": "Equipment/Spreader",
+			"extId": {
+				"inventoryNum": "Spreader01"
+			},
+			"id": "LabFarm2:Asset:106"
+		},
+		{
+			"assetType": "Vehicle/CombineHarvester",
+			"extId": {
+				"plateNum": "LF02 AAB"
+			},
+			"id": "LabFarm2:Asset:107",
+			"payload": {
+				"fuelType": "Diesel"
+			}
+		},
+		{
+			"assetType": "Equipment/Seeder",
+			"extId": {
+				"inventoryNum": "Seeder01"
+			},
+			"id": "LabFarm2:Asset:108"
+		},
+		{
+			"assetType": "Vehicle/Truck",
+			"extId": {
+				"plateNum": "LF02 AAC"
+			},
+			"id": "LabFarm2:Asset:109",
+			"payload": {
+				"fuelType": "Diesel"
+			}
+		},
+		{
+			"assetType": "Facility/Silo",
+			"extId": {
+				"inventoryNum": "Silo01"
+			},
+			"id": "LabFarm2:Asset:110",
+			"site": "LabFarm2:Site:1"
+		},
+		{
+			"extId": {
+				"reg": "Herbicide01"
+			},
+			"id": "LabFarm2:StockMaterial:111",
+			"materialType": "Herbicide"
+		},
+		{
+			"extId": {
+				"reg": "Fungicide01"
+			},
+			"id": "LabFarm2:StockMaterial:112",
+			"materialType": "Fungicide"
+		},
+		{
+			"extId": {
+				"reg": "Fungicide02"
+			},
+			"id": "LabFarm2:StockMaterial:113",
+			"materialType": "Fungicide"
+		},
+		{
+			"extId": {
+				"reg": "Insecticide01"
+			},
+			"id": "LabFarm2:StockMaterial:114",
+			"materialType": "Insecticide"
+		},
+		{
+			"extId": {
+				"reg": "GrowthRegulator01"
+			},
+			"id": "LabFarm2:StockMaterial:115",
+			"materialType": "GrowthRegulator"
+		},
+		{
+			"extId": {
+				"reg": "FertiliserN01"
+			},
+			"id": "LabFarm2:StockMaterial:116",
+			"materialType": "Fertiliser"
+		},
+		{
+			"extId": {
+				"reg": "Seed_Crop_Wheat_SoftWhite"
+			},
+			"id": "LabFarm2:StockMaterial:117",
+			"materialType": "Seed"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:101"
+				},
+				"2": {
+					"asset": "LabFarm2:Asset:105"
+				}
+			},
+			"JobMaterial": {
+				"1": {
+					"amount": {
+						"unit": "l",
+						"value": 230.0
+					},
+					"stockMaterial": "LabFarm2:StockMaterial:111"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-01-25",
+			"description": "Spraying herbicide",
+			"id": "LabFarm2:Job:118",
+			"jobType": "Cultivation",
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:101"
+				},
+				"2": {
+					"asset": "LabFarm2:Asset:102"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-01-28",
+			"description": "Stubble heavy discing",
+			"id": "LabFarm2:Job:119",
+			"jobType": "Cultivation",
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:101"
+				},
+				"2": {
+					"asset": "LabFarm2:Asset:103"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-02-03",
+			"description": "Ploughing",
+			"id": "LabFarm2:Job:120",
+			"jobType": "Cultivation",
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:101"
+				},
+				"2": {
+					"asset": "LabFarm2:Asset:105"
+				}
+			},
+			"JobMaterial": {
+				"1": {
+					"amount": {
+						"unit": "l",
+						"value": 240.0
+					},
+					"stockMaterial": "LabFarm2:StockMaterial:111"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-02-25",
+			"description": "Spraying herbicide",
+			"id": "LabFarm2:Job:121",
+			"jobType": "Cultivation",
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:101"
+				},
+				"2": {
+					"asset": "LabFarm2:Asset:102"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-03-10",
+			"description": "heavy discing",
+			"id": "LabFarm2:Job:122",
+			"jobType": "Cultivation",
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:101"
+				},
+				"2": {
+					"asset": "LabFarm2:Asset:102"
+				}
+			},
+			"JobMaterial": {
+				"1": {
+					"amount": {
+						"unit": "kg",
+						"value": 3450.0
+					},
+					"stockMaterial": "LabFarm2:StockMaterial:117"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-03-17",
+			"description": "Sowing",
+			"id": "LabFarm2:Job:123",
+			"jobType": "Sowing",
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:101"
+				},
+				"2": {
+					"asset": "LabFarm2:Asset:106"
+				}
+			},
+			"JobMaterial": {
+				"1": {
+					"amount": {
+						"unit": "kg",
+						"value": 600.0
+					},
+					"stockMaterial": "LabFarm2:StockMaterial:116"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-03-30",
+			"description": "Spreading Fertiliser",
+			"id": "LabFarm2:Job:124",
+			"jobType": "Cultivation",
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:101"
+				},
+				"2": {
+					"asset": "LabFarm2:Asset:105"
+				}
+			},
+			"JobMaterial": {
+				"1": {
+					"amount": {
+						"unit": "l",
+						"value": 150.0
+					},
+					"stockMaterial": "LabFarm2:StockMaterial:111"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-04-10",
+			"description": "Spraying fungicide",
+			"id": "LabFarm2:Job:125",
+			"jobType": "Cultivation",
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:101"
+				},
+				"2": {
+					"asset": "LabFarm2:Asset:106"
+				}
+			},
+			"JobMaterial": {
+				"1": {
+					"amount": {
+						"unit": "kg",
+						"value": 600.0
+					},
+					"stockMaterial": "LabFarm2:StockMaterial:116"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-04-28",
+			"description": "Spreading Fertiliser",
+			"id": "LabFarm2:Job:126",
+			"jobType": "Cultivation",
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:101"
+				},
+				"2": {
+					"asset": "LabFarm2:Asset:105"
+				}
+			},
+			"JobMaterial": {
+				"1": {
+					"amount": {
+						"unit": "l",
+						"value": 100.0
+					},
+					"stockMaterial": "LabFarm2:StockMaterial:113"
+				},
+				"2": {
+					"amount": {
+						"unit": "l",
+						"value": 230.0
+					},
+					"stockMaterial": "LabFarm2:StockMaterial:114"
+				},
+				"3": {
+					"amount": {
+						"unit": "l",
+						"value": 290.0
+					},
+					"stockMaterial": "LabFarm2:StockMaterial:115"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-05-07",
+			"description": "spray all ",
+			"id": "LabFarm2:Job:127",
+			"jobType": "Cultivation",
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:101"
+				},
+				"2": {
+					"asset": "LabFarm2:Asset:106"
+				}
+			},
+			"JobMaterial": {
+				"1": {
+					"amount": {
+						"unit": "kg",
+						"value": 600.0
+					},
+					"stockMaterial": "LabFarm2:StockMaterial:116"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-06-10",
+			"description": "Spreading Fertiliser",
+			"id": "LabFarm2:Job:128",
+			"jobType": "Cultivation",
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:101"
+				},
+				"2": {
+					"asset": "LabFarm2:Asset:105"
+				}
+			},
+			"JobMaterial": {
+				"1": {
+					"amount": {
+						"unit": "l",
+						"value": 100.0
+					},
+					"stockMaterial": "LabFarm2:StockMaterial:113"
+				},
+				"2": {
+					"amount": {
+						"unit": "l",
+						"value": 180.0
+					},
+					"stockMaterial": "LabFarm2:StockMaterial:115"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-07-10",
+			"description": "spray fungicide + growth regulator ",
+			"id": "LabFarm2:Job:129",
+			"jobType": "Cultivation",
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:101"
+				},
+				"2": {
+					"asset": "LabFarm2:Asset:105"
+				}
+			},
+			"JobMaterial": {
+				"1": {
+					"amount": {
+						"unit": "l",
+						"value": 100.0
+					},
+					"stockMaterial": "LabFarm2:StockMaterial:112"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-08-02",
+			"description": "spray fungicide",
+			"id": "LabFarm2:Job:130",
+			"jobType": "Cultivation",
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:107"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 135.2
+				}
+			},
+			"date": "2024-08-23",
+			"description": "Harvesting",
+			"id": "LabFarm2:Job:131",
+			"jobType": "Harvesting",
+			"payload": {
+				"to": [
+					"LabFarm2:Product:133",
+					"LabFarm2:Product:134"
+				]
+			},
+			"target": "LabFarm2:Plantation:100"
+		},
+		{
+			"JobAsset": {
+				"1": {
+					"asset": "LabFarm2:Asset:109"
+				}
+			},
+			"consumption": {
+				"Diesel": {
+					"unit": "l",
+					"value": 75.0
+				}
+			},
+			"date": "2024-08-23",
+			"description": "Store the wheat in the silo",
+			"id": "LabFarm2:Job:132",
+			"jobType": "Transport",
+			"payload": {
+				"to": [
+					"LabFarm2:Asset:110"
+				]
+			},
+			"target": "LabFarm2:Product:133"
+		},
+		{
+			"amount": {
+				"unit": "kg",
+				"value": 30000.0
+			},
+			"facility": "LabFarm2:Asset:110",
+			"id": "LabFarm2:Product:133",
+			"payload": {
+				"variety": "SoftWhite",
+				"crop": "Wheat"
+			},
+			"productType": "Crop"
+		},
+		{
+			"amount": {
+				"unit": "bale",
+				"value": 70.0
+			},
+			"facility": "LabFarm2:Parcel:2",
+			"id": "LabFarm2:Product:134",
+			"productType": "Straw"
+		}
+	],
+	"meta": {
+		"author": "seqcarbon.earth21.eco",
+		"date": "2025-06-19T08_20_07",
+		"type": "Entity",
+		"version": "1.0"
+	}
+}

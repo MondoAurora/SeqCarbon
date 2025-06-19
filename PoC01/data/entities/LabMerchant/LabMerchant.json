@@ -50,6 +50,7 @@
 		{
 			"jobType": "Buy",
 			"target": "LabMerchant:Product:5",
+			"jobStatus": "Done",
 			"date": "2025-03-06T06:45:12Z",
 			"consumption": {
 				"Diesel": {
@@ -77,6 +78,7 @@
 		{
 			"jobType": "Split",
 			"target": "LabMerchant:Product:5",
+			"jobStatus": "Done",
 			"date": "2025-03-06T06:50:12Z",
 			"payload": {
 				"to": [
@@ -136,6 +138,7 @@
 		{
 			"jobType": "Buy",
 			"target": "LabMerchant:Product:10",
+			"jobStatus": "Done",
 			"date": "2025-03-10T06:45:12Z",
 			"consumption": {
 				"Diesel": {
@@ -163,6 +166,7 @@
 		{
 			"jobType": "Merge",
 			"target": "LabMerchant:Product:13",
+			"jobStatus": "Done",
 			"date": "2025-03-10T06:50:12Z",
 			"payload": {
 				"from": [
@@ -190,6 +194,7 @@
 		{
 			"jobType": "Split",
 			"target": "LabMerchant:Product:13",
+			"jobStatus": "Done",
 			"date": "2025-04-06T06:45:12Z",
 			"payload": {
 				"to": [
@@ -244,6 +249,7 @@
 		{
 			"jobType": "Transport",
 			"target": "LabMerchant:Product:16",
+			"jobStatus": "Done",
 			"date": "2025-04-06T06:50:12Z",
 			"consumption": {
 				"Diesel": {
@@ -266,6 +272,7 @@
 		{
 			"jobType": "Drying",
 			"target": "LabMerchant:Product:16",
+			"jobStatus": "Done",
 			"date": "2025-04-06T07:00:00Z",
 			"duration": "P2H30M",
 			"consumption": {
@@ -290,6 +297,7 @@
 		{
 			"jobType": "Sell",
 			"target": "LabMerchant:Product:16",
+			"jobStatus": "Done",
 			"date": "2025-04-16T06:50:12Z",
 			"payload": {
 				"to": [

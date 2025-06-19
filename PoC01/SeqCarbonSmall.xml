@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project default="create_run_jar" name="Create Runnable Jar for Project SeqCarbonPoC01 with libraries in sub-folder">
+    <!--this file was created by Eclipse Runnable JAR Export Wizard-->
+    <!--ANT 1.7 is required                                        -->
+    <!--define folder properties-->
+    <property name="dir.buildfile" value="."/>
+    <property name="dir.workspace" value="/Users/lkedves/work/eclipse"/>
+    <property name="dir.jarfile" value="${dir.buildfile}"/>
+    <target name="create_run_jar">
+        <jar destfile="${dir.jarfile}/SeqCarbonSmall.jar">
+            <manifest>
+                <attribute name="Main-Class" value="eco.earth21.dust.Dust"/>
+                <attribute name="Class-Path" value=". SeqCarbon_lib/jetty-http-9.3.7.v20160115.jar SeqCarbon_lib/jetty-io-9.3.7.v20160115.jar SeqCarbon_lib/jetty-security-9.3.7.v20160115.jar SeqCarbon_lib/jetty-server-9.3.7.v20160115.jar SeqCarbon_lib/jetty-servlet-9.3.7.v20160115.jar SeqCarbon_lib/jetty-util-9.3.7.v20160115.jar SeqCarbon_lib/jetty-webapp-9.3.7.v20160115.jar SeqCarbon_lib/servlet-api-3.1.jar SeqCarbon_lib/json-simple-1.1.1.jar SeqCarbon_lib/mvel2-2.4.15.Final.jar SeqCarbon_lib/commons-compress-1.23.0.jar SeqCarbon_lib/poi-3.14-20160307.jar SeqCarbon_lib/poi-ooxml-3.14-20160307.jar SeqCarbon_lib/poi-ooxml-schemas-3.14-20160307.jar SeqCarbon_lib/xmlbeans-2.6.0.jar"/>
+            </manifest>
+            <fileset dir="${dir.jarfile}/bin"/>
+        </jar>
+        <delete dir="${dir.jarfile}/SeqCarbon_lib"/>
+        <mkdir dir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/jetty/jetty-http-9.3.7.v20160115.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/jetty/jetty-io-9.3.7.v20160115.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/jetty/jetty-security-9.3.7.v20160115.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/jetty/jetty-server-9.3.7.v20160115.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/jetty/jetty-servlet-9.3.7.v20160115.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/jetty/jetty-util-9.3.7.v20160115.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/jetty/jetty-webapp-9.3.7.v20160115.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/servlet/servlet-api-3.1.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/json/json-simple-1.1.1.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/expr/mvel2-2.4.15.Final.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/zip/commons-compress-1.23.0.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/poi/poi-3.14-20160307.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/poi/poi-ooxml-3.14-20160307.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/poi/poi-ooxml-schemas-3.14-20160307.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+        <copy file="${dir.jarfile}/lib/poi/xmlbeans-2.6.0.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
+    </target>
+</project>
