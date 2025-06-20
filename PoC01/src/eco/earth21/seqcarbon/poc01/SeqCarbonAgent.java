@@ -25,7 +25,7 @@ import eco.earth21.dust.utils.DustUtilsFile;
 import eco.earth21.dust.utils.DustUtilsFile.FileProcessor;
 import eco.earth21.dust.utils.stream.DustStreamJson;
 
-@SuppressWarnings({ "unchecked" , "rawtypes" })
+@SuppressWarnings({ "unchecked", "rawtypes" })
 public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 	File dirEntities;
@@ -42,7 +42,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 	@Override
 	protected MindStatus agentInit(Map<String, Object> params) throws Exception {
-		
+
 		DustUtilsFile.ensureDir("temp");
 
 		loadStore();
@@ -234,15 +234,15 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 	public Map<String, Object> getAttDef(Object attId, Object typeId) {
 		Object protocol = mainProtocol; // later, use prefixes
-		
+
 		Map<String, Object> attDef = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, protocol, "attributes", attId);
 		Map<String, Object> ret = new TreeMap<String, Object>(attDef);
-		
-		if ( null != typeId ) {
+
+		if (null != typeId) {
 			Collection<Map<String, Object>> aDefs = Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, protocol, "types", typeId, "attributes");
 
 			for (Map<String, Object> ad : aDefs) {
-				if ( attId.equals(ad.get(XDC_id))) {
+				if (attId.equals(ad.get(XDC_id))) {
 					ret.putAll(ad);
 					return ret;
 				}
@@ -295,17 +295,13 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		}
 	}
 
-	public synchronized Map<String, Object> getFootprint(Object itemId) {
-		return getFootprint(itemId, true);
-	}
-
-	public synchronized Map<String, Object> getFootprint(Object itemId, boolean createMissing) {
+	public synchronized Map<String, Object> getCalcInfo(Object itemId, String type, boolean createMissing) {
 		Map<String, Object> fp = null;
 		String entity = DustUtils.getPrefix((String) itemId, XDC_SEP_ID);
 		Collection<Map<String, Object>> items = entityItems.get(entity);
 
 		for (Map<String, Object> i : items) {
-			if (SQC_Type_Footprint.equals(SeqCarbonUtils.getType(i))) {
+			if (type.equals(SeqCarbonUtils.getType(i))) {
 				if (itemId.equals(i.get(XDC_target))) {
 					fp = i;
 					break;
@@ -314,10 +310,13 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		}
 
 		if ((null == fp) && createMissing) {
-			fp = createItem(entity, SQC_Type_Footprint);
+			fp = createItem(entity, type);
 
 			fp.put(XDC_target, itemId);
-			fp.put("protocols", activeProtocols);
+
+			if (SQC_Type_Footprint.equals(type)) {
+				fp.put("protocols", activeProtocols);
+			}
 		}
 
 		return fp;
@@ -359,7 +358,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 	}
 
 	public Map<String, Object> findByData(String entityId, String type, Map<String, Object> data, boolean createMissing) {
-		
+
 		Collection<Map<String, Object>> attDefs = getAttDefs(type, null);
 
 		Object extIdAtt = null;
@@ -385,22 +384,22 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 			for (Map<String, Object> item : getEntityItems(entityId, false)) {
 				Object iv = item.get(extIdAtt);
 				boolean match = false;
-				
+
 				if (null != iv) {
 					switch (collType) {
 					case XDC_arr:
 					case XDC_set:
-						for ( Object v : ((Collection)iv)) {
-							if ( DustUtils.isEqual(extIdVal, v)) {
+						for (Object v : ((Collection) iv)) {
+							if (DustUtils.isEqual(extIdVal, v)) {
 								match = true;
 								break;
 							}
 						}
 						break;
 					case XDC_map:
-						for ( Map.Entry<Object, Object> e : ((Map<Object, Object>)iv).entrySet()) {
+						for (Map.Entry<Object, Object> e : ((Map<Object, Object>) iv).entrySet()) {
 							String s = DustUtils.sbAppend(null, ":", true, e.getKey(), e.getValue()).toString();
-							if ( DustUtils.isEqual(extIdVal, s)) {
+							if (DustUtils.isEqual(extIdVal, s)) {
 								match = true;
 								break;
 							}
@@ -411,14 +410,14 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 						break;
 					}
 				}
-				
-				if ( match ) {
+
+				if (match) {
 					return item;
 				}
 			}
 		}
-		
-		if ( createMissing ) {
+
+		if (createMissing) {
 			return createItem(entityId, type);
 		}
 
@@ -429,7 +428,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		HttpServletResponse response = Dust.access(MindAccess.Set, null, params, NET_ATT_SRVCALL_RESPONSE);
 		String redirect = Dust.access(MindAccess.Peek, null, getEntityItems(entityId, false), 0, XDC_id);
 
-		if ( (null != response) && (null != redirect) ) {
+		if ((null != response) && (null != redirect)) {
 			redirect = redirect.replace(':', '/');
 			response.sendRedirect("/data/get/" + redirect);
 		}

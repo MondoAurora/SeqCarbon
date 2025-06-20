@@ -23,8 +23,7 @@
 		{
 			"name": "Heavy Land, Parcel 1",
 			"area": {
-				"value": 5.0,
-				"unit": "ha"
+				"ha": 5.0
 			},
 			"site": "LabFarm2:Site:1",
 			"id": "LabFarm2:Parcel:2"

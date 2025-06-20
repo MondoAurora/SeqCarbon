@@ -36,30 +36,34 @@ public class SeqCarbonUtils implements SeqCarbonConsts {
 		return (null == ret) ? defVal : ret;
 	}
 	
-	public static void mergeAmount(Map<String, Map> item, Map<String, Object> amount) {
-		Object u = amount.get(XDC_unit);
-		double v = (Double) amount.get(XDC_value);
+	public static boolean mergeAmount(Map<String, Map> item, Map<String, Object> amount, double ratio) {
+		for ( Map.Entry<String, Object> ae : amount.entrySet()) {
+			if ( mergeAmount(item, SQC_amount, ae.getKey(), ((Double) ae.getValue()) * ratio) ) {
+				return true;
+			}
+		}
 		
-		mergeAmount(item, SQC_amount, u, v);
+		return false;
 	}
 	
-	public static void mergeAmount(Map<String, Map> target, String k, Object u, double v) {
+	public static boolean mergeAmount(Map<String, Map> target, String k, Object u, double v) {
 		Map tm = target.get(k);
 		if (null == tm) {
 			tm = new TreeMap();
-			tm.put(XDC_unit, u);
-			tm.put(XDC_value, v);
+			tm.put(u, v);
 			target.put(k, tm);
 		} else {
-			Object tu = tm.get(XDC_unit);
-			double tv = (double) tm.get(XDC_value);
+			Double tv = (Double) tm.get(u);
 
-			if (!DustUtils.isEqual(tu, u)) {
+			if (null == tv) {
 				Dust.log(EventLevel.Warning, "Should convert unit from", u, "to", tm);
+				return false;
 			}
 
-			tm.put(XDC_value, tv + v);
+			tm.put(u, tv + v);
 		}
+		
+		return true;
 	}
 
 

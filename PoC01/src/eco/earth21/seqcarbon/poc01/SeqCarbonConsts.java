@@ -32,6 +32,7 @@ public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamCo
 	String SQC_Type_Job = "Job";
 	String SQC_Type_JobItem = "JobItem";
 	String SQC_Type_Product = "Product";
+	String SQC_Type_UsedResources = "UsedResources";
 	String SQC_Type_Footprint = "Footprint";
 	String SQC_Type_Binary = "Binary";
 	

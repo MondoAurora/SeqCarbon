@@ -22,8 +22,7 @@
 		{
 			"name": "Great Farm 1",
 			"area": {
-				"value": 11.2,
-				"unit": "ha"
+				"ha": 11.2
 			},
 			"site": "LabFarm1:Site:1",
 			"id": "LabFarm1:Parcel:2"
@@ -32,8 +31,7 @@
 			"productType": "Crop",
 			"endJob": "LabFarm1:Job:101",
 			"amount": {
-				"value": 90.72,
-				"unit": "ton"
+				"ton": 90.72
 			},
 			"payload": {
 				"crop": "Spring Barley",
@@ -53,8 +51,7 @@
 			"jobItemType": "ProductOut",
 			"target": "LabMerchant:Product:5",
 			"amount": {
-				"value": 90.72,
-				"unit": "ton"
+				"ton": 90.72
 			},
 			"id": "LabFarm1:JobItem:102"
 		},
@@ -62,8 +59,7 @@
 			"productType": "Crop",
 			"endJob": "LabFarm1:Job:104",
 			"amount": {
-				"value": 20.0,
-				"unit": "ton"
+				"ton": 20.0
 			},
 			"payload": {
 				"crop": "Spring Barley",
@@ -83,8 +79,7 @@
 			"jobItemType": "ProductOut",
 			"target": "LabMerchant:Product:10",
 			"amount": {
-				"value": 20.0,
-				"unit": "ton"
+				"ton": 20.0
 			},
 			"id": "LabFarm1:JobItem:105"
 		},
@@ -96,12 +91,10 @@
 			},
 			"indicators": {
 				"CO2": {
-					"value": 1600.0,
-					"unit": "kg"
+					"kg": 1600.0
 				},
 				"N2O": {
-					"value": 300.0,
-					"unit": "kg"
+					"kg": 300.0
 				}
 			},
 			"id": "LabFarm1:Footprint:201"
@@ -114,12 +107,10 @@
 			},
 			"indicators": {
 				"CO2": {
-					"value": 500.0,
-					"unit": "kg"
+					"kg": 500.0
 				},
 				"N2O": {
-					"value": 90.0,
-					"unit": "kg"
+					"kg": 90.0
 				}
 			},
 			"id": "LabFarm1:Footprint:202"

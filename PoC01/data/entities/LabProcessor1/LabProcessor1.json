@@ -26,8 +26,7 @@
 			"productType": "Crop",
 			"startJob": "LabProcessor1:Job:101",
 			"amount": {
-				"value": 14.0,
-				"unit": "ton"
+				"ton": 14.0
 			},
 			"payload": {
 				"crop": "Spring Barley",
@@ -40,12 +39,6 @@
 			"target": "LabProcessor1:Product:100",
 			"jobStatus": "Done",
 			"date": "2025-04-06T06:50:12Z",
-			"consumption": {
-				"Diesel": {
-					"value": 350.0,
-					"unit": "l"
-				}
-			},
 			"id": "LabProcessor1:Job:101"
 		},
 		{
@@ -53,8 +46,7 @@
 			"target": "LabMerchant:Product:16",
 			"jobItemType": "ProductIn",
 			"amount": {
-				"value": 14.0,
-				"unit": "ton"
+				"ton": 14.0
 			},
 			"id": "LabProcessor1:JobItem:102"
 		},
@@ -66,11 +58,21 @@
 			},
 			"indicators": {
 				"CO2": {
-					"value": 750.0,
-					"unit": "kg"
+					"kg": 750.0
 				}
 			},
 			"id": "LabProcessor1:Footprint:200"
+		},
+		{
+			"target": "LabProcessor1:Job:101",
+			"resource": {
+				"EngineFuel": {
+					"Diesel": {
+						"l": 350.0
+					}
+				}
+			},
+			"id": "LabProcessor1:UsedResources:201"
 		}
 	]
 }

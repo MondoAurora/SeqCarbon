@@ -5,7 +5,7 @@
 		"version": "1.0"
 	},
 	"data": {
-		"units": {
+		"unit": {
 			"": [
 				"%",
 				"ratio",
@@ -44,22 +44,13 @@
 			"name": {
 				"type": "string"
 			},
-			"unit": {
-				"type": "string"
-			},
-			"value": {
+			"amount": {
+				"collType": "map",
+				"mapKey": "unit",
 				"type": "real"
 			},
 			"address": {
 				"type": "string"
-			},
-			"area": {
-				"type": "include",
-				"refType": "Measurement"
-			},
-			"yield": {
-				"type": "reference",
-				"refType": "Product"
 			},
 			"entityType": {
 				"type": "select",
@@ -86,6 +77,10 @@
 				"type": "reference",
 				"refType": "Site"
 			},
+			"yield": {
+				"type": "reference",
+				"refType": "Product"
+			},
 			"productType": {
 				"type": "select",
 				"options": [
@@ -106,14 +101,6 @@
 			"endJob": {
 				"type": "reference",
 				"refType": "Job"
-			},
-			"amount": {
-				"type": "include",
-				"refType": "Measurement"
-			},
-			"difference": {
-				"type": "include",
-				"refType": "Measurement"
 			},
 			"crop": {
 				"type": "string"
@@ -226,14 +213,19 @@
 					"Electricity"
 				]
 			},
-			"consumption": {
-				"collType": "map",
-				"mapKey": "fuelType",
-				"type": "amount"
+			"resourceType": {
+				"type": "select",
+				"options": [
+					"EngineFuel",
+					"StockMaterial"
+				]
 			},
-			"materials": {
+			"resourceId": {
+				"type": "string"
+			},
+			"resource": {
 				"collType": "map",
-				"mapKey": "StockMaterial",
+				"mapKey": "resourceType,resourceId",
 				"type": "amount"
 			},
 			"indicatorType": {
@@ -279,32 +271,6 @@
 				"type": "string"
 			}
 		},
-		"infoTables": {
-			"consumption": {
-				"Diesel": {
-					"CO2": {
-						"l": {
-							"value": 1.0,
-							"unit": "kg"
-						}
-					},
-					"N2O": {
-						"l": {
-							"value": 0.1,
-							"unit": "kg"
-						}
-					}
-				},
-				"Electricity": {
-					"Electricity": {
-						"kWh": {
-							"value": 1.0,
-							"unit": "kWh"
-						}
-					}
-				}
-			}
-		},
 		"types": {
 			"Login": {
 				"attributes": [
@@ -326,16 +292,6 @@
 							"mandatory",
 							"password"
 						]
-					}
-				]
-			},
-			"Measurement": {
-				"attributes": [
-					{
-						"id": "unit"
-					},
-					{
-						"id": "value"
 					}
 				]
 			},
@@ -391,7 +347,8 @@
 						]
 					},
 					{
-						"id": "area"
+						"id": "area",
+						"def": "amount"
 					},
 					{
 						"id": "site"
@@ -415,6 +372,7 @@
 					},
 					{
 						"id": "area",
+						"def": "amount",
 						"flags": [
 							"optional"
 						]
@@ -429,7 +387,10 @@
 			},
 			"Asset": {
 				"payload": "assetType",
-				"toStrFlds": ["assetType", "extId"],
+				"toStrFlds": [
+					"assetType",
+					"extId"
+				],
 				"attributes": [
 					{
 						"id": "site",
@@ -451,7 +412,10 @@
 				]
 			},
 			"StockMaterial": {
-				"toStrFlds": ["materialType", "extId"],
+				"toStrFlds": [
+					"materialType",
+					"extId"
+				],
 				"payload": "materialType",
 				"attributes": [
 					{
@@ -467,7 +431,10 @@
 			},
 			"Job": {
 				"payload": "jobType",
-				"toStrFlds": ["jobType"],
+				"sort": "date",
+				"toStrFlds": [
+					"jobType"
+				],
 				"attributes": [
 					{
 						"id": "target"
@@ -489,12 +456,7 @@
 					},
 					{
 						"id": "difference",
-						"flags": [
-							"optional"
-						]
-					},
-					{
-						"id": "consumption",
+						"def": "amount",
 						"flags": [
 							"optional"
 						]
@@ -502,7 +464,9 @@
 				]
 			},
 			"JobItem": {
-				"toStrFlds": ["jobItemType"],
+				"toStrFlds": [
+					"jobItemType"
+				],
 				"attributes": [
 					{
 						"id": "job"
@@ -526,7 +490,10 @@
 			},
 			"Product": {
 				"payload": "productType",
-				"toStrFlds": ["productType", "extId"],
+				"toStrFlds": [
+					"productType",
+					"extId"
+				],
 				"attributes": [
 					{
 						"id": "productType"
@@ -585,16 +552,13 @@
 					}
 				]
 			},
-			"Consumption": {
+			"UsedResources": {
 				"attributes": [
 					{
 						"id": "target"
 					},
 					{
-						"id": "materials"
-					},
-					{
-						"id": "consumption"
+						"id": "resource"
 					}
 				]
 			},
@@ -644,6 +608,29 @@
 				"flags": [
 					"hidden"
 				]
+			}
+		},
+		"infoTables": {
+			"EngineFuel": {
+				"Diesel": {
+					"CO2": {
+						"l": {
+							"kg": 1.0
+						}
+					},
+					"N2O": {
+						"l": {
+							"kg": 0.1
+						}
+					}
+				},
+				"Electricity": {
+					"Electricity": {
+						"kWh": {
+							"kWh": 1.0
+						}
+					}
+				}
 			}
 		},
 		"xbrl": {

@@ -92,7 +92,7 @@ public class SeqCarbonFootprintCalculator implements SeqCarbonConsts {
 
 	Map<String, Object> calcItemFootprint(Map<String, Object> item) {
 		Object itemId = item.get(XDC_id);
-		Map<String, Object> fp = seqCarbon.getFootprint(itemId);
+		Map<String, Object> fp = seqCarbon.getCalcInfo(itemId, SQC_Type_Footprint, true);
 
 		if (calculated.add(itemId)) {
 			ArrayList<Map<String, Object>> jobList = itemJobs.get(itemId);
@@ -118,7 +118,7 @@ public class SeqCarbonFootprintCalculator implements SeqCarbonConsts {
 
 	void updateFootprint(Map<String, Object> job, Map<String, Object> item, Map<String, Object> fp) {
 		Object jobId = job.get(XDC_id);
-		Map aggr = new TreeMap((Map) seqCarbon.getFootprint(jobId).getOrDefault(SQC_indicators, Collections.EMPTY_MAP));
+		Map aggr = new TreeMap((Map) seqCarbon.getCalcInfo(jobId, SQC_Type_Footprint, true).getOrDefault(SQC_indicators, Collections.EMPTY_MAP));
 		Map ind;
 		Collection list;
 
@@ -177,7 +177,7 @@ public class SeqCarbonFootprintCalculator implements SeqCarbonConsts {
 
 	public void calcJobFootprint(Map<String, Object> job) {
 		Object itemId = job.get(XDC_id);
-		Map<String, Object> fp = seqCarbon.getFootprint(itemId);
+		Map<String, Object> fp = seqCarbon.getCalcInfo(itemId, SQC_Type_Footprint, true);
 		Map<String, Map> indicators = DustUtils.safeGet(fp, SQC_indicators, MAP_CREATOR);
 
 		indicators.clear();
