@@ -39,7 +39,7 @@ public class SeqCarbonXbrlAgent extends GenAgent implements SeqCarbonConsts {
 		String c = Dust.access(MindAccess.Peek, "", params, XDC_command);
 		String eid = c.replace('/', ':');
 
-		if (!SQC_Footprint.equals(SeqCarbonUtils.getType(eid))) {
+		if (!SQC_Type_Footprint.equals(SeqCarbonUtils.getType(eid))) {
 			return MindStatus.Reject;
 		}
 

@@ -40,13 +40,13 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 		String entityId = DustUtils.getPrefix(eid, ":");
 		Map<String, Object> binary = seqCarbon.getItem(eid);
 
-		if (!SQC_Binary.equals(SeqCarbonUtils.getType(binary))) {
+		if ( !SQC_Type_Binary.equals(SeqCarbonUtils.getType(binary)) ) {
 			return MindStatus.Reject;
 		}
 
 		File f;
 
-		switch (cmd) {
+		switch ( cmd ) {
 		case XDC_CMD_GEN_import:
 
 			String name = DustUtils.buildKey(binary, File.separator, ".", SQC_binaryType, XDC_path);
@@ -72,7 +72,7 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 				@Override
 				public MindStatus agentBegin(Map<String, Object> params) throws Exception {
 					String beginLevel = Dust.access(MindAccess.Peek, "", params, XDC_command);
-					switch (beginLevel) {
+					switch ( beginLevel ) {
 					case XDC_type:
 						type = Dust.access(MindAccess.Peek, "", params, XDC_name);
 						break;
@@ -88,22 +88,23 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 
 					TreeMap<String, Object> pl = new TreeMap<>(payload);
 					payloads.put(tId, pl);
-					
-					if ( SQC_Job.equals(type)) {
-						for ( int ii = 1; ; ++ii ) {
-							String prefix = SQC_JobItem + "." + ii + ".";
+
+					if ( SQC_Type_Job.equals(type) ) {
+						for (int ii = 1; ii < 10; ++ii) {
+							String prefix = SQC_Type_JobItem + "." + ii + ".";
 							Object it = payload.get(prefix + XDC_target);
-							
+
 							if ( null == it ) {
-								break;
+//								Dust.log(EventLevel.Trace, "Skipping job item", binId, prefix);
+								continue;
 							}
-							
+
 							String jobItemBinId = binId + "." + DustUtils.cutPostfix(prefix, ".");
-							Object jobItemId = safeGetTarget(entityId, itemMap, SQC_JobItem, jobItemBinId, binaryMap, null);
-							
+							Object jobItemId = safeGetTarget(entityId, itemMap, SQC_Type_JobItem, jobItemBinId, binaryMap, null);
+
 							TreeMap<String, Object> plItem = new TreeMap<>();
 							plItem.put(SQC_job, binId);
-							for ( Map.Entry<String, Object> epli : payload.entrySet()) {
+							for (Map.Entry<String, Object> epli : payload.entrySet()) {
 								String k = epli.getKey();
 								if ( k.startsWith(prefix) ) {
 									plItem.put(k.substring(prefix.length()), epli.getValue());
@@ -116,12 +117,11 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 					return MindStatus.Accept;
 				}
 
-				public Object safeGetTarget(String entityId, Map<Object, Map<String, Object>> itemMap, String type, Object binId, Map<Object, Object> binaryMap,
-						Map<String, Object> payload) {
+				public Object safeGetTarget(String entityId, Map<Object, Map<String, Object>> itemMap, String type, Object binId, Map<Object, Object> binaryMap, Map<String, Object> payload) {
 					Map<String, Object> targetItem;
 					Object tId = binaryMap.get(binId);
 
-					if (null == tId) {
+					if ( null == tId ) {
 						targetItem = (null == payload) ? seqCarbon.createItem(entityId, type) : seqCarbon.findByData(entityId, type, payload, true);
 						tId = targetItem.get(XDC_id);
 						binaryMap.put(binId, tId);
@@ -149,19 +149,24 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 				Map<String, Object> payload = pe.getValue();
 				Object type = SeqCarbonUtils.getTypeFromId((String) tId);
 
-				if (SQC_Entity.equals(type)) {
+				if ( SQC_Type_Job.equals(type) ) {
 					Dust.log(EventLevel.Info, "hopp");
 				}
 
 				for (Map.Entry<String, Object> pve : payload.entrySet()) {
 					String attKey = pve.getKey();
-					if ("#".equals(attKey)) {
+					if ( "#".equals(attKey) ) {
+						continue;
+					}
+					Object pv = pve.getValue();
+					
+					if ( attKey.startsWith(SQC_Type_JobItem)) {
+//						Dust.log(EventLevel.Trace, "Dropping", tId, attKey, pv);
 						continue;
 					}
 
 					String[] aa = attKey.split("\\.");
 					String attId = aa[aa.length - 1];
-					Object pv = pve.getValue();
 
 					Map<String, Object> aDef = seqCarbon.getAttDef(attId, type);
 					String ct = (String) aDef.getOrDefault(XDC_collType, XDC_one);
@@ -169,7 +174,7 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 
 					Collection coll = null;
 
-					switch (ct) {
+					switch ( ct ) {
 					case XDC_arr:
 						coll = new ArrayList();
 						break;
@@ -177,7 +182,7 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 						coll = new HashSet();
 						break;
 					case XDC_one:
-						if (ref) {
+						if ( ref ) {
 							pv = binaryMap.get(pv);
 						}
 						break;
@@ -187,7 +192,7 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 						for (String m : sm) {
 							int sep = m.indexOf(":");
 							String val = m.substring(sep + 1).trim();
-							if (ref) {
+							if ( ref ) {
 								val = (String) binaryMap.get(val);
 							}
 							om.put(m.substring(0, sep).trim(), val);
@@ -197,11 +202,11 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 						break;
 					}
 
-					if (null != coll) {
+					if ( null != coll ) {
 						String[] sc = ((String) pv).split(",");
 						for (String m : sc) {
 							String val = m.trim();
-							if (ref) {
+							if ( ref ) {
 								val = (String) binaryMap.get(val);
 							}
 							coll.add(val);
@@ -209,79 +214,20 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 						pv = coll;
 					}
 
-//					if (1 < aa.length) {
-//						String t = aa[0];
-//						if (XDC_type.equals(type) && (SQC_JobAsset.equals(t) || SQC_JobMaterial.equals(t))) {
-//
-//						} else {
-//
-//						}
-//					}
-
-					if (null != pv) {
+					if ( null != pv ) {
 						Dust.access(MindAccess.Set, pv, targetItem, (Object[]) aa);
 					}
 				}
-
-//				Collection<Map<String, Object>> attDefs = seqCarbon.getAttDefs(type, payload);
-//
-//				Map<String, Object> target = targetItem;
-//				for (Map<String, Object> aDef : attDefs) {
-//					String ai = (String) aDef.get(XDC_id);
-//
-//					if (ai.startsWith("-")) {
-//						target = new TreeMap<String, Object>();
-//						targetItem.put(XDC_payload, target);
-//						continue;
-//					}
-//					Object pv = payload.get(ai);
-//
-//					String ct = (String) aDef.getOrDefault(XDC_collType, XDC_one);
-//					boolean ref = DustUtils.isEqual("reference", aDef.get(XDC_type));
-//
-//					switch (ct) {
-//					case XDC_arr:
-//					case XDC_set:
-//						String[] sc = ((String) pv).split(",");
-//						List ol = DustUtils.safeGet(target, ai, ARRAY_CREATOR);
-//						ol.clear();
-//						for (String m : sc) {
-//							String val = m.trim();
-//							if (ref) {
-//								val = (String) binaryMap.get(val);
-//							}
-//							ol.add(val);
-//						}
-//						break;
-//					case XDC_one:
-//						if (ref) {
-//							pv = binaryMap.get(pv);
-//						}
-//						targetItem.put(ai, pv);
-//						break;
-//					case XDC_map:
-//						String[] sm = ((String) pv).split(",");
-//						Map om = DustUtils.safeGet(target, ai, SORTEDMAP_CREATOR);
-//						om.clear();
-//						for (String m : sm) {
-//							int sep = m.indexOf(":");
-//							String val = m.substring(sep + 1).trim();
-//							if (ref) {
-//								val = (String) binaryMap.get(val);
-//							}
-//							om.put(m.substring(0, sep).trim(), val);
-//						}
-//						break;
-//					}
-//				}
 			}
-			
-			if (chkDevFlags(XDC_devFlags_test)) {
+
+			if ( chkDevFlags(XDC_devFlags_test) ) {
 				String fn = f.getName();
 				fn = "temp/" + DustUtils.cutPostfix(fn, ".") + "." + DustUtils.strTime() + XDC_FEXT_JSON;
 
-				SeqCarbonUtils.writeJson(new File(fn), SQC_Entity, seqCarbon.getEntityItems(entityId, false));
+				SeqCarbonUtils.writeJson(new File(fn), SQC_Type_Entity, seqCarbon.getEntityItems(entityId, false));
 			}
+
+			seqCarbon.redirectEntityRoot(params, entityId);
 
 			break;
 

@@ -100,6 +100,7 @@ public interface DustConsts {
 	String XDC_CMD_GEN_LOAD = "load";
 	String XDC_CMD_GEN_REFRESH = "refresh";
 	String XDC_CMD_GEN_import = "import";
+	String XDC_CMD_GEN_execute = "execute";
 
 	String XDC_CMD_GEN_begin = "begin";
 	String XDC_CMD_GEN_process = "process";

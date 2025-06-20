@@ -45,7 +45,7 @@ public class SeqCarbonFootprintCalculator implements SeqCarbonConsts {
 			Object target = i.get(XDC_target);
 
 			switch (type) {
-			case SQC_Job:
+			case SQC_Type_Job:
 				jobs.add(i);
 				Collection<String> out = SeqCarbonUtils.getValue(i, XDC_to);
 				if (null == out) {
@@ -63,7 +63,7 @@ public class SeqCarbonFootprintCalculator implements SeqCarbonConsts {
 					}
 				}
 				break;
-			case SQC_Product:
+			case SQC_Type_Product:
 				items.put(i.get(XDC_id), i);
 				break;
 			}
@@ -111,27 +111,8 @@ public class SeqCarbonFootprintCalculator implements SeqCarbonConsts {
 			for (Map.Entry<String, Map> fe : from.entrySet()) {
 				Map m = fe.getValue();
 				String key = fe.getKey();
-				mergeIndicator(target, key, m.get(XDC_unit), (double) m.get(XDC_value));
+				SeqCarbonUtils.mergeAmount(target, key, m.get(XDC_unit), (double) m.get(XDC_value));
 			}
-		}
-	}
-
-	public void mergeIndicator(Map<String, Map> target, String k, Object u, double v) {
-		Map tm = target.get(k);
-		if (null == tm) {
-			tm = new TreeMap();
-			tm.put(XDC_unit, u);
-			tm.put(XDC_value, v);
-			target.put(k, tm);
-		} else {
-			Object tu = tm.get(XDC_unit);
-			double tv = (double) tm.get(XDC_value);
-
-			if (!DustUtils.isEqual(tu, u)) {
-				Dust.log(EventLevel.Warning, "Should convert unit from", u, "to", tm);
-			}
-
-			tm.put(XDC_value, tv + v);
 		}
 	}
 
@@ -217,7 +198,7 @@ public class SeqCarbonFootprintCalculator implements SeqCarbonConsts {
 					double multiplier = (double) eFactor.getOrDefault(XDC_value, 1.0);
 					double eVal = amount * multiplier;
 
-					mergeIndicator(indicators, eType, eFactor.get(XDC_unit), eVal);
+					SeqCarbonUtils.mergeAmount(indicators, eType, eFactor.get(XDC_unit), eVal);
 				}
 			}
 		}

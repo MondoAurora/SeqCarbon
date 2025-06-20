@@ -231,6 +231,11 @@
 				"mapKey": "fuelType",
 				"type": "amount"
 			},
+			"materials": {
+				"collType": "map",
+				"mapKey": "StockMaterial",
+				"type": "amount"
+			},
 			"indicatorType": {
 				"type": "select",
 				"options": [
@@ -577,6 +582,19 @@
 				"attributes": [
 					{
 						"id": "fuelType"
+					}
+				]
+			},
+			"Consumption": {
+				"attributes": [
+					{
+						"id": "target"
+					},
+					{
+						"id": "materials"
+					},
+					{
+						"id": "consumption"
 					}
 				]
 			},

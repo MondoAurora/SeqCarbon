@@ -305,7 +305,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		Collection<Map<String, Object>> items = entityItems.get(entity);
 
 		for (Map<String, Object> i : items) {
-			if (SQC_Footprint.equals(SeqCarbonUtils.getType(i))) {
+			if (SQC_Type_Footprint.equals(SeqCarbonUtils.getType(i))) {
 				if (itemId.equals(i.get(XDC_target))) {
 					fp = i;
 					break;
@@ -314,7 +314,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		}
 
 		if ((null == fp) && createMissing) {
-			fp = createItem(entity, SQC_Footprint);
+			fp = createItem(entity, SQC_Type_Footprint);
 
 			fp.put(XDC_target, itemId);
 			fp.put("protocols", activeProtocols);
@@ -327,7 +327,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		Collection<Map<String, Object>> items = entityItems.get(entity);
 		Map<String, Object> iEntity = null;
 
-		String iKey = DustUtils.sbAppend(null, XDC_SEP_ID, false, entity, SQC_Entity, "0").toString();
+		String iKey = DustUtils.sbAppend(null, XDC_SEP_ID, false, entity, SQC_Type_Entity, "0").toString();
 
 		for (Map<String, Object> i : items) {
 			if (iKey.equals(i.get(XDC_id))) {
@@ -423,6 +423,16 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		}
 
 		return null;
+	}
+
+	public void redirectEntityRoot(Map<String, Object> params, String entityId) throws IOException {
+		HttpServletResponse response = Dust.access(MindAccess.Set, null, params, NET_ATT_SRVCALL_RESPONSE);
+		String redirect = Dust.access(MindAccess.Peek, null, getEntityItems(entityId, false), 0, XDC_id);
+
+		if ( (null != response) && (null != redirect) ) {
+			redirect = redirect.replace(':', '/');
+			response.sendRedirect("/data/get/" + redirect);
+		}
 	}
 
 }

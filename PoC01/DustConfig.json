@@ -4,6 +4,7 @@
 		"auth",
 		"expr",
 		"xbrl",
+		"job",
 		"binary",
 		"portal"
 	],
@@ -31,6 +32,10 @@
 					"prefix": "binary",
 					"target": "binary",
 					"targetStream": "targetStream"
+				},
+				{
+					"prefix": "job",
+					"target": "job"
 				},
 				{
 					"prefix": "login",
@@ -68,6 +73,13 @@
 		"xbrl": {
 			"javaClass": "eco.earth21.seqcarbon.poc01.SeqCarbonXbrlAgent",
 			"targetStream": "targetStream",
+			"seqCarbon": "seqCarbon",
+			"devFlags": [
+				"test"
+			]
+		},
+		"job": {
+			"javaClass": "eco.earth21.seqcarbon.poc01.SeqCarbonJobAgent",
 			"seqCarbon": "seqCarbon",
 			"devFlags": [
 				"test"

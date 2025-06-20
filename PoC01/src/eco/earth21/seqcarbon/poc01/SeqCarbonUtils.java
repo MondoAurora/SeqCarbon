@@ -11,6 +11,7 @@ import eco.earth21.dust.DustException;
 import eco.earth21.dust.utils.DustUtils;
 import eco.earth21.dust.utils.stream.DustStreamJson;
 
+@SuppressWarnings({ "rawtypes", "unchecked" })
 public class SeqCarbonUtils implements SeqCarbonConsts {
 
 	public static String getType(Object item) {
@@ -34,6 +35,33 @@ public class SeqCarbonUtils implements SeqCarbonConsts {
 		
 		return (null == ret) ? defVal : ret;
 	}
+	
+	public static void mergeAmount(Map<String, Map> item, Map<String, Object> amount) {
+		Object u = amount.get(XDC_unit);
+		double v = (Double) amount.get(XDC_value);
+		
+		mergeAmount(item, SQC_amount, u, v);
+	}
+	
+	public static void mergeAmount(Map<String, Map> target, String k, Object u, double v) {
+		Map tm = target.get(k);
+		if (null == tm) {
+			tm = new TreeMap();
+			tm.put(XDC_unit, u);
+			tm.put(XDC_value, v);
+			target.put(k, tm);
+		} else {
+			Object tu = tm.get(XDC_unit);
+			double tv = (double) tm.get(XDC_value);
+
+			if (!DustUtils.isEqual(tu, u)) {
+				Dust.log(EventLevel.Warning, "Should convert unit from", u, "to", tm);
+			}
+
+			tm.put(XDC_value, tv + v);
+		}
+	}
+
 
 	public static void writeJson(File f, String type, Object data) throws Exception {
 		Map<String, Object> full = new HashMap<String, Object>();

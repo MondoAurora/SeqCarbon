@@ -26,13 +26,14 @@ public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamCo
 	
 	String SQC_activeItems = "activeItems";
 	
-	String SQC_Entity = "Entity";
-	
-	String SQC_Job = "Job";
-	String SQC_JobItem = "JobItem";
-	String SQC_Product = "Product";
-	String SQC_Footprint = "Footprint";
-	String SQC_Binary = "Binary";
+	String SQC_Type_Entity = "Entity";
+	String SQC_Type_Asset = "Asset";
+	String SQC_Type_StockMaterial = "StockMaterial";
+	String SQC_Type_Job = "Job";
+	String SQC_Type_JobItem = "JobItem";
+	String SQC_Type_Product = "Product";
+	String SQC_Type_Footprint = "Footprint";
+	String SQC_Type_Binary = "Binary";
 	
 	String SQC_infoTables = "infoTables";
 	String SQC_indicators = "indicators";
@@ -41,10 +42,23 @@ public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamCo
 	String SQC_job = "job";
 	String SQC_startJob = "startJob";
 	String SQC_endJob = "endJob";
+	
+	String SQC_jobStatus = "jobStatus";
+	String SQC_jobType = "jobType";
+	String SQC_jobItemType = "jobItemType";
+	
+	
 
 	String SQC_binaryType = "binaryType";
 	String SQC_binaryPath = "binaryPath";
 	String SQC_itemMap = "itemMap";
+	
+	String SQC_Planned = "Planned";
+	String SQC_Done = "Done";
+	String SQC_Late = "Late";
+	String SQC_Dropped = "Dropped";
+	
+	String SQC_calcFootprints = "calcFootprints";
 	
 	
 

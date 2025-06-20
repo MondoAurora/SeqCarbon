@@ -50,7 +50,7 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 		}
 
 		ArrayList<Map<String, Object>> jl = null;
-		Collection<Map<String, Object>> jil = refItems.get(SQC_JobItem);
+		Collection<Map<String, Object>> jil = refItems.get(SQC_Type_JobItem);
 
 		if (null != jil) {
 			for (Map<String, Object> ji : jil) {
@@ -59,7 +59,7 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 					Map<String, Object> j = items.get(ji.get(SQC_job));
 
 					if ((null != j) && (item != j)) {
-						jl = DustUtils.safeGet(refItems, SQC_Job, ARRAY_CREATOR);
+						jl = DustUtils.safeGet(refItems, SQC_Type_Job, ARRAY_CREATOR);
 						if (!jl.contains(j)) {
 							jl.add(j);
 						}
@@ -96,7 +96,7 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 	public String optGetXbrlLink() {
 		String ret = "";
 
-		if (SQC_Footprint.equals(SeqCarbonUtils.getType(item))) {
+		if (SQC_Type_Footprint.equals(SeqCarbonUtils.getType(item))) {
 			String path = itemId.replace(':', '/');
 			ret = " || <a href=\"/xbrl/" + path + "\" target=\"_blank\">XBRL</a>";
 
@@ -148,10 +148,12 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 					ret = DustUtils.sbAppend(sb, "\n", true, "</ol>").toString();
 				} else if (ret instanceof Map) {
 					StringBuilder sb = new StringBuilder("<ol>");
+					boolean refKey = DustUtils.isEqual("reference", aDef.get("mapKey"));
 					for (Map.Entry<Object, Object> e : ((Map<Object, Object>) ret).entrySet()) {
 						String rc = (String) e.getValue();
+						Object rk = refKey ? idToString((String) e.getKey()) : e.getKey();
 						DustUtils.sbAppend(sb, "", true,
-								"<li>\"" + e.getKey() + "\": <a href=\"/data/get/" + rc.replace(XDC_SEP_ID, "/") + "\">" + idToString(rc) + "</a></li>");
+								"<li>\"" + rk + "\": <a href=\"/data/get/" + rc.replace(XDC_SEP_ID, "/") + "\">" + idToString(rc) + "</a></li>");
 					}
 					ret = DustUtils.sbAppend(sb, "\n", true, "</ol>").toString();
 
