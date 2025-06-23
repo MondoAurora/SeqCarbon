@@ -45,11 +45,6 @@ public class SeqCarbonXbrlAgent extends GenAgent implements SeqCarbonConsts {
 
 		Map<String, Object> footprint = seqCarbon.getItem(eid);
 
-		if (null == footprint) {
-			seqCarbon.fpCalc.recalc(DustUtils.getPrefix(eid, XDC_SEP_ID));
-			footprint = seqCarbon.getItem(eid);
-		}
-
 		String str;
 		Map<String, String> m;
 		Map def;
@@ -67,7 +62,7 @@ public class SeqCarbonXbrlAgent extends GenAgent implements SeqCarbonConsts {
 
 		Map<String, Object> entity = seqCarbon.getItem(Dust.access(MindAccess.Peek, null, DustUtils.getPrefix(eid, ":") + ":Entity:0", XDC_target));
 		Map<String, Object> target = seqCarbon.getItem(Dust.access(MindAccess.Peek, null, footprint, XDC_target));
-		Map<String, Map> indicators = Dust.access(MindAccess.Peek, null, footprint, SQC_indicators);
+		Map<String, Map> indicators = Dust.access(MindAccess.Peek, null, footprint, SQC_footprintTotal);
 
 		m = Dust.access(MindAccess.Peek, null, entity, "extId");
 
@@ -135,7 +130,9 @@ public class SeqCarbonXbrlAgent extends GenAgent implements SeqCarbonConsts {
 
 		for (Map.Entry<String, Map> ie : indicators.entrySet()) {
 			Map data = ie.getValue();
-			DustUtils.safeGet(units, data.get(XDC_unit), uc);
+			for ( Object k : data.keySet() ) {
+				DustUtils.safeGet(units, k, uc);				
+			}
 		}
 
 		Map<String, String> contexts = new TreeMap<String, String>();
@@ -191,12 +188,12 @@ public class SeqCarbonXbrlAgent extends GenAgent implements SeqCarbonConsts {
 			if (null != conv) {
 				String ck = DustUtils.sbAppend(null, "_", false, key, DustUtils.buildKey(conv, "_", null, "dim", "name")).toString();
 
-				Map data = ie.getValue();
+				Map.Entry data = (Map.Entry) ie.getValue().entrySet().iterator().next();
 
 				Map<String, String> f = new TreeMap();
 				f.put(XDC_id, (String) conv.get(XDC_id));
-				f.put(XDC_value, DustUtils.toString(data.get(XDC_value)));
-				f.put(XDC_unit, DustUtils.safeGet(units, data.get(XDC_unit), uc));
+				f.put(XDC_unit, DustUtils.safeGet(units, data.getKey(), uc));
+				f.put(XDC_value, DustUtils.toString(data.getValue()));
 				f.put("ctx", DustUtils.safeGet(contexts, ck, cc, conv));
 
 				facts.add(f);

@@ -6,7 +6,9 @@ import java.io.FileWriter;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
+import java.util.Map;
 
+import org.json.simple.JSONObject;
 import org.json.simple.JSONValue;
 import org.json.simple.parser.JSONParser;
 
@@ -55,5 +57,18 @@ public class DustStreamJson implements DustStreamConsts {
 	public static void writeJson(Writer w, Object ob) throws Exception {
 		JSONValue.writeJSONString(ob, w);
 	}
+	
+	@SuppressWarnings("rawtypes")
+	public static boolean cloneWithJson(Map source, Map target, String keySource, String keyTarget) {
+		Object ob = source.get(keySource);
+		if ( null == ob ) {
+			return false;
+		}
+		String rs= JSONObject.toJSONString((Map) ob);
+		Object clone = JSONValue.parse(rs);
+		target.put(keyTarget, clone);
+		return true;
+	}
+
 
 }

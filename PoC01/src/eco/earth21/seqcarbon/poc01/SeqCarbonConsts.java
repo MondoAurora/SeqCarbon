@@ -61,6 +61,9 @@ public interface SeqCarbonConsts extends DustConsts, DustNetConsts, DustStreamCo
 	
 	String SQC_calcFootprints = "calcFootprints";
 	
+	String SQC_footprintScope3 = "footprintScope3";
+	String SQC_footprintTotal = "footprintTotal";
+	
 	
 
 	String SQC_CMD_xbrl = "xbrl";

@@ -38,8 +38,6 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 	Map<String, CompiledTemplate> templates;
 	Map<String, File> templateFiles;
 
-	SeqCarbonFootprintCalculator fpCalc = new SeqCarbonFootprintCalculator(this);
-
 	@Override
 	protected MindStatus agentInit(Map<String, Object> params) throws Exception {
 
@@ -164,10 +162,6 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		switch (cmd[0]) {
 		case XDC_CMD_GEN_LOAD:
 			loadStore();
-			ret = MindStatus.Pass;
-			break;
-		case XDC_CMD_GEN_REFRESH:
-			fpCalc.recalc(cmd[1]);
 			ret = MindStatus.Pass;
 			break;
 		case XDC_CMD_GEN_list:
@@ -299,6 +293,10 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		Map<String, Object> fp = null;
 		String entity = DustUtils.getPrefix((String) itemId, XDC_SEP_ID);
 		Collection<Map<String, Object>> items = entityItems.get(entity);
+		
+		if ( null == items ) {
+			return null;
+		}
 
 		for (Map<String, Object> i : items) {
 			if (type.equals(SeqCarbonUtils.getType(i))) {
@@ -424,9 +422,9 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		return null;
 	}
 
-	public void redirectEntityRoot(Map<String, Object> params, String entityId) throws IOException {
+	public void redirectEntityRoot(Map<String, Object> params, String entityId, boolean toRoot) throws IOException {
 		HttpServletResponse response = Dust.access(MindAccess.Set, null, params, NET_ATT_SRVCALL_RESPONSE);
-		String redirect = Dust.access(MindAccess.Peek, null, getEntityItems(entityId, false), 0, XDC_id);
+		String redirect = toRoot ? Dust.access(MindAccess.Peek, null, getEntityItems(entityId, false), 0, XDC_id) : entityId;
 
 		if ((null != response) && (null != redirect)) {
 			redirect = redirect.replace(':', '/');

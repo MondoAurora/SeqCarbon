@@ -22,7 +22,7 @@
 	<div style="width:400px; margin:0 auto; padding: 5px;">
 		<table>
 			<tr>
-			  <th colspan=2>@{Ctx.getItemHead()}  @{Ctx.optGetXbrlLink()}</th>
+			  <th colspan=2>@{Ctx.getItemHead()}  @{Ctx.optGetActionLink()}</th>
 			</tr>
 
 			@foreach{attDef : Ctx.getAtts()} 
@@ -53,7 +53,7 @@
 			
 			@foreach{refItem : Ctx.getRefItems(refType)} 
 				<tr>
-					<td>@{Ctx.getItemHead(refItem)}</td>
+					<td>@{Ctx.getItemHead(refItem)} @{Ctx.optGetActionLink(refItem)} </td>
 					@foreach{attDef : typeAtts}
 						<td >@{Ctx.getValueText(refItem, attDef)}</td>
 					@end{}

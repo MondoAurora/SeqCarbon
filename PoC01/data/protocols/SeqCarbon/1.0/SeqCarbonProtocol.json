@@ -228,6 +228,12 @@
 				"mapKey": "resourceType,resourceId",
 				"type": "amount"
 			},
+			"SQC_footprintScope3": {
+				"collType": "map"
+			},
+			"SQC_footprintTotal": {
+				"collType": "map"
+			},
 			"indicatorType": {
 				"type": "select",
 				"options": [
@@ -479,12 +485,6 @@
 					},
 					{
 						"id": "amount"
-					},
-					{
-						"id": "indicators",
-						"flags": [
-							"optional"
-						]
 					}
 				]
 			},
@@ -574,7 +574,10 @@
 						"id": "protocols"
 					},
 					{
-						"id": "indicators"
+						"id": "footprintTotal"
+					},
+					{
+						"id": "footprintScope3"
 					}
 				]
 			},
@@ -628,6 +631,92 @@
 					"Electricity": {
 						"kWh": {
 							"kWh": 1.0
+						}
+					}
+				}
+			},
+			"StockMaterial": {
+				"reg:Herbicide01": {
+					"CO2": {
+						"l": {
+							"kg": 1.0
+						}
+					},
+					"N2O": {
+						"l": {
+							"kg": 0.1
+						}
+					}
+				},
+				"reg:Fungicide01": {
+					"CO2": {
+						"l": {
+							"kg": 1.0
+						}
+					},
+					"N2O": {
+						"l": {
+							"kg": 0.1
+						}
+					}
+				},
+				"reg:Fungicide02": {
+					"CO2": {
+						"l": {
+							"kg": 1.0
+						}
+					},
+					"N2O": {
+						"l": {
+							"kg": 0.1
+						}
+					}
+				},
+				"reg:Insecticide01": {
+					"CO2": {
+						"l": {
+							"kg": 1.0
+						}
+					},
+					"N2O": {
+						"l": {
+							"kg": 0.1
+						}
+					}
+				},
+				"reg:GrowthRegulator01": {
+					"CO2": {
+						"l": {
+							"kg": 1.0
+						}
+					},
+					"N2O": {
+						"l": {
+							"kg": 0.1
+						}
+					}
+				},
+				"reg:FertiliserN01": {
+					"CO2": {
+						"l": {
+							"kg": 0.1
+						}
+					},
+					"N2O": {
+						"l": {
+							"kg": 1.1
+						}
+					}
+				},
+				"reg:Seed_Crop_Wheat_SoftWhite": {
+					"CO2": {
+						"l": {
+							"kg": 1.0
+						}
+					},
+					"N2O": {
+						"l": {
+							"kg": 0.1
 						}
 					}
 				}

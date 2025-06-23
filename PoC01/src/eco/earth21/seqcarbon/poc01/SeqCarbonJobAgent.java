@@ -21,6 +21,8 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 		ArrayList<Map<String, Object>> jobs = new ArrayList<>();
 		Map<Object, Map<String, ArrayList<Map<String, Object>>>> jobItems = new TreeMap<>();
 
+		Map<String, Map<String, Object>> entityInfoTable = new TreeMap<>();
+
 		public JobCalc(String entityId, Collection<Map<String, Object>> entityItems, Map<String, Object> job) {
 			this.entityId = entityId;
 			this.job = job;
@@ -40,6 +42,96 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 		}
 
 		void calcFootprints() {
+
+			Map<String, Map<String, Object>> infoTable = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, seqCarbon.mainProtocol, SQC_infoTables);
+			entityInfoTable.clear();
+
+			Map<String, Object> sti = new TreeMap<>();
+			sti.put(XDC_type, SQC_Type_StockMaterial);
+
+			for (Map.Entry<String, Map<String, Object>> fpe : infoTable.entrySet()) {
+				String type = fpe.getKey();
+
+				for (Map.Entry<String, Object> e : fpe.getValue().entrySet()) {
+					String key = e.getKey();
+					if (SQC_Type_StockMaterial.equals(type)) {
+						sti.put("extId", key);
+						Map<String, Object> st = seqCarbon.findByData(entityId, SQC_Type_StockMaterial, sti, false);
+
+						key = (String) st.get(XDC_id);
+					}
+
+					DustUtils.safeGet(entityInfoTable, type, SORTEDMAP_CREATOR).put(key, e.getValue());
+				}
+			}
+
+			Collection<Map<String, Object>> prodResources = new ArrayList<>();
+
+			for (Map<String, Object> i : seqCarbon.getEntityItems(entityId, false)) {
+				if (SQC_Type_Product.equals(SeqCarbonUtils.getType(i))) {
+					Map<String, Object> f = seqCarbon.getCalcInfo(i.get(XDC_id), SQC_Type_UsedResources, false);
+					if (null != f) {
+						prodResources.add(f);
+					}
+				}
+			}
+
+			for (Map<String, Object> i : prodResources) {
+				Map<String, Object> r = (Map) i.get("resource");
+				Map<String, Map> localEmission = new TreeMap<>();
+
+				for (Map.Entry<String, Object> e1 : r.entrySet()) {
+					String type = e1.getKey();
+					for (Map.Entry<String, Object> e2 : ((Map<String, Object>) e1.getValue()).entrySet()) {
+						String res = e2.getKey();
+						Map<String, Object> amount = (Map<String, Object>) e2.getValue();
+
+						Map<String, Map<String, Object>> emissions = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, entityInfoTable, type, res);
+
+						for (Map.Entry<String, Map<String, Object>> ee : emissions.entrySet()) {
+							Map<String, Object> eev = ee.getValue();
+
+							for (Map.Entry<String, Object> eea : eev.entrySet()) {
+								String unit = eea.getKey();
+								Double aVal = (Double) amount.get(unit);
+
+								if (null != aVal) {
+									Map<String, Double> eFact = (Map<String, Double>) eea.getValue();
+
+									Map<String, Double> ea = DustUtils.safeGet(localEmission, ee.getKey(), SORTEDMAP_CREATOR);
+									SeqCarbonUtils.mergeAmount(ea, eFact, aVal);
+								}
+							}
+						}
+					}
+				}
+
+				if (!localEmission.isEmpty()) {
+					String tid = (String) i.get(XDC_target);
+					Map<String, Object> f = seqCarbon.getCalcInfo(tid, SQC_Type_Footprint, true);
+
+					Object sc3 = f.get(SQC_footprintScope3);
+					if (null != sc3) {
+						aggregateEmission(localEmission, sc3);
+					}
+					f.put(SQC_footprintTotal, localEmission);
+				}
+			}
+		}
+
+		public void optAggregateScope3(Object jobTargetId, Object mi) {
+			Map m;
+			m = items.get(((Map) mi).get(XDC_target));
+			m = seqCarbon.getCalcInfo(m, SQC_Type_Footprint, false);
+			if (null != m) {
+				if (m.containsKey(SQC_footprintScope3)) {
+					Map fpTarget = seqCarbon.getCalcInfo(jobTargetId, SQC_Type_Footprint, true);
+					SeqCarbonUtils.clone(m, fpTarget, SQC_footprintTotal, SQC_footprintScope3);
+				}
+			}
+		}
+
+		private void aggregateEmission(Map<String, Map> localEmission, Object sc3) {
 			// TODO Auto-generated method stub
 
 		}
@@ -47,49 +139,145 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 		void executeJobs() {
 			for (Map<String, Object> j : jobs) {
 				if (SQC_Planned.equals(j.get(SQC_jobStatus))) {
-					Map<String, ArrayList<Map<String, Object>>> ji = jobItems.getOrDefault(j.get(XDC_id), Collections.EMPTY_MAP);
+					Object jobId = j.get(XDC_id);
+					Map<String, ArrayList<Map<String, Object>>> ji = jobItems.getOrDefault(jobId, Collections.EMPTY_MAP);
 					String jt = (String) j.get(SQC_jobType);
 
 					Object jobTargetId = ((Map) j).get(XDC_target);
-					Map<String, Object> res;
+					Map<String, Object> jobTarget = null;
+					Map<String, Object> res = seqCarbon.getCalcInfo(jobTargetId, SQC_Type_UsedResources, true);
+
+					Map m;
+					Map<String, Double> amount;
 
 					if (null != jobTargetId) {
+						jobTarget = items.get(jobTargetId);
+
+						// store consumption in resource
 						for (Object mi : (Iterable) Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "Vehicle")) {
-							Object amount = ((Map) mi).get(SQC_amount);
-							Map m = items.get(((Map) mi).get(XDC_target));
+							amount = (Map<String, Double>) ((Map) mi).get(SQC_amount);
+							m = items.get(((Map) mi).get(XDC_target));
 							String fuelType = Dust.access(MindAccess.Peek, "???", m, XDC_payload, "fuelType");
 
-							res = seqCarbon.getCalcInfo(jobTargetId, SQC_Type_UsedResources, true);
 							m = Dust.access(MindAccess.Get, MAP_CREATOR, res, "resource", "EngineFuel", fuelType);
-							SeqCarbonUtils.mergeAmount(m, (Map<String, Object>) amount, 1.0);
+							SeqCarbonUtils.mergeAmount(m, amount, 1.0);
 						}
+
+						// Incoming Scope3 FP to target (Merge)
+						for (Object mi : (Iterable) Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "ProductIn")) {
+							optAggregateScope3(jobTargetId, mi);
+						}
+
+						// distribute target Scope3 FP to outgoing products by their amount (Split)
+						m = Dust.access(MindAccess.Peek, null, seqCarbon.getCalcInfo(jobTargetId, SQC_Type_Footprint, false), SQC_footprintScope3);
+						if (null != m) {
+							Iterable<Map> pout = Dust.access(MindAccess.Peek, null, ji, "ProductOut");
+							if (null != pout) {
+								amount = new TreeMap<>();
+								for (Map mi : pout) {
+									m = items.get(mi.get(XDC_target));
+									SeqCarbonUtils.mergeAmount(m, (Map<String, Double>) amount, 1.0); // BAD!
+								}
+
+								Map.Entry<String, Double> ae = amount.entrySet().iterator().next();
+								double sum = ae.getValue();
+								String unit = ae.getKey();
+
+								for (Map mi : pout) {
+									double a = Dust.access(MindAccess.Peek, 0.0, items.get(mi.get(XDC_target)), unit);
+									m = items.get(((Map) mi).get(XDC_target));
+									SeqCarbonUtils.mergeAmount(m, amount, a / sum);
+								}
+
+							}
+
+						}
+
 					}
 
 					switch (jt) {
 					case "Buy":
 						for (Object mi : (Iterable) Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "Material")) {
-							Object amount = ((Map) mi).get(SQC_amount);
-							Map m = items.get(((Map) mi).get(XDC_target));
-							SeqCarbonUtils.mergeAmount(m, (Map<String, Object>) amount, 1.0);
+							amount = (Map<String, Double>) ((Map) mi).get(SQC_amount);
+							m = items.get(((Map) mi).get(XDC_target));
+							m = DustUtils.safeGet(m, SQC_amount, SORTEDMAP_CREATOR);
+							SeqCarbonUtils.mergeAmount(m, amount, 1.0);
+						}
+						for (Object mi : (Iterable) Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "ProductIn")) {
+							amount = (Map<String, Double>) ((Map) mi).get(SQC_amount);
+							m = items.get(((Map) mi).get(XDC_target));
+							jobTarget.put("productType", m.get("productType"));
+							SeqCarbonUtils.clone(jobTarget, m, XDC_payload);
+
+							m = DustUtils.safeGet(m, SQC_amount, SORTEDMAP_CREATOR);
+							SeqCarbonUtils.mergeAmount(m, amount, 1.0);
+
+							m = seqCarbon.getCalcInfo(m, SQC_Type_Footprint, false);
+							if (null != m) {
+								Map fpTarget = seqCarbon.getCalcInfo(jobTargetId, SQC_Type_Footprint, true);
+								SeqCarbonUtils.clone(m, fpTarget, SQC_footprintTotal, SQC_footprintScope3);
+							}
 						}
 						break;
 					case "Cultivation":
 						for (Object mi : (Iterable) Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "Material")) {
-							Object amount = ((Map) mi).get(SQC_amount);
+							amount = (Map<String, Double>) ((Map) mi).get(SQC_amount);
 							Object mtid = ((Map) mi).get(XDC_target);
-							Map m = items.get(mtid);
-							SeqCarbonUtils.mergeAmount(m, (Map<String, Object>) amount, -1.0);
+							m = items.get(mtid);
+							m = DustUtils.safeGet(m, SQC_amount, SORTEDMAP_CREATOR);
+							SeqCarbonUtils.mergeAmount(m, amount, -1.0);
 
-							res = seqCarbon.getCalcInfo(jobTargetId, SQC_Type_UsedResources, true);
 							m = Dust.access(MindAccess.Get, MAP_CREATOR, res, "resource", SQC_Type_StockMaterial, mtid);
-							SeqCarbonUtils.mergeAmount(m, (Map<String, Object>) amount, 1.0);
+							SeqCarbonUtils.mergeAmount(m, amount, 1.0);
 						}
 						break;
 					case "Sowing":
+						for (Object mi : (Iterable) Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "Material")) {
+							amount = (Map<String, Double>) ((Map) mi).get(SQC_amount);
+							Object mtid = ((Map) mi).get(XDC_target);
+							m = Dust.access(MindAccess.Get, MAP_CREATOR, res, "resource", SQC_Type_StockMaterial, mtid);
+							SeqCarbonUtils.mergeAmount(m, amount, 1.0);
+							
+							m = items.get(((Map) mi).get(XDC_target));
+							m = DustUtils.safeGet(m, SQC_amount, SORTEDMAP_CREATOR);
+							SeqCarbonUtils.mergeAmount(m, amount, -1.0);
+						}
+
+						for (Object mi : (Iterable) Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "Target")) {
+							Object mtid = ((Map) mi).get(XDC_target);
+							Map<String, Object> resTarget = seqCarbon.getCalcInfo(mtid, SQC_Type_UsedResources, true);
+
+							SeqCarbonUtils.clone(res, resTarget, "resource");
+						}
 						break;
 					case "Harvesting":
+						for (Object mi : (Iterable) Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "ProductOut")) {
+							amount = (Map<String, Double>) ((Map) mi).get(SQC_amount);
+							Object mtid = ((Map) mi).get(XDC_target);
+							m = items.get(mtid);
+							
+							m.put(SQC_startJob, jobId);
+
+							if (DustUtils.isEqual(jobTarget.get("productType"), m.get("productType"))) {
+								jobTarget.put("yield", mtid);
+
+								SeqCarbonUtils.clone(jobTarget, m, XDC_payload);
+
+								Map<String, Object> resTarget = seqCarbon.getCalcInfo(mtid, SQC_Type_UsedResources, true);
+
+								SeqCarbonUtils.clone(res, resTarget, "resource");
+							}
+							
+							m = DustUtils.safeGet(m, SQC_amount, SORTEDMAP_CREATOR);
+							SeqCarbonUtils.mergeAmount(m, amount, 1.0);
+
+						}
 						break;
-					case "Transportation":
+					case "Transport":
+						String target = Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "Target", 0, XDC_target);
+
+						jobTarget.put("facility", target);
+
 						break;
 					}
 
@@ -150,7 +338,7 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 			break;
 		}
 
-		seqCarbon.redirectEntityRoot(params, entityId);
+		seqCarbon.redirectEntityRoot(params, eid, false);
 
 		return ret;
 	}

@@ -5,13 +5,15 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.regex.Pattern;
 
 import eco.earth21.dust.Dust;
 import eco.earth21.dust.DustException;
 import eco.earth21.dust.utils.DustUtils;
 import eco.earth21.dust.utils.stream.DustStreamJson;
 
-@SuppressWarnings({ "rawtypes", "unchecked" })
+@SuppressWarnings({ "rawtypes" })
+//@SuppressWarnings({ "rawtypes", "unchecked" })
 public class SeqCarbonUtils implements SeqCarbonConsts {
 
 	public static String getType(Object item) {
@@ -22,60 +24,56 @@ public class SeqCarbonUtils implements SeqCarbonConsts {
 	public static String getTypeFromId(String id) {
 		return id.split(XDC_SEP_ID)[1];
 	}
-	
+
 	public static <RetType> RetType getValue(Object item, String key) {
 		return getValue(item, key, null);
 	}
-	
+
 	public static <RetType> RetType getValue(Object item, String key, RetType defVal) {
 		RetType ret = Dust.access(MindAccess.Peek, null, item, key);
-		if ( null == ret ) {
+		if (null == ret) {
 			ret = Dust.access(MindAccess.Peek, null, item, XDC_payload, key);
 		}
-		
+
 		return (null == ret) ? defVal : ret;
 	}
-	
-	public static boolean mergeAmount(Map<String, Map> item, Map<String, Object> amount, double ratio) {
-		for ( Map.Entry<String, Object> ae : amount.entrySet()) {
-			if ( mergeAmount(item, SQC_amount, ae.getKey(), ((Double) ae.getValue()) * ratio) ) {
+
+	public static boolean mergeAmount(Map<String, Double> item, Map<String, Double> amount, double ratio) {
+		for (Map.Entry<String, Double> ae : amount.entrySet()) {
+			if (mergeAmount(item, ae.getKey(),  ae.getValue() * ratio)) {
 				return true;
 			}
 		}
-		
+
 		return false;
 	}
-	
-	public static boolean mergeAmount(Map<String, Map> target, String k, Object u, double v) {
-		Map tm = target.get(k);
-		if (null == tm) {
-			tm = new TreeMap();
-			tm.put(u, v);
-			target.put(k, tm);
-		} else {
-			Double tv = (Double) tm.get(u);
 
-			if (null == tv) {
-				Dust.log(EventLevel.Warning, "Should convert unit from", u, "to", tm);
+	public static boolean mergeAmount(Map<String, Double> target, String u, double v) {
+		Double tv = target.get(u);
+
+		if (null == tv) {
+			if (target.isEmpty()) {
+				target.put(u, v);
+			} else {
+				Dust.log(EventLevel.Warning, "Should convert unit from", u, "to", target);
 				return false;
 			}
-
-			tm.put(u, tv + v);
+		} else {
+			target.put(u, tv + v);		
 		}
-		
+
 		return true;
 	}
 
-
 	public static void writeJson(File f, String type, Object data) throws Exception {
 		Map<String, Object> full = new HashMap<String, Object>();
-		
+
 		Map<String, Object> meta = new TreeMap<String, Object>();
 		meta.put(XDC_type, type);
 		meta.put(XDC_author, SQC_META_author);
 		meta.put(XDC_version, SQC_META_version);
 		meta.put(XDC_date, DustUtils.strTime());
-		
+
 		full.put(XDC_meta, meta);
 		full.put(XDC_data, data);
 
@@ -84,14 +82,28 @@ public class SeqCarbonUtils implements SeqCarbonConsts {
 
 	public static <RetType> RetType readJson(File f, String type) throws Exception {
 		Map<String, Object> full = DustStreamJson.readJson(f);
-		
+
 		Map<String, Object> meta = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, full, XDC_meta);
-		
-		if ( !(boolean) Dust.access(MindAccess.Check, type, meta, XDC_type) ) {
+
+		if (!(boolean) Dust.access(MindAccess.Check, type, meta, XDC_type)) {
 			DustException.wrap(null, "invalid meta type in configuration", f.getCanonicalPath(), meta, "Expected", type);
 		}
-		
+
 		return Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, full, XDC_data);
+	}
+
+	public static boolean clone(Map source, Map target, String key) {
+		return clone(source, target, key, key);
+	}
+
+	public static boolean clone(Map source, Map target, String keySource, String keyTarget) {
+		return DustStreamJson.cloneWithJson(source, target, keySource, keyTarget);
+	}
+
+	private static Pattern PT_ID = Pattern.compile("\\w+:\\w+:\\d+");
+	
+	public static boolean isRef(String str) {
+		return PT_ID.matcher(str).matches();
 	}
 
 }

@@ -380,8 +380,8 @@ public class DustUtils implements DustUtilsConsts {
 		int sfl;
 		int[] sgn;
 
-		public MapComparator(String fieldList, String sep) {
-			this(fieldList.split(sep));
+		public MapComparator(String fieldList, Character sep) {
+			this(fieldList.split(sep.toString()));
 		}
 
 		public MapComparator(String... fieldList) {

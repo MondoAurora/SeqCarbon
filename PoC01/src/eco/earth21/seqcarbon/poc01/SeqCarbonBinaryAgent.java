@@ -227,7 +227,7 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 				SeqCarbonUtils.writeJson(new File(fn), SQC_Type_Entity, seqCarbon.getEntityItems(entityId, false));
 			}
 
-			seqCarbon.redirectEntityRoot(params, entityId);
+			seqCarbon.redirectEntityRoot(params, entityId, true);
 
 			break;
 

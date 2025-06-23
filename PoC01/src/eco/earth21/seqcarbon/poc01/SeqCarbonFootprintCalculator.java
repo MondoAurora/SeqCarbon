@@ -111,7 +111,7 @@ public class SeqCarbonFootprintCalculator implements SeqCarbonConsts {
 			for (Map.Entry<String, Map> fe : from.entrySet()) {
 				Map m = fe.getValue();
 				String key = fe.getKey();
-				SeqCarbonUtils.mergeAmount(target, key, m.get(XDC_unit), (double) m.get(XDC_value));
+	//			SeqCarbonUtils.mergeAmount(target, m.get(XDC_unit), (double) m.get(XDC_value));
 			}
 		}
 	}
@@ -198,7 +198,7 @@ public class SeqCarbonFootprintCalculator implements SeqCarbonConsts {
 					double multiplier = (double) eFactor.getOrDefault(XDC_value, 1.0);
 					double eVal = amount * multiplier;
 
-					SeqCarbonUtils.mergeAmount(indicators, eType, eFactor.get(XDC_unit), eVal);
+//					SeqCarbonUtils.mergeAmount(indicators, eType, eFactor.get(XDC_unit), eVal);
 				}
 			}
 		}

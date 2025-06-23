@@ -8,6 +8,7 @@ import java.util.TreeMap;
 
 import eco.earth21.dust.Dust;
 import eco.earth21.dust.utils.DustUtils;
+import eco.earth21.dust.utils.DustUtils.MapComparator;
 
 @SuppressWarnings({ "unchecked", "rawtypes" })
 public class SeqCarbonMvelCtx implements SeqCarbonConsts {
@@ -15,10 +16,10 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 	SeqCarbonAgent seqCarbon;
 	Object protocol;
 
-	Object item;
+	Map item;
 	String itemId;
 	String itemType;
-	Map<String, Collection<Map<String, Object>>> refItems = new TreeMap<>();
+	Map<String, ArrayList<Map<String, Object>>> refItems = new TreeMap<>();
 
 	Map<String, Map<String, Object>> items = new TreeMap<>();
 
@@ -27,7 +28,7 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 		this.protocol = seqCarbon.mainProtocol;
 	}
 
-	public void setSingleItem(Object item, Collection<Map<String, Object>> allItems) {
+	public void setSingleItem(Map item, Collection<Map<String, Object>> allItems) {
 		this.item = item;
 
 		refItems.clear();
@@ -46,6 +47,14 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 				if (DustUtils.isEqual("Entity", itemType) || DustUtils.findRec(itemId, i)) {
 					DustUtils.safeGet(refItems, type, ARRAY_CREATOR).add(i);
 				}
+			}
+		}
+
+		for (Map.Entry<String, ArrayList<Map<String, Object>>> re : refItems.entrySet()) {
+			String sort = Dust.access(MindAccess.Peek, null, protocol, "types", re.getKey(), XDC_sort);
+			if (!DustUtils.isEmpty(sort)) {
+				MapComparator mc = new MapComparator(sort, ',');
+				re.getValue().sort(mc);
 			}
 		}
 
@@ -93,14 +102,27 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 		return getItemHead(item);
 	}
 
-	public String optGetXbrlLink() {
+	public String optGetActionLink() {
+		return optGetActionLink((Map) item);
+	}
+
+	public String optGetActionLink(Map i) {
 		String ret = "";
 
-		if (SQC_Type_Footprint.equals(SeqCarbonUtils.getType(item))) {
-			String path = itemId.replace(':', '/');
-			ret = " || <a href=\"/xbrl/" + path + "\" target=\"_blank\">XBRL</a>";
+		String path = ((String) i.get(XDC_id)).replace(':', '/');
+		String type = SeqCarbonUtils.getType(i);
 
+		switch (type) {
+		case SQC_Type_Footprint:
+			ret = " || <a href=\"/xbrl/" + path + "\" target=\"_blank\">XBRL</a>";
+			break;
+		case SQC_Type_Job:
+			if ((boolean) Dust.access(MindAccess.Check, SQC_Planned, i, SQC_jobStatus)) {
+				ret = " || <a href=\"/job/execute/" + path + "\" target=\"_blank\">Do!</a>";
+			}
+			break;
 		}
+
 		return ret;
 	}
 
@@ -136,52 +158,56 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 			ret = Dust.access(MindAccess.Peek, null, i, "payload", attId);
 		}
 
-		if (null != ret) {
-			Map<String, Object> aDef = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, protocol, "attributes", attId);
+		return valToHtml(ret);
+	}
 
-			if (DustUtils.isEqual("reference", aDef.get(XDC_type))) {
-				if (ret instanceof Collection) {
-					StringBuilder sb = new StringBuilder("<ol>");
-					for (String rc : ((Collection<String>) ret)) {
-						DustUtils.sbAppend(sb, "", true, "<li><a href=\"/data/get/" + rc.replace(XDC_SEP_ID, "/") + "\">" + idToString(rc) + "</a></li>");
-					}
-					ret = DustUtils.sbAppend(sb, "\n", true, "</ol>").toString();
-				} else if (ret instanceof Map) {
-					StringBuilder sb = new StringBuilder("<ol>");
-					boolean refKey = DustUtils.isEqual("reference", aDef.get("mapKey"));
-					for (Map.Entry<Object, Object> e : ((Map<Object, Object>) ret).entrySet()) {
-						String rc = (String) e.getValue();
-						Object rk = refKey ? idToString((String) e.getKey()) : e.getKey();
-						DustUtils.sbAppend(sb, "", true,
-								"<li>\"" + rk + "\": <a href=\"/data/get/" + rc.replace(XDC_SEP_ID, "/") + "\">" + idToString(rc) + "</a></li>");
-					}
-					ret = DustUtils.sbAppend(sb, "\n", true, "</ol>").toString();
+	public String strToHtml(String str) {
+		if ( SeqCarbonUtils.isRef(str) ) {
+			str = "<a href=\"/data/get/" + str.replace(XDC_SEP_ID, "/") + "\">" + idToString(str) + "</a>";
+		}
+		
+		return str;
+	}
 
-				} else {
-					ret = "<a href=\"/data/get/" + ((String) ret).replace(XDC_SEP_ID, "/") + "\">" + idToString((String) ret) + "</a>";
-				}
-			} else {
-				long level = Dust.access(MindAccess.Peek, 0L, attDef, "level");
-				if (0 < level) {
-					ret = ((String) ret).split("/")[(int) level - 1];
-				}
+	public String valToHtml(Object value) {
+		if ( null == value ) {
+			return "";
+		}
+		
+		String ret;
+		
+		if (value instanceof Collection) {
+			StringBuilder sb = new StringBuilder("<ol>");
+			for (Object rc : (Collection) value) {
+				DustUtils.sbAppend(sb, "", true, "<li> ", valToHtml(rc), " </li>\n");
 			}
+			ret = DustUtils.sbAppend(sb, "\n", true, "</ol>").toString();
+		} else if (value instanceof Map) {
+			StringBuilder sb = new StringBuilder("<ul>");
+			for (Map.Entry<Object, Object> e : ((Map<Object, Object>) value).entrySet()) {
+				DustUtils.sbAppend(sb, "", true, "<li> ", strToHtml((String)e.getKey()), ": ", valToHtml(e.getValue()), " </li>");
+			}
+			ret = DustUtils.sbAppend(sb, "\n", true, "</ul>").toString();
+		} else {
+			ret = strToHtml(DustUtils.toString(value));
 		}
 
-		return DustUtils.toString(ret);
+		return ret;
 	}
 
 	String idToString(String id) {
 		String type = SeqCarbonUtils.getTypeFromId(id);
 
-		StringBuilder sb = new StringBuilder(DustUtils.getPrefix(id, ":")).append(" ").append(type).append(" [").append(DustUtils.getPostfix(id, ":")).append("]");
+		StringBuilder sb = new StringBuilder(DustUtils.getPrefix(id, ":")).append("[").append(DustUtils.getPostfix(id, ":")).append("]: ");
 
 		Collection<String> toStrFlds = Dust.access(MindAccess.Peek, null, protocol, "types", type, XDC_toStrFlds);
 		if (null != toStrFlds) {
 			Map ii = items.get(id);
 			if (null != ii) {
-				sb.append(": ").append(DustUtils.buildKey(ii, " ", "", toStrFlds.toArray()));
+				sb.append(DustUtils.buildKey(ii, " ", "", toStrFlds.toArray()));
 			}
+		} else {
+			sb.append(type);
 		}
 
 		return sb.toString();
