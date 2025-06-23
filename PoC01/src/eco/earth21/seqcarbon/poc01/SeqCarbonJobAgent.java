@@ -317,28 +317,31 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 		String entityId = DustUtils.getPrefix(eid, ":");
 		Map<String, Object> job = seqCarbon.getItem(eid);
 
-		if ((null != job) && !SQC_Type_Job.equals(SeqCarbonUtils.getType(job))) {
-			return MindStatus.Reject;
-		}
-
 		Collection<Map<String, Object>> ei = seqCarbon.getEntityItems(entityId, false);
 		if (null == ei) {
 			return MindStatus.Reject;
 		}
 
 		JobCalc jc = new JobCalc(entityId, ei, job);
+		
+		boolean redirectRoot = false;
 
 		switch (cmd) {
 		case XDC_CMD_GEN_execute:
+			if ((null != job) && !SQC_Type_Job.equals(SeqCarbonUtils.getType(job))) {
+				return MindStatus.Reject;
+			}
+
 			jc.executeJobs();
 			break;
 		case SQC_calcFootprints:
 			jc.calcFootprints();
-
+//			redirectRoot = true;
+//			eid = entityId;
 			break;
 		}
 
-		seqCarbon.redirectEntityRoot(params, eid, false);
+		seqCarbon.redirectEntityRoot(params, eid, redirectRoot);
 
 		return ret;
 	}
