@@ -55,8 +55,12 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 				for (Map.Entry<String, Object> e : fpe.getValue().entrySet()) {
 					String key = e.getKey();
 					if (SQC_Type_StockMaterial.equals(type)) {
-						sti.put("extId", key);
 						Map<String, Object> st = seqCarbon.findByData(entityId, SQC_Type_StockMaterial, sti, false);
+						
+						if ( null == st ) {
+							continue;
+						}
+						sti.put("extId", key);
 
 						key = (String) st.get(XDC_id);
 					}
@@ -78,7 +82,15 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 
 			for (Map<String, Object> i : prodResources) {
 				Map<String, Object> r = (Map) i.get("resource");
-				Map<String, Map> localEmission = new TreeMap<>();
+				if ( null == r ) {
+					continue;
+				}
+
+				String tid = (String) i.get(XDC_target);
+				
+				Map<String, Map> fp3 = Dust.access(MindAccess.Peek, null, seqCarbon.getCalcInfo(tid, SQC_Type_Footprint, false), SQC_footprintScope3);
+				
+				Map<String, Map> calcEmission =  ( null == fp3 ) ? new TreeMap<>() : SeqCarbonUtils.clone(fp3);
 
 				for (Map.Entry<String, Object> e1 : r.entrySet()) {
 					String type = e1.getKey();
@@ -98,7 +110,7 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 								if (null != aVal) {
 									Map<String, Double> eFact = (Map<String, Double>) eea.getValue();
 
-									Map<String, Double> ea = DustUtils.safeGet(localEmission, ee.getKey(), SORTEDMAP_CREATOR);
+									Map<String, Double> ea = DustUtils.safeGet(calcEmission, ee.getKey(), SORTEDMAP_CREATOR);
 									SeqCarbonUtils.mergeAmount(ea, eFact, aVal);
 								}
 							}
@@ -106,23 +118,17 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 					}
 				}
 
-				if (!localEmission.isEmpty()) {
-					String tid = (String) i.get(XDC_target);
+				if (!calcEmission.isEmpty()) {
 					Map<String, Object> f = seqCarbon.getCalcInfo(tid, SQC_Type_Footprint, true);
-
-					Object sc3 = f.get(SQC_footprintScope3);
-					if (null != sc3) {
-						aggregateEmission(localEmission, sc3);
-					}
-					f.put(SQC_footprintTotal, localEmission);
+					f.put(SQC_footprintTotal, calcEmission);
 				}
 			}
 		}
 
 		public void optAggregateScope3(Object jobTargetId, Object mi) {
 			Map m;
-			m = items.get(((Map) mi).get(XDC_target));
-			m = seqCarbon.getCalcInfo(m, SQC_Type_Footprint, false);
+//			m = seqCarbon.getItem((String)((Map) mi).get(XDC_target));
+			m = seqCarbon.getCalcInfo(((Map) mi).get(XDC_target), SQC_Type_Footprint, false);
 			if (null != m) {
 				if (m.containsKey(SQC_footprintScope3)) {
 					Map fpTarget = seqCarbon.getCalcInfo(jobTargetId, SQC_Type_Footprint, true);
@@ -157,7 +163,16 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 						for (Object mi : (Iterable) Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "Vehicle")) {
 							amount = (Map<String, Double>) ((Map) mi).get(SQC_amount);
 							m = items.get(((Map) mi).get(XDC_target));
-							String fuelType = Dust.access(MindAccess.Peek, "???", m, XDC_payload, "fuelType");
+							String fuelType = Dust.access(MindAccess.Peek, "???", m, "fuelType");
+
+							m = Dust.access(MindAccess.Get, MAP_CREATOR, res, "resource", "EngineFuel", fuelType);
+							SeqCarbonUtils.mergeAmount(m, amount, 1.0);
+						}
+
+						for (Object mi : (Iterable) Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "Facility")) {
+							amount = (Map<String, Double>) ((Map) mi).get(SQC_amount);
+							m = items.get(((Map) mi).get(XDC_target));
+							String fuelType = Dust.access(MindAccess.Peek, "???", m, "fuelType");
 
 							m = Dust.access(MindAccess.Get, MAP_CREATOR, res, "resource", "EngineFuel", fuelType);
 							SeqCarbonUtils.mergeAmount(m, amount, 1.0);
@@ -169,14 +184,13 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 						}
 
 						// distribute target Scope3 FP to outgoing products by their amount (Split)
-						m = Dust.access(MindAccess.Peek, null, seqCarbon.getCalcInfo(jobTargetId, SQC_Type_Footprint, false), SQC_footprintScope3);
-						if (null != m) {
+						Map scope3FP = Dust.access(MindAccess.Peek, null, seqCarbon.getCalcInfo(jobTargetId, SQC_Type_Footprint, false), SQC_footprintScope3);
+						if (null != scope3FP) {
 							Iterable<Map> pout = Dust.access(MindAccess.Peek, null, ji, "ProductOut");
 							if (null != pout) {
 								amount = new TreeMap<>();
 								for (Map mi : pout) {
-									m = items.get(mi.get(XDC_target));
-									SeqCarbonUtils.mergeAmount(m, (Map<String, Double>) amount, 1.0); // BAD!
+									SeqCarbonUtils.mergeAmount((Map<String, Double>) amount, (Map<String, Double>) mi.get(SQC_amount), 1.0); // BAD!
 								}
 
 								Map.Entry<String, Double> ae = amount.entrySet().iterator().next();
@@ -184,15 +198,16 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 								String unit = ae.getKey();
 
 								for (Map mi : pout) {
-									double a = Dust.access(MindAccess.Peek, 0.0, items.get(mi.get(XDC_target)), unit);
-									m = items.get(((Map) mi).get(XDC_target));
-									SeqCarbonUtils.mergeAmount(m, amount, a / sum);
+									double a = Dust.access(MindAccess.Peek, 0.0, (Map<String, Double>) mi.get(SQC_amount), unit);
+									double ratio = a / sum;
+
+									Map s3FPOut = seqCarbon.getCalcInfo(mi.get(XDC_target), SQC_Type_Footprint, true);
+									Map mfp = SeqCarbonUtils.clone(scope3FP);
+									SeqCarbonUtils.applyRatio(mfp, ratio);
+									s3FPOut.put(SQC_footprintScope3, mfp);
 								}
-
 							}
-
 						}
-
 					}
 
 					switch (jt) {
@@ -205,18 +220,29 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 						}
 						for (Object mi : (Iterable) Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "ProductIn")) {
 							amount = (Map<String, Double>) ((Map) mi).get(SQC_amount);
-							m = items.get(((Map) mi).get(XDC_target));
+							Object miId = ((Map) mi).get(XDC_target);
+							m = seqCarbon.getItem((String) miId);
 							jobTarget.put("productType", m.get("productType"));
-							SeqCarbonUtils.clone(jobTarget, m, XDC_payload);
+							SeqCarbonUtils.clone(m, jobTarget, XDC_payload);
 
-							m = DustUtils.safeGet(m, SQC_amount, SORTEDMAP_CREATOR);
+							if (null == amount) {
+								amount = (Map<String, Double>) ((Map) m).get(SQC_amount);
+							}
+							m = DustUtils.safeGet(jobTarget, SQC_amount, SORTEDMAP_CREATOR);
 							SeqCarbonUtils.mergeAmount(m, amount, 1.0);
 
-							m = seqCarbon.getCalcInfo(m, SQC_Type_Footprint, false);
+							m = seqCarbon.getCalcInfo(miId, SQC_Type_Footprint, false);
 							if (null != m) {
 								Map fpTarget = seqCarbon.getCalcInfo(jobTargetId, SQC_Type_Footprint, true);
 								SeqCarbonUtils.clone(m, fpTarget, SQC_footprintTotal, SQC_footprintScope3);
 							}
+						}
+						String ta = Dust.access(MindAccess.Peek, null, ji, "Target", 0, XDC_target);
+						if (null != ta) {
+							jobTarget.put("facility", ta);
+						}
+						if ( (null != jobTarget) && SQC_Type_Product.equals(SeqCarbonUtils.getType(jobTarget))) {
+							jobTarget.put(SQC_startJob, jobId);
 						}
 						break;
 					case "Cultivation":
@@ -237,7 +263,7 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 							Object mtid = ((Map) mi).get(XDC_target);
 							m = Dust.access(MindAccess.Get, MAP_CREATOR, res, "resource", SQC_Type_StockMaterial, mtid);
 							SeqCarbonUtils.mergeAmount(m, amount, 1.0);
-							
+
 							m = items.get(((Map) mi).get(XDC_target));
 							m = DustUtils.safeGet(m, SQC_amount, SORTEDMAP_CREATOR);
 							SeqCarbonUtils.mergeAmount(m, amount, -1.0);
@@ -255,7 +281,7 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 							amount = (Map<String, Double>) ((Map) mi).get(SQC_amount);
 							Object mtid = ((Map) mi).get(XDC_target);
 							m = items.get(mtid);
-							
+
 							m.put(SQC_startJob, jobId);
 
 							if (DustUtils.isEqual(jobTarget.get("productType"), m.get("productType"))) {
@@ -267,17 +293,57 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 
 								SeqCarbonUtils.clone(res, resTarget, "resource");
 							}
-							
+
 							m = DustUtils.safeGet(m, SQC_amount, SORTEDMAP_CREATOR);
 							SeqCarbonUtils.mergeAmount(m, amount, 1.0);
 
 						}
 						break;
 					case "Transport":
-						String target = Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "Target", 0, XDC_target);
+						String target = Dust.access(MindAccess.Peek, null, ji, "Target", 0, XDC_target);
 
 						jobTarget.put("facility", target);
 
+						break;
+					case "Split":
+						for (Object mi : (Iterable) Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, ji, "ProductOut")) {
+							amount = (Map<String, Double>) ((Map) mi).get(SQC_amount);
+							Object miId = ((Map) mi).get(XDC_target);
+							m = seqCarbon.getItem((String) miId);
+							m.put("productType", jobTarget.get("productType"));
+							SeqCarbonUtils.clone(jobTarget, m, XDC_payload);
+							String ta1 = Dust.access(MindAccess.Peek, null, ji, "Target", 0, XDC_target);
+							if (null != ta1) {
+								m.put("facility", ta1);
+							}
+							if ( SQC_Type_Product.equals(m.get(XDC_type))) {
+								m.put(SQC_startJob, jobId);
+							}
+
+							if (null == amount) {
+								amount = (Map<String, Double>) ((Map) m).get(SQC_amount);
+							}
+							m = DustUtils.safeGet(m, SQC_amount, SORTEDMAP_CREATOR);
+							SeqCarbonUtils.mergeAmount(m, amount, 1.0);
+
+							m = seqCarbon.getCalcInfo(miId, SQC_Type_Footprint, false);
+							if (null != m) {
+								Map fpTarget = seqCarbon.getCalcInfo(jobTargetId, SQC_Type_Footprint, true);
+								SeqCarbonUtils.clone(m, fpTarget, SQC_footprintTotal, SQC_footprintScope3);
+							}
+						}
+						
+						if ( SQC_Type_Product.equals(jobTarget.get(XDC_type))) {
+							jobTarget.put(SQC_endJob, jobId);
+						}
+
+
+						break;
+					case "Merge":
+						break;
+					case "Sell":
+						jobTarget.put(SQC_endJob, jobId);
+						jobTarget.remove("facility");
 						break;
 					}
 
@@ -323,7 +389,7 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 		}
 
 		JobCalc jc = new JobCalc(entityId, ei, job);
-		
+
 		boolean redirectRoot = false;
 
 		switch (cmd) {

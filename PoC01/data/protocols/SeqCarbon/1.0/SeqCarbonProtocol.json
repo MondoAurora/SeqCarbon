@@ -413,6 +413,9 @@
 						"level": 2
 					},
 					{
+						"id": "fuelType"
+					},
+					{
 						"id": "extId"
 					}
 				]
@@ -542,13 +545,6 @@
 					},
 					{
 						"id": "variety"
-					}
-				]
-			},
-			"Vehicle": {
-				"attributes": [
-					{
-						"id": "fuelType"
 					}
 				]
 			},

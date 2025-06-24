@@ -29,10 +29,16 @@
 			"id": "LabFarm2:Parcel:2"
 		},
 		{
+			"id": "LabFarm2:Product:1000"
+		},
+		{
 			"binaryType": "entityUpload",
 			"binaryFormat": "xlsx",
 			"path": "LabFarm2_2024.xlsx",
-			"id": "LabFarm2:Binary:3"
+			"id": "LabFarm2:Binary:3",
+			"itemMap": {
+				"Product:1": "LabFarm2:Product:1000"
+			}
 		}
 	]
 }

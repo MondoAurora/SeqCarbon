@@ -150,7 +150,7 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 				Object type = SeqCarbonUtils.getTypeFromId((String) tId);
 
 				if ( SQC_Type_Job.equals(type) ) {
-					Dust.log(EventLevel.Info, "hopp");
+//					Dust.log(EventLevel.Info, "hopp");
 				}
 
 				for (Map.Entry<String, Object> pve : payload.entrySet()) {
@@ -183,7 +183,10 @@ public class SeqCarbonBinaryAgent extends GenAgent implements SeqCarbonConsts {
 						break;
 					case XDC_one:
 						if ( ref ) {
-							pv = binaryMap.get(pv);
+							if ( "LabMerchant:Entity:0".equals(pv)) {
+								Dust.log(EventLevel.Trace, "hopp");
+							}
+							pv = SeqCarbonUtils.isRef((String) pv) ? pv : binaryMap.get(pv);
 						}
 						break;
 					case XDC_map:

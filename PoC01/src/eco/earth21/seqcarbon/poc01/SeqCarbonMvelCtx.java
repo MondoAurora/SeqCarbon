@@ -163,7 +163,7 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 
 	public String strToHtml(String str) {
 		if ( SeqCarbonUtils.isRef(str) ) {
-			str = "<a href=\"/data/get/" + str.replace(XDC_SEP_ID, "/") + "\">" + idToString(str) + "</a>";
+			str = "<a role=\"button\" href=\"/data/get/" + str.replace(XDC_SEP_ID, "/") + "\">" + idToString(str) + "</a>";
 		}
 		
 		return str;

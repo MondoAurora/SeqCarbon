@@ -70,5 +70,12 @@ public class DustStreamJson implements DustStreamConsts {
 		return true;
 	}
 
+	@SuppressWarnings("rawtypes")
+	public static Map cloneWithJson(Map map) {
+		String rs= JSONObject.toJSONString(map);
+		Object clone = JSONValue.parse(rs);
+		return (Map) clone;
+	}
+
 
 }

@@ -12,8 +12,8 @@ import eco.earth21.dust.DustException;
 import eco.earth21.dust.utils.DustUtils;
 import eco.earth21.dust.utils.stream.DustStreamJson;
 
-@SuppressWarnings({ "rawtypes" })
-//@SuppressWarnings({ "rawtypes", "unchecked" })
+//@SuppressWarnings({ "rawtypes" })
+@SuppressWarnings({ "rawtypes", "unchecked" })
 public class SeqCarbonUtils implements SeqCarbonConsts {
 
 	public static String getType(Object item) {
@@ -92,6 +92,10 @@ public class SeqCarbonUtils implements SeqCarbonConsts {
 		return Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, full, XDC_data);
 	}
 
+	public static Map clone(Map map) {
+		return DustStreamJson.cloneWithJson(map);
+	}
+
 	public static boolean clone(Map source, Map target, String key) {
 		return clone(source, target, key, key);
 	}
@@ -106,4 +110,16 @@ public class SeqCarbonUtils implements SeqCarbonConsts {
 		return PT_ID.matcher(str).matches();
 	}
 
+	public static void applyRatio(Map map, double ratio) {
+		for ( Object key : map.keySet().toArray() ) {
+			Object val = map.get(key);
+			
+			if ( val instanceof Map ) {
+				applyRatio((Map) val, ratio);
+			} else if (val instanceof Double ) {
+				val = ((Double) val) * ratio;
+				map.put(key, val);
+			}
+		}
+	}
 }
