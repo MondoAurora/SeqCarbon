@@ -6,6 +6,7 @@
 		"xbrl",
 		"job",
 		"binary",
+		"qrcode",
 		"portal"
 	],
 	"agents": {
@@ -31,6 +32,11 @@
 				{
 					"prefix": "binary",
 					"target": "binary",
+					"targetStream": "targetStream"
+				},
+				{
+					"prefix": "qrcode",
+					"target": "qrcode",
 					"targetStream": "targetStream"
 				},
 				{
@@ -93,6 +99,13 @@
 				"test"
 			]
 		},
+		"qrcode": {
+			"javaClass": "eco.earth21.seqcarbon.poc01.SeqCarbonQRCodeAgent",
+			"seqCarbon": "seqCarbon",
+			"devFlags": [
+				"test"
+			]
+		},
 		"seqCarbon": {
 			"javaClass": "eco.earth21.seqcarbon.poc01.SeqCarbonAgent",
 			"entities": "data/entities",
@@ -103,7 +116,14 @@
 			"mainProtocol": "seqcarbon",
 			"templates": {
 				"propertySheet": "seqcarbon:PropertySheet.mvel.html"
-			}
+			},
+			"csv": [
+				"Product=target",
+				"Footprint=id",
+				"Protocols=protocols",
+				"ProductURL=_target",
+				"FootprintURL=_id"
+			]
 		}
 	}
 }

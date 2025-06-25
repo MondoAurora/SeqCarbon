@@ -137,11 +137,6 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 			}
 		}
 
-		private void aggregateEmission(Map<String, Map> localEmission, Object sc3) {
-			// TODO Auto-generated method stub
-
-		}
-
 		void executeJobs() {
 			for (Map<String, Object> j : jobs) {
 				if (SQC_Planned.equals(j.get(SQC_jobStatus))) {

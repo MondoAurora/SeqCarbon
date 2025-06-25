@@ -25,6 +25,7 @@ import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSession;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
+import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import org.apache.commons.compress.utils.IOUtils;
@@ -256,6 +257,42 @@ public class DustNetUtils implements DustNetConsts {
 				}
 			}
 		}
+	}
+	
+	public static OutputStream getOutStream(Map<String, Object> params, String streamKey, String contentType) {
+		((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(contentType);
+		OutputStream os = Dust.access(MindAccess.Peek, null, params, streamKey);
+		return os;
+	}
+
+	public static String getUrl(Map<String, Object> params, boolean b) {
+		HttpServletRequest request = (HttpServletRequest) params.get(NET_ATT_SRVCALL_REQUEST);
+
+		StringBuilder url = new StringBuilder();
+		String scheme = request.getScheme();
+		String serverName = request.getServerName();
+		int serverPort = request.getServerPort();
+		String requestURI = request.getRequestURI();
+		String queryString = request.getQueryString(); // might be null
+
+		url.append(scheme).append("://").append(serverName);
+
+		if (serverPort != 80 && serverPort != 443) {
+			url.append(":").append(serverPort);
+		}
+
+		url.append(requestURI);
+
+		if (queryString != null) {
+			url.append('?').append(queryString);
+		}
+
+		return url.toString();
+	}
+
+	public static void setHeader(Map<String, Object> params, String name, String value) {
+		HttpServletResponse resp = (HttpServletResponse) params.get(NET_ATT_SRVCALL_RESPONSE);
+		resp.setHeader(name, value);
 	}
 
 }

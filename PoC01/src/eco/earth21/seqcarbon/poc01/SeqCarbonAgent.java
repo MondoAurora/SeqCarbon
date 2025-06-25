@@ -3,6 +3,7 @@ package eco.earth21.seqcarbon.poc01;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -23,6 +24,8 @@ import eco.earth21.dust.DustException;
 import eco.earth21.dust.utils.DustUtils;
 import eco.earth21.dust.utils.DustUtilsFile;
 import eco.earth21.dust.utils.DustUtilsFile.FileProcessor;
+import eco.earth21.dust.utils.net.DustNetUtils;
+import eco.earth21.dust.utils.stream.DustStreamCsv;
 import eco.earth21.dust.utils.stream.DustStreamJson;
 
 @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -147,8 +150,9 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		String eid = (cmd.length > 3) ? c.substring(c.indexOf("/") + 1).replace('/', ':') : null;
 
 		File f;
-		
-		if ( null == items ) {
+		OutputStream os;
+
+		if (null == items) {
 			return MindStatus.Pass;
 		}
 
@@ -184,7 +188,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 			}
 
 			if (!match.isEmpty()) {
-				OutputStream os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
+				os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
 
 				((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_JSON);
 				DustStreamJson.writeJson(os, match);
@@ -205,10 +209,58 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 				vars.put("Ctx", ctx);
 
-				OutputStream os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
+				os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
 				((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_UTF8_HTML);
 
 				TemplateRuntime.execute(compiled, (Map<String, Object>) vars, os);
+			}
+
+			break;
+		case "csv":
+			Map<String, Map<String, Double>> fp = Dust.access(MindAccess.Peek, null, item, SQC_footprintTotal);
+			Collection<String> csvFields = Dust.access(MindAccess.Peek, null, getConfig(), "csv");
+			if (null != fp) {
+				String myUrl = DustNetUtils.getUrl(params, false);
+				myUrl = DustUtils.getPrefix(myUrl, "/csv/") + "/get/";
+				
+				String fn = ((String) item.get(XDC_id)).replace(":", "_") + ".csv";
+				DustNetUtils.setHeader(params, "Content-Disposition", "attachment; filename=" + fn);
+				String cType = MEDIATYPE_UTF8_CSV + "; filename=" + fn;
+
+				os = DustNetUtils.getOutStream(params, XDC_targetStream, cType);
+				try (PrintWriter pw = new PrintWriter(os)) {
+					pw.println("Field;Value;Unit");
+
+					for (String cf : csvFields ) {
+						String[] cfe = cf.split("=");
+						String k = cfe[1];
+						String val;
+						if (k.startsWith("_")) {
+							k = k.substring(1);
+							val = myUrl + ((String) item.get(k)).replace(":", "/");
+						} else {
+							val = DustStreamCsv.csvOptEscape(DustUtils.toString(item.get(k)), ";");
+						}
+						pw.print(cfe[0]);
+						pw.print(";");
+						pw.print(val);
+						pw.print(";");
+						pw.println();
+					}
+
+					for (Map.Entry<String, Map<String, Double>> fpv : fp.entrySet()) {
+						for (Map.Entry<String, Double> fpe : fpv.getValue().entrySet()) {
+							pw.print(fpv.getKey());
+							pw.print(";");
+							pw.print(fpe.getValue());
+							pw.print(";");
+							pw.print(fpe.getKey());
+							pw.println();
+						}
+					}
+					
+					pw.flush();
+				}
 			}
 
 			break;
@@ -297,8 +349,8 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		Map<String, Object> fp = null;
 		String entity = DustUtils.getPrefix((String) itemId, XDC_SEP_ID);
 		Collection<Map<String, Object>> items = entityItems.get(entity);
-		
-		if ( null == items ) {
+
+		if (null == items) {
 			return null;
 		}
 

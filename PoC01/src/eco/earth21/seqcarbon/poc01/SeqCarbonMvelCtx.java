@@ -82,6 +82,10 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 		}
 	}
 
+	public String getItemId() {
+		return itemId;
+	}
+
 	public Collection<String> getRefTypes() {
 		return refItems.keySet();
 	}
@@ -114,7 +118,8 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 
 		switch (type) {
 		case SQC_Type_Footprint:
-			ret = " <a class=\"button\" href=\"/xbrl/" + path + "\" target=\"_blank\">XBRL</a>";
+			ret = " <a class=\"button\" href=\"/xbrl/" + path + "\" target=\"_blank\">XBRL -&gt;</a>";
+			ret += " <a class=\"button\" href=\"/data/csv/" + path + "\">CSV -&gt;</a>";
 			break;
 //		case SQC_Type_Job:
 //			if ((boolean) Dust.access(MindAccess.Check, SQC_Planned, i, SQC_jobStatus)) {
@@ -156,7 +161,7 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 		String path = ((String) ((Map) i).get(XDC_id)).replace(':', '/');
 
 		if (SQC_jobStatus.equals(attId) && (boolean) Dust.access(MindAccess.Check, SQC_Planned, i, SQC_jobStatus)) {
-			return " <a class=\"button\" href=\"/job/execute/" + path + "\" target=\"_blank\">Execute!</a> ";
+			return " <a class=\"button\" href=\"/job/execute/" + path + "\" target=\"_blank\">Execute! -&gt;</a> ";
 		}
 
 		Object ret = Dust.access(MindAccess.Peek, null, i, attId);
