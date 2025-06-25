@@ -84,12 +84,7 @@
 			"id": "LabFarm1:JobItem:105"
 		},
 		{
-			"target": "LabFarm1:Product:100",
-			"date": "2025-03-10T06:45:12Z",
-			"protocols": {
-				"seqcarbon": "SeqCarbon/1.0"
-			},
-			"indicators": {
+			"footprintTotal": {
 				"CO2": {
 					"kg": 1600.0
 				},
@@ -97,15 +92,14 @@
 					"kg": 300.0
 				}
 			},
-			"id": "LabFarm1:Footprint:201"
-		},
-		{
-			"target": "LabFarm1:Product:102",
-			"date": "2025-03-10T06:45:12Z",
+			"id": "LabFarm1:Footprint:201",
 			"protocols": {
 				"seqcarbon": "SeqCarbon/1.0"
 			},
-			"indicators": {
+			"target": "LabFarm1:Product:100"
+		},
+		{
+			"footprintTotal": {
 				"CO2": {
 					"kg": 500.0
 				},
@@ -113,7 +107,11 @@
 					"kg": 90.0
 				}
 			},
-			"id": "LabFarm1:Footprint:202"
+			"id": "LabFarm1:Footprint:202",
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"target": "LabFarm1:Product:103"
 		}
 	]
 }

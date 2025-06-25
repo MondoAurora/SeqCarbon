@@ -1,0 +1,362 @@
+{
+	"meta": {
+		"author": "seqcarbon.earth21.eco",
+		"type": "Entity",
+		"version": "1.0"
+	},
+	"data": [
+		{
+			"entityType": "Merchant",
+			"nextId": 100,
+			"extId": {
+				"hmrc": "201",
+				"LEI": "TestCode1234"
+			},
+			"site": "LabMerchant1:Site:1",
+			"id": "LabMerchant1:Entity:0"
+		},
+		{
+			"id": "LabMerchant1:Site:1",
+			"address": "123 Merchant Street, Smallville, AA11 2BB"
+		},
+		{
+			"id": "LabMerchant1:Site:2",
+			"address": "456 Merchant Street, Smallville, AA11 2BB"
+		},
+		{
+			"assetType": "Facility/Silo",
+			"site": "LabMerchant1:Site:2",
+			"id": "LabMerchant1:Asset:3"
+		},
+		{
+			"assetType": "Facility/Silo",
+			"site": "LabMerchant1:Site:2",
+			"id": "LabMerchant1:Asset:4"
+		},
+		{
+			"productType": "Crop",
+			"startJob": "LabMerchant1:Job:6",
+			"endJob": "LabMerchant1:Job:7",
+			"amount": {
+				"ton": 90.72
+			},
+			"payload": {
+				"crop": "Spring Barley",
+				"variety": "Maris otter"
+			},
+			"id": "LabMerchant1:Product:5"
+		},
+		{
+			"jobType": "Buy",
+			"target": "LabMerchant1:Product:5",
+			"jobStatus": "Done",
+			"date": "2025-03-06T06:45:12Z",
+			"amount": {
+				"l": 95.0
+			},
+			"id": "LabMerchant1:Job:6"
+		},
+		{
+			"job": "LabMerchant1:Job:6",
+			"target": "LabFarm1:Product:100",
+			"jobItemType": "ProductIn",
+			"amount": {
+				"ton": 90.72
+			},
+			"id": "LabMerchant1:JobItem:106"
+		},
+		{
+			"jobType": "Split",
+			"target": "LabMerchant1:Product:5",
+			"jobStatus": "Done",
+			"date": "2025-03-06T06:50:12Z",
+			"difference": {
+				"ton": -0.72
+			},
+			"id": "LabMerchant1:Job:7"
+		},
+		{
+			"job": "LabMerchant1:Job:7",
+			"jobItemType": "ProductOut",
+			"target": "LabMerchant1:Product:8",
+			"amount": {
+				"ton": 60.0
+			},
+			"id": "LabMerchant1:JobItem:107"
+		},
+		{
+			"job": "LabMerchant1:Job:7",
+			"jobItemType": "ProductOut",
+			"target": "LabMerchant1:Product:9",
+			"amount": {
+				"ton": 30.0
+			},
+			"id": "LabMerchant1:JobItem:108"
+		},
+		{
+			"productType": "Crop",
+			"facility": "LabMerchant1:Asset:3",
+			"startJob": "LabMerchant1:Job:7",
+			"amount": {
+				"ton": 60.0
+			},
+			"payload": {
+				"crop": "Spring Barley",
+				"variety": "Maris otter"
+			},
+			"id": "LabMerchant1:Product:8"
+		},
+		{
+			"productType": "Crop",
+			"facility": "LabMerchant1:Asset:4",
+			"startJob": "LabMerchant1:Job:7",
+			"endJob": "LabMerchant1:Job:12",
+			"amount": {
+				"ton": 30.0
+			},
+			"payload": {
+				"crop": "Spring Barley",
+				"variety": "Maris otter"
+			},
+			"id": "LabMerchant1:Product:9"
+		},
+		{
+			"productType": "Crop",
+			"startJob": "LabMerchant1:Job:11",
+			"endJob": "LabMerchant1:Job:12",
+			"amount": {
+				"ton": 20.0
+			},
+			"payload": {
+				"crop": "Spring Barley",
+				"variety": "Maris otter"
+			},
+			"id": "LabMerchant1:Product:10"
+		},
+		{
+			"jobType": "Buy",
+			"target": "LabMerchant1:Product:10",
+			"jobStatus": "Done",
+			"date": "2025-03-10T06:45:12Z",
+			"amount": {
+				"l": 75.0
+			},
+			"id": "LabMerchant1:Job:11"
+		},
+		{
+			"job": "LabMerchant1:Job:11",
+			"target": "LabFarm1:Product:102",
+			"jobItemType": "ProductIn",
+			"amount": {
+				"ton": 20.0
+			},
+			"id": "LabMerchant1:JobItem:111"
+		},
+		{
+			"jobType": "Merge",
+			"target": "LabMerchant1:Product:13",
+			"jobStatus": "Done",
+			"date": "2025-03-10T06:50:12Z",
+			"id": "LabMerchant1:Job:12"
+		},
+		{
+			"job": "LabMerchant1:Job:12",
+			"jobItemType": "ProductIn",
+			"target": "LabMerchant1:Product:9",
+			"id": "LabMerchant1:JobItem:121"
+		},
+		{
+			"job": "LabMerchant1:Job:12",
+			"jobItemType": "ProductIn",
+			"target": "LabMerchant1:Product:10",
+			"id": "LabMerchant1:JobItem:122"
+		},
+		{
+			"productType": "Crop",
+			"facility": "LabMerchant1:Asset:4",
+			"startJob": "LabMerchant1:Job:12",
+			"endJob": "LabMerchant1:Job:14",
+			"amount": {
+				"ton": 50.0
+			},
+			"payload": {
+				"crop": "Spring Barley",
+				"variety": "Maris otter"
+			},
+			"id": "LabMerchant1:Product:13"
+		},
+		{
+			"jobType": "Split",
+			"target": "LabMerchant1:Product:13",
+			"jobStatus": "Done",
+			"date": "2025-04-06T06:45:12Z",
+			"id": "LabMerchant1:Job:14"
+		},
+		{
+			"job": "LabMerchant1:Job:14",
+			"jobItemType": "ProductOut",
+			"target": "LabMerchant1:Product:15",
+			"amount": {
+				"ton": 35.0
+			},
+			"id": "LabMerchant1:JobItem:141"
+		},
+		{
+			"job": "LabMerchant1:Job:14",
+			"jobItemType": "ProductOut",
+			"target": "LabMerchant1:Product:16",
+			"amount": {
+				"ton": 14.5
+			},
+			"id": "LabMerchant1:JobItem:142"
+		},
+		{
+			"productType": "Crop",
+			"facility": "LabMerchant1:Asset:4",
+			"startJob": "LabMerchant1:Job:14",
+			"amount": {
+				"ton": 35.0
+			},
+			"payload": {
+				"crop": "Spring Barley",
+				"variety": "Maris otter"
+			},
+			"id": "LabMerchant1:Product:15"
+		},
+		{
+			"productType": "Crop",
+			"facility": "LabMerchant1:Asset:17",
+			"startJob": "LabMerchant1:Job:14",
+			"endJob": "LabMerchant1:Job:23",
+			"amount": {
+				"ton": 14.5
+			},
+			"payload": {
+				"crop": "Spring Barley",
+				"variety": "Maris otter"
+			},
+			"id": "LabMerchant1:Product:16"
+		},
+		{
+			"assetType": "Facility/Drier",
+			"site": "LabMerchant1:Site:1",
+			"fuelType": "Electricity",
+			"id": "LabMerchant1:Asset:17"
+		},
+		{
+			"assetType": "Vehicle/Truck",
+			"site": "LabMerchant1:Site:2",
+			"fuelType": "Diesel",
+			"id": "LabMerchant1:Asset:18"
+		},
+		{
+			"jobType": "Transport",
+			"target": "LabMerchant1:Product:16",
+			"jobStatus": "Done",
+			"date": "2025-04-06T06:50:12Z",
+			"id": "LabMerchant1:Job:19"
+		},
+		{
+			"job": "LabMerchant1:Job:19",
+			"jobItemType": "Vehicle",
+			"amount": {
+				"l": 45.0
+			},
+			"target": "LabMerchant1:Asset:18",
+			"id": "LabMerchant1:JobItem:20"
+		},
+		{
+			"job": "LabMerchant1:Job:19",
+			"jobItemType": "Target",
+			"target": "LabMerchant1:Asset:17",
+			"id": "LabMerchant1:JobItem:191"
+		},
+		{
+			"jobType": "Drying",
+			"target": "LabMerchant1:Product:16",
+			"jobStatus": "Done",
+			"date": "2025-04-06T07:00:00Z",
+			"duration": "P2H30M",
+			"difference": {
+				"ton": -0.5
+			},
+			"id": "LabMerchant1:Job:21"
+		},
+		{
+			"job": "LabMerchant1:Job:21",
+			"jobItemType": "Facility",
+			"amount": {
+				"kWh": 450.0
+			},
+			"target": "LabMerchant1:Asset:17",
+			"id": "LabMerchant1:JobItem:22"
+		},
+		{
+			"jobType": "Sell",
+			"target": "LabMerchant1:Product:16",
+			"jobStatus": "Done",
+			"date": "2025-04-16T06:50:12Z",
+			"payload": {
+				"to": [
+					"LabProcessor1:Product:100"
+				]
+			},
+			"id": "LabMerchant1:Job:23"
+		},
+		{
+			"job": "LabMerchant1:Job:23",
+			"jobItemType": "ProductOut",
+			"target": "LabProcessor1:Product:100",
+			"amount": {
+				"ton": 14.0
+			},
+			"id": "LabMerchant1:JobItem:24"
+		},
+		{
+			"footprintScope3": {
+				"CO2": {
+					"kg": 1600.0
+				},
+				"N2O": {
+					"kg": 300.0
+				}
+			},
+			"footprintTotal": {
+				"CO2": {
+					"kg": 1600.0
+				},
+				"N2O": {
+					"kg": 300.0
+				}
+			},
+			"id": "LabMerchant1:Footprint:201",
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"target": "LabMerchant1:Product:5"
+		},
+		{
+			"footprintScope3": {
+				"CO2": {
+					"kg": 500.0
+				},
+				"N2O": {
+					"kg": 90.0
+				}
+			},
+			"footprintTotal": {
+				"CO2": {
+					"kg": 500.0
+				},
+				"N2O": {
+					"kg": 90.0
+				}
+			},
+			"id": "LabMerchant1:Footprint:202",
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"target": "LabMerchant1:Product:10"
+		}
+	]
+}

@@ -50,10 +50,25 @@
 				"admin"
 			]
 		},
-		"LabMerchant": {
+		"LabMerchant1": {
 			"users": {
 				"test": {
-					"name": "Test LabMerchant User",
+					"name": "Test LabMerchant1 User",
+					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
+					"email": "test@seqcarbon.earth21.eco",
+					"roles": [
+						"admin"
+					]
+				}
+			},
+			"roles": [
+				"admin"
+			]
+		},
+		"LabMerchant2": {
+			"users": {
+				"test": {
+					"name": "Test LabMerchant2 User",
 					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
 					"email": "test@seqcarbon.earth21.eco",
 					"roles": [

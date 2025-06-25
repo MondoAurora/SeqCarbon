@@ -1,0 +1,158 @@
+{
+	"meta": {
+		"author": "seqcarbon.earth21.eco",
+		"type": "Entity",
+		"version": "1.0"
+	},
+	"data": [
+		{
+			"entityType": "Merchant",
+			"nextId": 100,
+			"extId": {
+				"hmrc": "201",
+				"LEI": "TestCode1234"
+			},
+			"site": "LabMerchant2:Site:1",
+			"id": "LabMerchant2:Entity:0"
+		},
+		{
+			"id": "LabMerchant2:Site:1",
+			"address": "123 Merchant Street, Smallville, AA11 2BB"
+		},
+		{
+			"id": "LabMerchant2:Site:2",
+			"address": "456 Merchant Street, Smallville, AA11 2BB"
+		},
+		{
+			"assetType": "Facility/Silo",
+			"site": "LabMerchant2:Site:2",
+			"id": "LabMerchant2:Asset:3"
+		},
+		{
+			"assetType": "Facility/Silo",
+			"site": "LabMerchant2:Site:2",
+			"id": "LabMerchant2:Asset:4"
+		},
+		{
+			"assetType": "Facility/Drier",
+			"site": "LabMerchant2:Site:1",
+			"fuelType": "Electricity",
+			"id": "LabMerchant2:Asset:17"
+		},
+		{
+			"assetType": "Vehicle/Truck",
+			"site": "LabMerchant2:Site:2",
+			"fuelType": "Diesel",
+			"id": "LabMerchant2:Asset:18"
+		},
+		{
+			"date": "2024-08-26",
+			"description": "Buy Product from LabFarm2",
+			"jobStatus": "Planned",
+			"jobType": "Buy",
+			"target": "LabMerchant2:Product:200",
+			"id": "LabMerchant2:Job:100"
+		},
+		{
+			"job": "LabMerchant2:Job:100",
+			"jobItemType": "ProductIn",
+			"target": "LabFarm2:Product:1000",
+			"id": "LabMerchant2:JobItem:101"
+		},
+		{
+			"job": "LabMerchant2:Job:100",
+			"jobItemType": "Target",
+			"target": "LabMerchant2:Asset:4",
+			"id": "LabMerchant2:JobItem:102"
+		},
+		{
+			"jobType": "Split",
+			"target": "LabMerchant2:Product:200",
+			"jobStatus": "Planned",
+			"date": "2024-08-27",
+			"id": "LabMerchant2:Job:110"
+		},
+		{
+			"job": "LabMerchant2:Job:110",
+			"jobItemType": "ProductOut",
+			"target": "LabMerchant2:Product:201",
+			"amount": {
+				"kg": 20000.0
+			},
+			"id": "LabMerchant2:JobItem:111"
+		},
+		{
+			"job": "LabMerchant2:Job:110",
+			"jobItemType": "ProductOut",
+			"target": "LabMerchant2:Product:202",
+			"amount": {
+				"kg": 10000.0
+			},
+			"id": "LabMerchant2:JobItem:112"
+		},
+		{
+			"jobType": "Transport",
+			"target": "LabMerchant2:Product:201",
+			"jobStatus": "Planned",
+			"date": "2024-08-28",
+			"id": "LabMerchant2:Job:120"
+		},
+		{
+			"job": "LabMerchant2:Job:120",
+			"jobItemType": "Vehicle",
+			"amount": {
+				"l": 65.0
+			},
+			"target": "LabMerchant2:Asset:18",
+			"id": "LabMerchant2:JobItem:121"
+		},
+		{
+			"job": "LabMerchant2:Job:120",
+			"jobItemType": "Target",
+			"target": "LabMerchant2:Asset:17",
+			"id": "LabMerchant2:JobItem:122"
+		},
+		{
+			"jobType": "Drying",
+			"target": "LabMerchant2:Product:201",
+			"jobStatus": "Planned",
+			"date": "2024-08-29",
+			"duration": "P2H30M",
+			"difference": {
+				"kg": -100.0
+			},
+			"id": "LabMerchant2:Job:130"
+		},
+		{
+			"job": "LabMerchant2:Job:130",
+			"jobItemType": "Facility",
+			"amount": {
+				"kWh": 650.0
+			},
+			"target": "LabMerchant2:Asset:17",
+			"id": "LabMerchant2:JobItem:131"
+		},
+		{
+			"jobType": "Sell",
+			"target": "LabMerchant2:Product:201",
+			"jobStatus": "Planned",
+			"date": "2024-08-30",
+			"id": "LabMerchant2:Job:140"
+		},
+		{
+			"job": "LabMerchant2:Job:140",
+			"jobItemType": "Target",
+			"target": "LabProcessor2:Entity:0",
+			"id": "LabMerchant2:JobItem:141"
+		},
+		{
+			"id": "LabMerchant2:Product:200"
+		},
+		{
+			"id": "LabMerchant2:Product:201"
+		},
+		{
+			"id": "LabMerchant2:Product:202"
+		}
+	]
+}

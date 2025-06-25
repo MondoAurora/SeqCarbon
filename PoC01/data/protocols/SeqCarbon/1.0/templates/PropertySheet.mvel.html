@@ -8,19 +8,39 @@
 			border:1px solid black;
 			padding: 5px;
 		}
+		.button {
+		  font: bold 11px Arial;
+		  text-decoration: none;
+		  background-color: #EEEEEE;
+		  color: #333333;
+		  padding: 2px 6px 2px 6px;
+		  border-top: 1px solid #CCCCCC;
+		  border-right: 1px solid #333333;
+		  border-bottom: 1px solid #333333;
+		  border-left: 1px solid #CCCCCC;
+		}
 	</style>
 <body>
 	
 	<table>
 		<tr>
-			<td><a href="/data/get/LabMerchant/Entity/0">LabMerchant entity</a> </td>
-			<td><a href="/data/load">Reset all data</a> </td>
-			<td> | </td>
-			<td><a href="/data/get/LabFarm2/Entity/0">LabFarm2 entity</a> </td>
-			<td><a href="/binary/import/LabFarm2/Binary/3">LabFarm2 import</a> </td>
-			<td><a href="/job/calcFootprints/LabFarm2/Product/188">LabFarm2 footprint calculation</a> </td>
+			<td><b>Static demo </b></td>
+			<td><a href="/data/get/LabFarm1/Entity/0">LabFarm1</a> </td>
+			<td><a href="/data/get/LabMerchant1/Entity/0">LabMerchant1</a> </td>
+			<td><a href="/data/get/LabProcessor1/Entity/0">LabProcessor1</a> </td>
 		</tr>
+	<tr>
+		<td><b>Dynamic demo </b></td>
+		<td><a href="/data/load">Reset all data</a> </td>
+		<td>Review <a href="/data/get/LabFarm2/Entity/0">LabFarm2</a>, <a href="/data/get/LabMerchant2/Entity/0">LabMerchant2</a>, <a href="/data/get/LabProcessor2/Entity/0">LabProcessor2</a> </td>
+		<td>LabFarm2 <a href="/binary/import/LabFarm2/Binary/3">import</a>, <a href="/data/get/LabFarm2/Entity/0">execute jobs</a>, <a href="/job/calcFootprints/LabFarm2/Product/1000">calculate footprint</a> , 
+			<a href="/xbrl/LabFarm2/Footprint/195" target="_blank">check XBRL</a> </td>
+		<td>LabMerchant2 <a href="/data/get/LabMerchant2/Entity/0">execute jobs</a>, <a href="/job/calcFootprints/LabMerchant2/Product/201">calculate footprint</a> </td>
+		<td>LabProcessor2 <a href="/data/get/LabProcessor2/Entity/0">execute buy job</a></td>
+	</tr>
 	</table>
+	
+	<h1>Selected item</h1>
 
 	<div style="width:400px; margin:0 auto; padding: 5px;">
 		<table>
@@ -37,16 +57,15 @@
 		</table>
 	</div>
 
-		
-	@foreach{refType : Ctx.getRefTypes()} 
-		@code{ typeAtts = Ctx.getAtts(refType) }
 		<hr/>
 
+	<h1>Related items</h1>
+
+	@foreach{refType : Ctx.getRefTypes()} 
+		@code{ typeAtts = Ctx.getAtts(refType) }
+		<h2>@{refType}</h2>
+
 		<table>
-			<tr>
-			  <th colspan=@{typeAtts.size() + 1}>@{refType}</th>
-			</tr>
-	
 			<tr>
 				<th>Item</th>
 				@foreach{attDef : typeAtts} 
@@ -56,7 +75,7 @@
 			
 			@foreach{refItem : Ctx.getRefItems(refType)} 
 				<tr>
-					<td>@{Ctx.getItemHead(refItem)} @{Ctx.optGetActionLink(refItem)} </td>
+					<td>@{Ctx.getItemHead(refItem)} </td>
 					@foreach{attDef : typeAtts}
 						<td >@{Ctx.getValueText(refItem, attDef)}</td>
 					@end{}

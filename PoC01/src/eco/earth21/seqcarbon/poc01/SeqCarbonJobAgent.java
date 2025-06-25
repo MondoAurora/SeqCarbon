@@ -235,6 +235,7 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 							if (null != m) {
 								Map fpTarget = seqCarbon.getCalcInfo(jobTargetId, SQC_Type_Footprint, true);
 								SeqCarbonUtils.clone(m, fpTarget, SQC_footprintTotal, SQC_footprintScope3);
+								SeqCarbonUtils.clone(m, fpTarget, SQC_footprintTotal, SQC_footprintTotal);
 							}
 						}
 						String ta = Dust.access(MindAccess.Peek, null, ji, "Target", 0, XDC_target);

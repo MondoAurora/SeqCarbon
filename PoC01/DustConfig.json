@@ -44,7 +44,7 @@
 					"payloadName": "item"
 				}
 			],
-			"fallback": "/data/get/LabMerchant/Entity/0"
+			"fallback": "/data/get/LabMerchant1/Entity/0"
 		},
 		"auth": {
 			"javaClass": "eco.earth21.dust.utils.aaa.DustAaaAgent",

@@ -21,6 +21,23 @@
 		{
 			"id": "LabProcessor2:Site:2",
 			"address": "456 Proc2 Street, Smallville, AA11 2BB"
+		},
+		{
+			"date": "2024-08-26",
+			"description": "Buy Product from LabMerchant2",
+			"jobStatus": "Planned",
+			"jobType": "Buy",
+			"target": "LabProcessor2:Product:100",
+			"id": "LabProcessor2:Job:10"
+		},
+		{
+			"job": "LabProcessor2:Job:10",
+			"jobItemType": "ProductIn",
+			"target": "LabMerchant2:Product:201",
+			"id": "LabProcessor2:JobItem:11"
+		},
+		{
+			"id": "LabProcessor2:Product:100"
 		}
 	]
 }

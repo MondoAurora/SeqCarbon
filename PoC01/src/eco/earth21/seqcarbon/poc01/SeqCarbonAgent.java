@@ -147,6 +147,10 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		String eid = (cmd.length > 3) ? c.substring(c.indexOf("/") + 1).replace('/', ':') : null;
 
 		File f;
+		
+		if ( null == items ) {
+			return MindStatus.Pass;
+		}
 
 		if (null != eid) {
 			for (Map<String, Object> i : items) {

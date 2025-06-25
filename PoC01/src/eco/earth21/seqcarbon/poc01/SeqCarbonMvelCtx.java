@@ -114,13 +114,13 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 
 		switch (type) {
 		case SQC_Type_Footprint:
-			ret = " || <a href=\"/xbrl/" + path + "\" target=\"_blank\">XBRL</a>";
+			ret = " <a class=\"button\" href=\"/xbrl/" + path + "\" target=\"_blank\">XBRL</a>";
 			break;
-		case SQC_Type_Job:
-			if ((boolean) Dust.access(MindAccess.Check, SQC_Planned, i, SQC_jobStatus)) {
-				ret = " || <a href=\"/job/execute/" + path + "\" target=\"_blank\">Do!</a>";
-			}
-			break;
+//		case SQC_Type_Job:
+//			if ((boolean) Dust.access(MindAccess.Check, SQC_Planned, i, SQC_jobStatus)) {
+//				ret = " || <a href=\"/job/execute/" + path + "\" target=\"_blank\">Do!</a>";
+//			}
+//			break;
 		}
 
 		return ret;
@@ -153,6 +153,12 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 	public String getValueText(Object i, Map<String, Object> attDef) {
 		String attId = (String) attDef.get(XDC_id);
 
+		String path = ((String) ((Map) i).get(XDC_id)).replace(':', '/');
+
+		if (SQC_jobStatus.equals(attId) && (boolean) Dust.access(MindAccess.Check, SQC_Planned, i, SQC_jobStatus)) {
+			return " <a class=\"button\" href=\"/job/execute/" + path + "\" target=\"_blank\">Execute!</a> ";
+		}
+
 		Object ret = Dust.access(MindAccess.Peek, null, i, attId);
 		if (null == ret) {
 			ret = Dust.access(MindAccess.Peek, null, i, "payload", attId);
@@ -162,20 +168,20 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 	}
 
 	public String strToHtml(String str) {
-		if ( SeqCarbonUtils.isRef(str) ) {
-			str = "<a role=\"button\" href=\"/data/get/" + str.replace(XDC_SEP_ID, "/") + "\">" + idToString(str) + "</a>";
+		if (SeqCarbonUtils.isRef(str)) {
+			str = "<a href=\"/data/get/" + str.replace(XDC_SEP_ID, "/") + "\">" + idToString(str) + "</a>";
 		}
-		
+
 		return str;
 	}
 
 	public String valToHtml(Object value) {
-		if ( null == value ) {
+		if (null == value) {
 			return "";
 		}
-		
+
 		String ret;
-		
+
 		if (value instanceof Collection) {
 			StringBuilder sb = new StringBuilder("<ol>");
 			for (Object rc : (Collection) value) {
@@ -185,7 +191,7 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 		} else if (value instanceof Map) {
 			StringBuilder sb = new StringBuilder("<ul>");
 			for (Map.Entry<Object, Object> e : ((Map<Object, Object>) value).entrySet()) {
-				DustUtils.sbAppend(sb, "", true, "<li> ", strToHtml((String)e.getKey()), ": ", valToHtml(e.getValue()), " </li>");
+				DustUtils.sbAppend(sb, "", true, "<li> ", strToHtml((String) e.getKey()), ": ", valToHtml(e.getValue()), " </li>");
 			}
 			ret = DustUtils.sbAppend(sb, "\n", true, "</ul>").toString();
 		} else {
