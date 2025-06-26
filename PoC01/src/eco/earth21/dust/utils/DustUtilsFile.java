@@ -1,8 +1,11 @@
 package eco.earth21.dust.utils;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileFilter;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.util.Enumeration;
@@ -16,7 +19,7 @@ import eco.earth21.dust.Dust;
 public class DustUtilsFile extends DustUtils implements DustUtilsConsts {
 
 	public static void ensureDir(File f) throws Exception {
-		if ( !f.isDirectory() && !f.mkdirs() ) {
+		if (!f.isDirectory() && !f.mkdirs()) {
 			throw new IOException("failed to create directory " + f);
 		}
 	}
@@ -39,24 +42,23 @@ public class DustUtilsFile extends DustUtils implements DustUtilsConsts {
 
 	public static boolean exists(Object... pathSegments) {
 		String path = DustUtils.sbAppend(null, File.separator, false, pathSegments).toString();
-		
+
 		return new File(path).exists();
 	}
-	
+
 	public static final FileFilter FF_DIR = new FileFilter() {
 		@Override
 		public boolean accept(File f) {
 			return f.isDirectory();
 		}
 	};
-	
+
 	public static class ExtFilter implements FileFilter {
 		String ext;
-		
+
 		public ExtFilter(String ext) {
 			this.ext = ext.toLowerCase();
 		}
-
 
 		@Override
 		public boolean accept(File f) {
@@ -64,13 +66,12 @@ public class DustUtilsFile extends DustUtils implements DustUtilsConsts {
 		}
 	}
 
-	
 	public static enum FileProcessMode {
 		files(true, false), directories(false, true), all(true, true);
-		
+
 		public final boolean f;
 		public final boolean d;
-		
+
 		FileProcessMode(boolean f, boolean d) {
 			this.f = f;
 			this.d = d;
@@ -79,33 +80,35 @@ public class DustUtilsFile extends DustUtils implements DustUtilsConsts {
 
 	public static abstract class FileProcessor {
 		public final FileProcessMode mode;
-		
+
 		public FileProcessor(FileProcessMode mode) {
 			this.mode = mode;
 		}
+
 		public FileProcessor() {
 			this(FileProcessMode.files);
 		}
-		
+
 		public abstract boolean processFile(File f);
 	}
-	
-	// returns count of processed files on success, negative if proc terminated the visit
+
+	// returns count of processed files on success, negative if proc terminated the
+	// visit
 	public static int procRecursive(File f, FileProcessor proc, FileFilter ff) {
 		int count = 0;
 
-		if ( null != f ) {
-			if ( f.isFile()) {
-				if ( ((null == ff) || ff.accept(f) ) && proc.mode.f ) {
+		if (null != f) {
+			if (f.isFile()) {
+				if (((null == ff) || ff.accept(f)) && proc.mode.f) {
 					++count;
-					if ( !proc.processFile(f) ) {
+					if (!proc.processFile(f)) {
 						return -count;
 					}
 				}
 			} else {
 				for (File fl : f.listFiles()) {
 					int c = procRecursive(fl, proc, ff);
-					if ( c < 0 ) {
+					if (c < 0) {
 						return (-count) + c;
 					} else {
 						count += c;
@@ -116,8 +119,6 @@ public class DustUtilsFile extends DustUtils implements DustUtilsConsts {
 
 		return count;
 	}
-
-
 
 	public static boolean checkPathBound(File root, String path) throws IOException {
 		File f = new File(root, path);
@@ -134,10 +135,8 @@ public class DustUtilsFile extends DustUtils implements DustUtilsConsts {
 		}
 	}
 
-
-
 	public static File ensureDir(String fName) throws Exception {
-		if ( DustUtils.isEmpty(fName)) {
+		if (DustUtils.isEmpty(fName)) {
 			return null;
 		}
 		File f = new File(fName);
@@ -174,5 +173,19 @@ public class DustUtilsFile extends DustUtils implements DustUtilsConsts {
 		}
 	}
 
+	public static String fileToString(File f) throws Exception {
+		if (f.isFile()) {
+			StringBuilder resultStringBuilder = new StringBuilder();
+			try (FileInputStream fis = new FileInputStream(f); BufferedReader br = new BufferedReader(new InputStreamReader(fis))) {
+				String line;
+				while ((line = br.readLine()) != null) {
+					resultStringBuilder.append(line).append("\n");
+				}
+			}
+			return resultStringBuilder.toString();
+		}
+		
+		return null;
+	}
 
 }

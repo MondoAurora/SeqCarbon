@@ -66,10 +66,20 @@
 			"id": "LabMerchant2:JobItem:102"
 		},
 		{
+			"jobType": "dewing|DewingTest",
+			"target": "LabMerchant2:Product:200",
+			"jobStatus": "Planned",
+			"date": "2024-08-30",
+			"payload": {
+				"type": "dewing|FeedWheat"
+			},
+			"id": "LabMerchant2:Job:103"
+		},
+		{
 			"jobType": "Split",
 			"target": "LabMerchant2:Product:200",
 			"jobStatus": "Planned",
-			"date": "2024-08-27",
+			"date": "2024-08-30",
 			"id": "LabMerchant2:Job:110"
 		},
 		{
@@ -94,7 +104,7 @@
 			"jobType": "Transport",
 			"target": "LabMerchant2:Product:201",
 			"jobStatus": "Planned",
-			"date": "2024-08-28",
+			"date": "2024-09-03",
 			"id": "LabMerchant2:Job:120"
 		},
 		{
@@ -116,7 +126,7 @@
 			"jobType": "Drying",
 			"target": "LabMerchant2:Product:201",
 			"jobStatus": "Planned",
-			"date": "2024-08-29",
+			"date": "2024-09-05",
 			"duration": "P2H30M",
 			"difference": {
 				"kg": -100.0
@@ -133,10 +143,20 @@
 			"id": "LabMerchant2:JobItem:131"
 		},
 		{
+			"jobType": "dewing|DewingTest",
+			"target": "LabMerchant2:Product:201",
+			"jobStatus": "Planned",
+			"date": "2024-09-06",
+			"payload": {
+				"type": "dewing|MillingWheat"
+			},
+			"id": "LabMerchant2:Job:132"
+		},
+		{
 			"jobType": "Sell",
 			"target": "LabMerchant2:Product:201",
 			"jobStatus": "Planned",
-			"date": "2024-08-30",
+			"date": "2024-09-09",
 			"id": "LabMerchant2:Job:140"
 		},
 		{

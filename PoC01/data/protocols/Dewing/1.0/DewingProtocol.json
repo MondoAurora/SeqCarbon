@@ -1,0 +1,160 @@
+{
+	"meta": {
+		"author": "https://dewinggroup.co.uk/",
+		"type": "Protocol",
+		"version": "1.0"
+	},
+	"data": {
+		"attributes": {
+			"jobType": {
+				"type": "select",
+				"options": [
+					"DewingTest"
+				]
+			},
+			"moistureContent": {
+				"type": "real",
+				"genRange": [
+					20.0,
+					80.0
+				]
+			},
+			"proteinContent": {
+				"type": "real",
+				"genRange": [
+					8.0,
+					40.0
+				]
+			},
+			"screenings": {
+				"type": "real",
+				"genRange": [
+					10.0,
+					50.0
+				]
+			},
+			"specificWeight": {
+				"type": "real",
+				"genRange": [
+					2.0,
+					15.0
+				]
+			},
+			"hagbergFallingNumber": {
+				"type": "real",
+				"genRange": [
+					2.0,
+					20.0
+				]
+			},
+			"admix": {
+				"type": "real",
+				"genRange": [
+					20.0,
+					80.0
+				]
+			},
+			"nitrogenProteinContent": {
+				"type": "real",
+				"genRange": [
+					10.0,
+					40.0
+				]
+			},
+			"specKg": {
+				"type": "real",
+				"genRange": [
+					3.0,
+					7.0
+				]
+			},
+			"germination": {
+				"type": "real",
+				"genRange": [
+					20.0,
+					80.0
+				]
+			}
+		},
+		"types": {
+			"DewingTest": {
+				"attributes": [
+					{
+						"id": "type"
+					}
+				],
+				"action" : "DewingTest.job.mvel"
+			},
+			"MillingWheat": {
+				"attributes": [
+					{
+						"id": "moistureContent"
+					},
+					{
+						"id": "proteinContent"
+					},
+					{
+						"id": "screenings"
+					},
+					{
+						"id": "specificWeight"
+					},
+					{
+						"id": "hagbergFallingNumber"
+					},
+					{
+						"id": "admix"
+					}
+				]
+			},
+			"FeedWheat": {
+				"attributes": [
+					{
+						"id": "moistureContent"
+					},
+					{
+						"id": "specificWeight"
+					},
+					{
+						"id": "admix"
+					}
+				]
+			},
+			"MaltingBarley": {
+				"attributes": [
+					{
+						"id": "moistureContent"
+					},
+					{
+						"id": "nitrogenProteinContent"
+					},
+					{
+						"id": "specKg"
+					},
+					{
+						"id": "screenings"
+					},
+					{
+						"id": "germination"
+					},
+					{
+						"id": "admix"
+					}
+				]
+			},
+			"FeedBarley": {
+				"attributes": [
+					{
+						"id": "moistureContent"
+					},
+					{
+						"id": "specificWeight"
+					},
+					{
+						"id": "admix"
+					}
+				]
+			}
+		}
+	}
+}

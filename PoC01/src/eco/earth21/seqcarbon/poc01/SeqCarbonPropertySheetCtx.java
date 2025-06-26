@@ -11,7 +11,7 @@ import eco.earth21.dust.utils.DustUtils;
 import eco.earth21.dust.utils.DustUtils.MapComparator;
 
 @SuppressWarnings({ "unchecked", "rawtypes" })
-public class SeqCarbonMvelCtx implements SeqCarbonConsts {
+public class SeqCarbonPropertySheetCtx implements SeqCarbonConsts {
 
 	SeqCarbonAgent seqCarbon;
 	Object protocol;
@@ -23,7 +23,7 @@ public class SeqCarbonMvelCtx implements SeqCarbonConsts {
 
 	Map<String, Map<String, Object>> items = new TreeMap<>();
 
-	public SeqCarbonMvelCtx(SeqCarbonAgent seqCarbon) {
+	public SeqCarbonPropertySheetCtx(SeqCarbonAgent seqCarbon) {
 		this.seqCarbon = seqCarbon;
 		this.protocol = seqCarbon.mainProtocol;
 	}

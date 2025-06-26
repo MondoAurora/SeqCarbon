@@ -14,8 +14,6 @@ import java.util.TreeMap;
 
 import javax.servlet.http.HttpServletResponse;
 
-import org.mvel2.templates.CompiledTemplate;
-import org.mvel2.templates.TemplateCompiler;
 import org.mvel2.templates.TemplateRuntime;
 
 import eco.earth21.dust.Dust;
@@ -35,10 +33,11 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 	Map<String, Map<String, Object>> entityCatalog;
 	Map<String, List<Map<String, Object>>> entityItems;
 
+	File dirProtocols;
 	Map<String, Map<String, Object>> protocols;
 	Map<String, String> activeProtocols;
 	Map<String, Object> mainProtocol;
-	Map<String, CompiledTemplate> templates;
+//	Map<String, CompiledTemplate> templates;
 	Map<String, File> templateFiles;
 
 	@Override
@@ -75,7 +74,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		}
 
 		str = Dust.access(MindAccess.Peek, ".", params, CFG_protocolRoot);
-		File dirProtocols = new File(str);
+		dirProtocols = new File(str);
 		int ppl = dirProtocols.getCanonicalPath().length();
 
 		protocols = new TreeMap<>();
@@ -111,7 +110,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 		Map<String, String> t = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, params, CFG_templates);
 		templateFiles = new TreeMap<>();
-		templates = new TreeMap<>();
+//		templates = new TreeMap<>();
 
 		for (Map.Entry<String, String> te : t.entrySet()) {
 			String tkey = te.getKey();
@@ -119,10 +118,10 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 			Map<String, Object> pDef = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, protocols, tName[0]);
 
 			File f = new File(dirProtocols, DustUtils.sbAppend(null, File.separator, false, pDef.get(XDC_path), CFG_templates, tName[1]).toString());
-			CompiledTemplate compiled = TemplateCompiler.compileTemplate(f);
+//			CompiledTemplate compiled = TemplateCompiler.compileTemplate(f);
 
 			templateFiles.put(tkey, f);
-			templates.put(tkey, compiled);
+//			templates.put(tkey, compiled);
 		}
 	}
 
@@ -197,14 +196,12 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 			break;
 		case XDC_CMD_GEN_get:
 			if (null != item) {
-				CompiledTemplate compiled;
-
 				f = templateFiles.get(CFG_propertySheet);
-				compiled = TemplateCompiler.compileTemplate(f);
+				String tmpl = DustUtilsFile.fileToString(f);
 
 				Map<String, Object> vars = new TreeMap<>();
 
-				SeqCarbonMvelCtx ctx = new SeqCarbonMvelCtx(this);
+				SeqCarbonPropertySheetCtx ctx = new SeqCarbonPropertySheetCtx(this);
 				ctx.setSingleItem(item, items);
 
 				vars.put("Ctx", ctx);
@@ -212,7 +209,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 				os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
 				((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_UTF8_HTML);
 
-				TemplateRuntime.execute(compiled, (Map<String, Object>) vars, os);
+				TemplateRuntime.eval(tmpl, vars, os);
 			}
 
 			break;
@@ -222,7 +219,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 			if (null != fp) {
 				String myUrl = DustNetUtils.getUrl(params, false);
 				myUrl = DustUtils.getPrefix(myUrl, "/csv/") + "/get/";
-				
+
 				String fn = ((String) item.get(XDC_id)).replace(":", "_") + ".csv";
 				DustNetUtils.setHeader(params, "Content-Disposition", "attachment; filename=" + fn);
 				String cType = MEDIATYPE_UTF8_CSV + "; filename=" + fn;
@@ -231,7 +228,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 				try (PrintWriter pw = new PrintWriter(os)) {
 					pw.println("Field;Value;Unit");
 
-					for (String cf : csvFields ) {
+					for (String cf : csvFields) {
 						String[] cfe = cf.split("=");
 						String k = cfe[1];
 						String val;
@@ -258,7 +255,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 							pw.println();
 						}
 					}
-					
+
 					pw.flush();
 				}
 			}
@@ -302,7 +299,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		return ret;
 	}
 
-	public Collection<Map<String, Object>> getAttDefs(Object typeId, Object item) {
+	public Collection<Map<String, Object>> getAttDefs(String typeId, Object item) {
 		Object protocol = mainProtocol; // later, use prefixes
 		ArrayList<Map<String, Object>> ret = new ArrayList<Map<String, Object>>();
 
@@ -313,7 +310,8 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 
 			if (null != payload) {
 				String plid = Dust.access(MindAccess.Peek, "", protocol, "types", typeId, "payload");
-				String[] pls = ((String) Dust.access(MindAccess.Peek, "", item, plid)).split("/");
+				String plv = Dust.access(MindAccess.Peek, "", item, plid);
+				String[] pls = plv.split("/");
 
 				for (String pl : pls) {
 					collectAttsFromType(pl, ret, "-- " + pl + " --");
@@ -324,13 +322,38 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		return ret;
 	}
 
-	public void collectAttsFromType(Object typeId, ArrayList<Map<String, Object>> ret, String delimitText) {
-		Object protocol = mainProtocol; // later, use prefixes
+	public Map<String, Object> getProtocol(Object typeId) {
+		String[] tt = ((String) typeId).split("\\|");
+		Map<String, Object> protocol;
 
-		Collection<Map<String, Object>> aDefs = Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, protocol, "types", typeId, "attributes");
+		if (1 == tt.length) {
+			protocol = mainProtocol;
+		} else {
+			protocol = protocols.get(tt[0]);
+			typeId = tt[1];
+		}
+
+		return protocol;
+	}
+
+	public Map<String, Object> getTypeDef(Object typeId) {
+		return Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, getProtocol(typeId), "types", DustUtils.getPostfix((String) typeId, "|"));
+	}
+
+	public Map<String, Object> getAttDef(Object attId) {
+		return Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, getProtocol(attId), "attributes", DustUtils.getPostfix((String) attId, "|"));
+	}
+
+	public void collectAttsFromType(String typeId, ArrayList<Map<String, Object>> ret, String delimitText) {
+		Object type = getTypeDef(typeId);
+		
+		int sepPos = typeId.indexOf("|");
+		String prefix = (-1 == sepPos) ? "" : typeId.substring(0, sepPos + 1);
+
+		Collection<Map<String, Object>> aDefs = Dust.access(MindAccess.Peek, Collections.EMPTY_LIST, type, "attributes");
 
 		for (Map<String, Object> ad : aDefs) {
-			Map<String, Object> attDef = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, protocol, "attributes", ad.get(XDC_id));
+			Map<String, Object> attDef = getAttDef(prefix + ad.get(XDC_id));
 			Map<String, Object> retDef = new TreeMap<>(attDef);
 			retDef.putAll(ad);
 
@@ -486,6 +509,19 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 			redirect = redirect.replace(':', '/');
 			response.sendRedirect("/data/get/" + redirect);
 		}
+	}
+
+	public String optGetJobAction(String jt) throws Exception {
+		String action = Dust.access(MindAccess.Peek, null, getTypeDef(jt), XDC_action);
+
+		if (null != action) {
+			Map<String, Object> protocol = getProtocol(jt);
+			String fName = DustUtils.sbAppend(null, File.separator, false, protocol.get(XDC_path), XDC_action, action).toString();
+			File f = new File(dirProtocols, fName);
+			return DustUtilsFile.fileToString(f);
+		}
+
+		return null;
 	}
 
 }

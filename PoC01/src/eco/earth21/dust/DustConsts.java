@@ -53,9 +53,11 @@ public interface DustConsts {
 	String XDC_PREFIX = "prefix";
 	String XDC_agents = "agents";
 	String XDC_init = "init";
-
+	String XDC_action = "action";
+	
 	String XDC_id = "id";
 	String XDC_name = "name";
+	String XDC_alias = "alias";
 	String XDC_path = "path";
 	String XDC_uri = "uri";
 	String XDC_meta = "meta";
@@ -68,6 +70,12 @@ public interface DustConsts {
 	String XDC_arr = "arr";
 	String XDC_set = "set";
 	String XDC_map = "map";
+
+	String XDC_string = "string";
+	String XDC_real = "real";
+	
+	String XDC_genRange = "genRange";
+	
 
 	String XDC_attributes = "attributes";
 	String XDC_members = "members";

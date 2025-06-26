@@ -2,6 +2,7 @@
 	"init": [
 		"seqCarbon",
 		"auth",
+		"file",
 		"expr",
 		"xbrl",
 		"job",
@@ -48,9 +49,14 @@
 					"target": "auth",
 					"targetStream": "targetStream",
 					"payloadName": "item"
+				},
+				{
+					"prefix": "file",
+					"target": "file",
+					"targetStream": "targetStream"
 				}
 			],
-			"fallback": "/data/get/LabMerchant1/Entity/0"
+			"fallback": "/file/index.html"
 		},
 		"auth": {
 			"javaClass": "eco.earth21.dust.utils.aaa.DustAaaAgent",
@@ -58,6 +64,13 @@
 			"credAtt": "userPassword",
 			"roleAtt": "roles",
 			"template": "expr",
+			"devFlags": [
+				"test"
+			]
+		},
+		"file": {
+			"javaClass": "eco.earth21.dust.utils.net.httpsrv.DustHttpAgentDirectFile",
+			"path": "web",
 			"devFlags": [
 				"test"
 			]
@@ -112,6 +125,7 @@
 			"protocolRoot": "data/protocols",
 			"protocols": {
 				"seqcarbon": "SeqCarbon/1.0"
+				"dewing": "Dewing/1.0"
 			},
 			"mainProtocol": "seqcarbon",
 			"templates": {

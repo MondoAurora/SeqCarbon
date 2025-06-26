@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <classpath>
-	<classpathentry excluding="eco/earth21/dust/utils/net/httpsrv/DustHttpAgentDirectFile.java|eco/earth21/dust/utils/net/httpsrv/DustHttpAgentJsonApi.java|eco/earth21/dust/utils/net/httpsrv/DustHttpServletDirectFile.java|eco/earth21/seqcarbon/poc01/SeqCarbonFootprintCalculator.java" kind="src" path="src"/>
+	<classpathentry excluding="eco/earth21/dust/utils/net/httpsrv/DustHttpAgentJsonApi.java" kind="src" path="src"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER">
 		<attributes>
 			<attribute name="module" value="true"/>

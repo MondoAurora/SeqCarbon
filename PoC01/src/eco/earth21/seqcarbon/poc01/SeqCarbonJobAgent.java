@@ -10,10 +10,11 @@ import java.util.TreeMap;
 import eco.earth21.dust.Dust;
 import eco.earth21.dust.DustConsts.GenAgent;
 import eco.earth21.dust.utils.DustUtils;
+import eco.earth21.dust.utils.expr.DustExprMvelUtils;
 
 @SuppressWarnings({ "rawtypes", "unchecked" })
 public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
-
+	
 	class JobCalc {
 		String entityId;
 		Map<String, Object> job;
@@ -125,7 +126,7 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 			}
 		}
 
-		public void optAggregateScope3(Object jobTargetId, Object mi) {
+		private void optAggregateScope3(Object jobTargetId, Object mi) {
 			Map m;
 //			m = seqCarbon.getItem((String)((Map) mi).get(XDC_target));
 			m = seqCarbon.getCalcInfo(((Map) mi).get(XDC_target), SQC_Type_Footprint, false);
@@ -136,8 +137,8 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 				}
 			}
 		}
-
-		void executeJobs() {
+		
+		void executeJobs() throws Exception {
 			for (Map<String, Object> j : jobs) {
 				if (SQC_Planned.equals(j.get(SQC_jobStatus))) {
 					Object jobId = j.get(XDC_id);
@@ -203,6 +204,20 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 								}
 							}
 						}
+					}
+					
+					String jobAction = seqCarbon.optGetJobAction(jt);
+					
+					if ( null != jobAction ) {
+						Dust.log(EventLevel.Trace, "Executing configured action", jobAction);
+						SeqCarbonJobCtx jCtx = new SeqCarbonJobCtx(seqCarbon, entityId);
+						
+						jCtx.data.put(XDC_target, jobTarget);
+						jCtx.data.put(SQC_job, j);
+						jCtx.data.put("JobItems", ji);
+						Object result = DustExprMvelUtils.eval(jobAction, jCtx.data);
+						
+						Dust.log(EventLevel.Trace, "Result", result);
 					}
 
 					switch (jt) {

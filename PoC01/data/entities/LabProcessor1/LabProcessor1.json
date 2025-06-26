@@ -43,7 +43,7 @@
 		},
 		{
 			"job": "LabProcessor1:Job:101",
-			"target": "LabMerchant:Product:16",
+			"target": "LabMerchant1:Product:16",
 			"jobItemType": "ProductIn",
 			"amount": {
 				"ton": 14.0

@@ -1,26 +1,50 @@
 <html>
+	<head>
+	  <title>SeqCarbon Prototype 1.0</title>
+		<link rel="stylesheet" href="/file/seqCarbon.css"> </link>
+	</head>
     <body>
-        <div style="width:800px; margin:0 auto; background-color:red;margin-bottom: 50px;">
-            Centered Content
-        </div>
-        <div style="text-align:center; width:400px; margin:0 auto; background-color:red; color:white; padding: 5px;">
-					<table>
-					  <tr>
-					    <th>Company</th>
-					    <th>Contact</th>
-					    <th>Country</th>
-					  </tr>
-					  <tr>
-					    <td>Alfreds Futterkiste</td>
-					    <td>Maria Anders</td>
-					    <td>Germany</td>
-					  </tr>
-					  <tr>
-					    <td>Centro comercial Moctezuma</td>
-					    <td>Francisco Chang</td>
-					    <td>Mexico</td>
-					  </tr>
-					</table>
-        </div>
+			<h1>SeqCarbon Project</h1>
+			<p>Sustainable farming requires transparent, auditable and reliable data collection on the farm level,
+				in a platform that allows proper reporting along the value chain, following the process from sowing the grains to eating a sandwich.
+			The goal of this project is to investigate the viability of building this platform. 
+			<a href="https://dewinggrain.co.uk/meet-the-team/" target="_blank">Josh Dewing</a> 
+			from <a href="https://dewinggroup.co.uk/" target="_blank">Dewing Grain</a>
+			organised a catalyst group from their partners to start detailed data collection. 
+			They started SeqCarbon project joining forces with <a href="https://www.uea.ac.uk/" target="_blank">University of East Anglia</a>, 
+				involving </a><a href="https://research-portal.uea.ac.uk/en/persons/denis-lima-e-alves" target="_blank">Denis Lima e Alves</a> (project manager), <a href="" target="_blank">
+				<a href="https://research-portal.uea.ac.uk/en/persons/brian-reid" target="_blank">Brian Reid</a> and 
+				<a href="https://research-portal.uea.ac.uk/en/persons/sam-keenor" target="_blank">Sam Keenor</a> (soil scientists, carbon sequestration experts). </p>
+			<h1>Prototype</h1>
+			<p>The current prototype is designed and created by <a href="https://www.linkedin.com/in/lorand-kedves/" target="_blank">Lorand Kedves</a>
+				(IT research engineer at <a href="https://admissions.sze.hu/welcome" target="_blank"> Szechenyi Istvan University</a>) 
+				as a volunteer contributor, after an initial investigation in 6 weeks (3 sprints).</p>
+				<h2>Sprint 1 - Analysis and design</h2>
+				<p></p>
+				<h2>Sprint 2 - Static process flow modeling</h2>
+				<p></p>
+				<h2>Sprint 3 - Dynamic Job execution, footprint calculation</h2>
+				<p></p>
+
+			<h1>Demo</h1>
+			
+			<table>
+				<tr>
+					<td><b>Static demo </b></td>
+					<td><a href="/data/get/LabFarm1/Entity/0">LabFarm1</a> </td>
+					<td><a href="/data/get/LabMerchant1/Entity/0">LabMerchant1</a> </td>
+					<td><a href="/data/get/LabProcessor1/Entity/0">LabProcessor1</a> </td>
+				</tr>
+			<tr>
+				<td><b>Dynamic demo </b></td>
+				<td><a href="/data/load">Reset all data</a> </td>
+				<td>Review <a href="/data/get/LabFarm2/Entity/0">LabFarm2</a>, <a href="/data/get/LabMerchant2/Entity/0">LabMerchant2</a>, <a href="/data/get/LabProcessor2/Entity/0">LabProcessor2</a> </td>
+				<td>LabFarm2 <a href="/binary/import/LabFarm2/Binary/3">import</a>, <a href="/data/get/LabFarm2/Entity/0">execute jobs</a>, <a href="/job/calcFootprints/LabFarm2/Product/1000">calculate footprint</a> , 
+					<a href="/xbrl/LabFarm2/Footprint/195" target="_blank">check XBRL</a> </td>
+				<td>LabMerchant2 <a href="/data/get/LabMerchant2/Entity/0">execute jobs</a>, <a href="/job/calcFootprints/LabMerchant2/Product/201">calculate footprint</a> </td>
+				<td>LabProcessor2 <a href="/data/get/LabProcessor2/Entity/0">execute buy job</a></td>
+			</tr>
+			</table>
+
     </body>
 </html>

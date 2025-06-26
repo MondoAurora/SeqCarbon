@@ -1,1 +1,8 @@
+ - MVP bugfix if found during the testing/demo (can be...)
+ 2 add a nice "landing page" about the project
+ 1 QR code (because I am interested)
+ 2 Measurement
+ 1 Other export format
+Product lifecycle graph (assuming a lot of work, this is why it is the last item)
+
 nohup java -jar XbrlPortal.jar  &
