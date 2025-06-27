@@ -42,6 +42,10 @@ public abstract class DustAaaAgent extends DustConsts.GenAgent implements DustAa
 		if (chkDevFlags(XDC_devFlags_test)) {
 			boolean test = checkPasswordHash("password", "OQHwGNys53vCLIT28nWp7w==");
 			Dust.log(EventLevel.Trace, "Password check", test);
+			
+//			Dust.log(EventLevel.Trace, "Password check", getHash("s3qCarbon"));
+			
+			
 		}
 
 		return super.agentInit(params);
@@ -75,9 +79,7 @@ public abstract class DustAaaAgent extends DustConsts.GenAgent implements DustAa
 
 	protected boolean checkPasswordHash(String password, String hash) {
 		try {
-			KeySpec spec = new PBEKeySpec(password.toCharArray(), salt, 65536, 128);
-			byte[] pwHash = keyFactory.generateSecret(spec).getEncoded();
-			String pwHashStr = new String(Base64.getEncoder().encode(pwHash));
+			String pwHashStr = getHash(password);
 
 			Dust.log(EventLevel.Trace, this.getClass().getName(), "Password testing", password, hash, pwHashStr);
 
@@ -87,6 +89,13 @@ public abstract class DustAaaAgent extends DustConsts.GenAgent implements DustAa
 		}
 
 		return false;
+	}
+
+	public String getHash(String password) throws Exception {
+		KeySpec spec = new PBEKeySpec(password.toCharArray(), salt, 65536, 128);
+		byte[] pwHash = keyFactory.generateSecret(spec).getEncoded();
+		String pwHashStr = new String(Base64.getEncoder().encode(pwHash));
+		return pwHashStr;
 	}
 
 }

@@ -7,12 +7,13 @@
 <body>
 	<table>
 		<tr>
+			<td rowspan=2><a class="button" href="/">Home</a></td>
 			<td><b>Static demo </b></td>
 			<td><a href="/data/get/LabFarm1/Entity/0">LabFarm1</a> </td>
 			<td><a href="/data/get/LabMerchant1/Entity/0">LabMerchant1</a> </td>
 			<td><a href="/data/get/LabProcessor1/Entity/0">LabProcessor1</a> </td>
-			<td ><p align="right"> @{User.entity}:@{User.user} </p></td>
-		<td ><p align="right"><a class="button" href="/auth/logout">Logout</a> </p></td>
+			<td ><p align="center" style="background-color:@{ (null == User) ? "orange" : "PaleGreen"};">  @{ (null == User) ? "guest" : (User.entity + ":" + User.user)} </p></td>
+		<td ><p align="center"><a class="button" href="/auth/logout">Logout</a> </p></td>
 		</tr>
 	<tr>
 		<td><b>Dynamic demo </b></td>
@@ -25,7 +26,7 @@
 	</tr>
 	</table>
 	
-	<h1>Selected item</h1>
+	<h1 id="selItem">Selected item</h1>
 
 	<div style="width:600px; margin:0 auto; padding: 5px;">
 		<table>
@@ -49,7 +50,7 @@
 
 	@foreach{refType : Ctx.getRefTypes()} 
 		@code{ typeAtts = Ctx.getAtts(refType) }
-		<h2>@{refType}</h2>
+		<h2 id="refItem_@{refType}">@{refType}</h2>
 
 		<table>
 			<tr>

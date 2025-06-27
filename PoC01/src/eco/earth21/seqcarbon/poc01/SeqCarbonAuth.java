@@ -42,6 +42,11 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 		Map<String, Object> sd;
 
 		if ((Boolean) Dust.access(MindAccess.Check, DAC_cmd_check, params, XDC_auth)) {
+			
+			if ( checkAccessNouser(params)) {
+				return MindStatus.Pass;
+			}
+
 			sd = DustNetUtils.getSessionData(params);
 
 			Object user = sd.get(DAC_user);
@@ -100,7 +105,7 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 
 				Map<String, Object> item = new TreeMap<>();
 				item.put("user", "test");
-				item.put("password", "password");
+				item.put("password", "s3qCarbon");
 
 				Map<String, String> entities = new TreeMap<String, String>();
 
@@ -144,6 +149,30 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 
 	}
 
+	protected boolean checkAccessNouser(Map<String, Object> request) {
+		String cmd = (String) request.get(XDC_command);
+		String[] cc = cmd.split("/");
+		
+		if ( cc.length < 3 ) { 
+			return false;
+		}
+		
+		String eType = cc[cc.length - 2];
+		if ( SQC_Type_Footprint.equals(eType)) {
+			return true;
+		}
+		
+		String eTarget = cc[cc.length - 3];
+
+		Map<String, Object> entity = Dust.access(MindAccess.Peek, null, seqCarbon.getEntityItems(eTarget, false), 0);
+
+		if ((null != entity)  && (boolean) Dust.access(MindAccess.Check, "public", entity, "auth", "state")) {
+			return true;
+		}
+
+		return false;
+	}
+
 	protected boolean checkAccess(Map<String, Object> request, Map<String, Object> user) {
 		String ee = (String) user.get("entity");
 		String cmd = (String) request.get(XDC_command);
@@ -169,11 +198,7 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 		if (null == entity) {
 			return false;
 		}
-
-		if ((boolean) Dust.access(MindAccess.Check, "public", entity, "auth", "state")) {
-			return true;
-		}
-
+		
 		Collection<String> trusted = Dust.access(MindAccess.Peek, null, entity, "auth", "trusted");
 		if (null != trusted) {
 			String uid = user.get("entity") + ":" + user.get("user");
