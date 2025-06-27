@@ -38,4 +38,6 @@ public interface DustNetConsts extends DustUtilsConsts {
 	
 	String NET_ATT_payloadName = "payloadName";
 
+	String NET_ATT_sessionData = "dustSessionData";
+
 }

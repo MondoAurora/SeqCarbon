@@ -13,26 +13,21 @@ import eco.earth21.dust.Dust;
 import eco.earth21.dust.DustConsts;
 import eco.earth21.dust.DustException;
 import eco.earth21.dust.utils.DustUtils;
+import eco.earth21.dust.utils.net.DustNetConsts;
 
 // https://stackoverflow.com/questions/1536054/how-to-convert-byte-array-to-string-and-vice-versa
 // https://www.baeldung.com/java-password-hashing
 
-public class DustAaaAgent extends DustConsts.GenAgent implements DustAaaConsts {
+public abstract class DustAaaAgent extends DustConsts.GenAgent implements DustAaaConsts, DustNetConsts {
 	private static final String HASH_FN = "PBKDF2WithHmacSHA1";
 
 	SecretKeyFactory keyFactory;
 	byte[] salt;
-	
-	String credAtt;
-	String roleAtt;
 
 	@Override
 	protected MindStatus agentInit(Map<String, Object> params) throws Exception {
 
 		String bSalt = Dust.access(MindAccess.Peek, null, getConfig(), DAC_salt);
-		
-		credAtt = Dust.access(MindAccess.Peek, "password", getConfig(), DAC_credAtt);
-		roleAtt = Dust.access(MindAccess.Peek, "roles", getConfig(), DAC_roleAtt);
 
 		if (DustUtils.isEmpty(bSalt)) {
 			byte[] salt = DustAaaUtils.createSalt();
@@ -45,45 +40,46 @@ public class DustAaaAgent extends DustConsts.GenAgent implements DustAaaConsts {
 		keyFactory = SecretKeyFactory.getInstance(HASH_FN);
 
 		if (chkDevFlags(XDC_devFlags_test)) {
-			boolean test = checkPassword("password", "OQHwGNys53vCLIT28nWp7w==");
+			boolean test = checkPasswordHash("password", "OQHwGNys53vCLIT28nWp7w==");
 			Dust.log(EventLevel.Trace, "Password check", test);
 		}
 
 		return super.agentInit(params);
 	}
 
-	
-	boolean checkRole(Object user, Object request) {
-		Collection<String> reqRoles = Dust.access(MindAccess.Peek, null, request, roleAtt);
-		
-		if ( null == reqRoles ) {
+	protected boolean checkRole(Object user, Object request) {
+		Collection<String> reqRoles = Dust.access(MindAccess.Peek, null, request, DAC_role);
+
+		if (null == reqRoles) {
 			return true;
 		}
-		
-		Collection<String> userRoles = Dust.access(MindAccess.Peek, null, user, roleAtt);
-		
-		if ( null == userRoles ) {
+
+		Collection<String> userRoles = Dust.access(MindAccess.Peek, null, user, DAC_role);
+
+		if (null == userRoles) {
 			return false;
 		}
-		
+
 		return reqRoles.isEmpty() ? true : !Collections.disjoint(reqRoles, userRoles);
 	}
 
-	boolean checkPassword(Object user, String input) {
-		if ( DustUtils.isEmpty(input) ) {
+	protected boolean checkPassword(Object user, String input) {
+		if (DustUtils.isEmpty(input)) {
 			return false;
 		}
-		
-		String password = Dust.access(MindAccess.Peek, null, user, credAtt);
-		
-		return DustUtils.isEmpty(password) ? false : checkPassword(user, input);
+
+		String hash = Dust.access(MindAccess.Peek, null, user, DAC_password);
+
+		return DustUtils.isEmpty(hash) ? false : checkPasswordHash(input, hash);
 	}
 
-	boolean checkPassword(String password, String hash) {
+	protected boolean checkPasswordHash(String password, String hash) {
 		try {
 			KeySpec spec = new PBEKeySpec(password.toCharArray(), salt, 65536, 128);
 			byte[] pwHash = keyFactory.generateSecret(spec).getEncoded();
 			String pwHashStr = new String(Base64.getEncoder().encode(pwHash));
+
+			Dust.log(EventLevel.Trace, this.getClass().getName(), "Password testing", password, hash, pwHashStr);
 
 			return DustUtils.isEqual(hash, pwHashStr);
 		} catch (Throwable e) {
@@ -91,15 +87,6 @@ public class DustAaaAgent extends DustConsts.GenAgent implements DustAaaConsts {
 		}
 
 		return false;
-	}
-
-	@Override
-	public MindStatus agentProcess(Map<String, Object> params) throws Exception {
-		GenAgent templateAgent = Dust.getAgent(Dust.access(MindAccess.Peek, null, getConfig(), "template"));
-		
-		templateAgent.agentProcess(params);
-		
-		return MindStatus.Accept;
 	}
 
 }

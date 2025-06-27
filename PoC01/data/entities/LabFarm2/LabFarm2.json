@@ -13,6 +13,9 @@
 				"hmrc": "202",
 				"LEI": "HeavyLand"
 			},
+			"auth": {
+				"trusted": ["SeqCarbon:trusted"]
+			},
 			"site": "LabFarm2:Site:1",
 			"id": "LabFarm2:Entity:0"
 		},

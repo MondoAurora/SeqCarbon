@@ -47,17 +47,23 @@ public interface DustConsts {
 	String XDC_author = "author";
 	String XDC_version = "version";
 
+//	String XDC_user = "user";
+
 	String XDC_command = "command";
 	String XDC_target = "target";
+	String XDC_auth = "auth";
+	
 	String XDC_DISPATCH = "dispatch";
 	String XDC_PREFIX = "prefix";
 	String XDC_agents = "agents";
 	String XDC_init = "init";
+	String XDC_check = "check";
 	String XDC_action = "action";
 	
 	String XDC_id = "id";
 	String XDC_name = "name";
 	String XDC_alias = "alias";
+	String XDC_template = "template";
 	String XDC_path = "path";
 	String XDC_uri = "uri";
 	String XDC_meta = "meta";
@@ -104,6 +110,7 @@ public interface DustConsts {
 
 	String XDC_CMD_GEN_list = "list";
 	String XDC_CMD_GEN_get = "get";
+	String XDC_CMD_GEN_check = "check";
 	String XDC_CMD_GEN_SAVE = "save";
 	String XDC_CMD_GEN_LOAD = "load";
 	String XDC_CMD_GEN_REFRESH = "refresh";

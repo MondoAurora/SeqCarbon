@@ -11,6 +11,9 @@
 			"extId": {
 				"hmrc": "301"
 			},
+			"auth": {
+				"state": "public"
+			},
 			"site": "LabProcessor1:Site:1",
 			"id": "LabProcessor1:Entity:0"
 		},

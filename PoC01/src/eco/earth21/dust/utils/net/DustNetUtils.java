@@ -27,6 +27,7 @@ import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import org.apache.commons.compress.utils.IOUtils;
 import org.xml.sax.InputSource;
@@ -258,14 +259,14 @@ public class DustNetUtils implements DustNetConsts {
 			}
 		}
 	}
-	
+
 	public static OutputStream getOutStream(Map<String, Object> params, String streamKey, String contentType) {
 		((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(contentType);
 		OutputStream os = Dust.access(MindAccess.Peek, null, params, streamKey);
 		return os;
 	}
 
-	public static String getUrl(Map<String, Object> params, boolean b) {
+	public static String getUrl(Map<String, Object> params, boolean withQuery) {
 		HttpServletRequest request = (HttpServletRequest) params.get(NET_ATT_SRVCALL_REQUEST);
 
 		StringBuilder url = new StringBuilder();
@@ -283,7 +284,7 @@ public class DustNetUtils implements DustNetConsts {
 
 		url.append(requestURI);
 
-		if (queryString != null) {
+		if (withQuery && (queryString != null)) {
 			url.append('?').append(queryString);
 		}
 
@@ -293,6 +294,35 @@ public class DustNetUtils implements DustNetConsts {
 	public static void setHeader(Map<String, Object> params, String name, String value) {
 		HttpServletResponse resp = (HttpServletResponse) params.get(NET_ATT_SRVCALL_RESPONSE);
 		resp.setHeader(name, value);
+	}
+
+	public static void dropSession(Map<String, Object> params) {
+		HttpServletRequest request = (HttpServletRequest) params.get(NET_ATT_SRVCALL_REQUEST);
+		HttpSession session = request.getSession(false);
+		if (null != session) {
+			session.invalidate();
+		}
+	}
+
+	@SuppressWarnings("unchecked")
+	public static Map<String, Object> getSessionData(Map<String, Object> params) {
+		HttpServletRequest request = (HttpServletRequest) params.get(NET_ATT_SRVCALL_REQUEST);
+		HttpSession session = request.getSession();
+		Object sd = session.getAttribute(NET_ATT_sessionData);
+		
+		if ( null == sd ) {
+			sd = new TreeMap<String, Object>();
+			session.setAttribute(NET_ATT_sessionData, sd);
+		}
+		
+		return (Map<String, Object>) sd;
+	}
+
+	public static void redirect(Map<String, Object> params, String redirect) throws IOException {
+		if (!DustUtils.isEmpty(redirect)) {
+			HttpServletResponse response = Dust.access(MindAccess.Set, null, params, NET_ATT_SRVCALL_RESPONSE);
+			response.sendRedirect(redirect);
+		}
 	}
 
 }

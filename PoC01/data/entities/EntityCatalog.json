@@ -9,7 +9,15 @@
 			"users": {
 				"test": {
 					"name": "Test SeqCarbon User",
-					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
+					"password": "OQHwGNys53vCLIT28nWp7w==",
+					"email": "test@seqcarbon.earth21.eco",
+					"roles": [
+						"admin"
+					]
+				},
+				"trusted": {
+					"name": "Test SeqCarbon User",
+					"password": "OQHwGNys53vCLIT28nWp7w==",
 					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
@@ -24,7 +32,7 @@
 			"users": {
 				"test": {
 					"name": "Test LabProcessor1 User",
-					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
+					"password": "OQHwGNys53vCLIT28nWp7w==",
 					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
@@ -39,7 +47,7 @@
 			"users": {
 				"test": {
 					"name": "Test LabProcessor2 User",
-					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
+					"password": "OQHwGNys53vCLIT28nWp7w==",
 					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
@@ -54,7 +62,7 @@
 			"users": {
 				"test": {
 					"name": "Test LabMerchant1 User",
-					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
+					"password": "OQHwGNys53vCLIT28nWp7w==",
 					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
@@ -69,7 +77,7 @@
 			"users": {
 				"test": {
 					"name": "Test LabMerchant2 User",
-					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
+					"password": "OQHwGNys53vCLIT28nWp7w==",
 					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
@@ -84,7 +92,7 @@
 			"users": {
 				"test": {
 					"name": "Test LabFarm1 User",
-					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
+					"password": "OQHwGNys53vCLIT28nWp7w==",
 					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"
@@ -99,37 +107,7 @@
 			"users": {
 				"test": {
 					"name": "Test LabFarm2 User",
-					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
-					"email": "test@seqcarbon.earth21.eco",
-					"roles": [
-						"admin"
-					]
-				}
-			},
-			"roles": [
-				"admin"
-			]
-		},
-		"LabFarm3": {
-			"users": {
-				"test": {
-					"name": "Test LabFarm3 User",
-					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
-					"email": "test@seqcarbon.earth21.eco",
-					"roles": [
-						"admin"
-					]
-				}
-			},
-			"roles": [
-				"admin"
-			]
-		},
-		"LabFarm4": {
-			"users": {
-				"test": {
-					"name": "Test LabFarm4 User",
-					"userPassword": "OQHwGNys53vCLIT28nWp7w==",
+					"password": "OQHwGNys53vCLIT28nWp7w==",
 					"email": "test@seqcarbon.earth21.eco",
 					"roles": [
 						"admin"

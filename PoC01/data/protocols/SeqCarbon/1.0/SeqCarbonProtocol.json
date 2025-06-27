@@ -28,16 +28,6 @@
 			]
 		},
 		"attributes": {
-			"userEntity": {
-				"type": "reference",
-				"refType": "Entity"
-			},
-			"userAccount": {
-				"type": "string"
-			},
-			"userPassword": {
-				"type": "string"
-			},
 			"id": {
 				"type": "reference"
 			},
@@ -278,29 +268,6 @@
 			}
 		},
 		"types": {
-			"Login": {
-				"attributes": [
-					{
-						"id": "userEntity",
-						"flags": [
-							"mandatory"
-						]
-					},
-					{
-						"id": "userAccount",
-						"flags": [
-							"mandatory"
-						]
-					},
-					{
-						"id": "userPassword",
-						"flags": [
-							"mandatory",
-							"password"
-						]
-					}
-				]
-			},
 			"Entity": {
 				"payload": "entityType",
 				"toStrFlds": [

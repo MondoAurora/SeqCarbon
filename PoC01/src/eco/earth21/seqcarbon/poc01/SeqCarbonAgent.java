@@ -205,6 +205,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 				ctx.setSingleItem(item, items);
 
 				vars.put("Ctx", ctx);
+				vars.put("User", DustNetUtils.getSessionData(params).get("user"));
 
 				os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
 				((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_UTF8_HTML);

@@ -1,0 +1,38 @@
+<html>
+	<head>
+	  <title>SeqCarbon Prototype 1.0</title>
+		<link rel="stylesheet" href="/file/seqCarbon.css"> </link>
+	</head>
+    <body>
+			<div style="text-align:center; width:400px; margin:0 auto; background-color:orange; color:white; padding: 5px;">
+			<h1>SeqCarbon - Login</h1>
+			<form method="post" action="/auth/login">
+					<table style="width:100%; ">
+						@if{null != retryMsg}
+						<tr>
+							<td colspan=2>@{retryMsg}</td>
+						</tr>
+						@end{}						
+						@foreach{att : atts}
+						@code{ attId = att.get("id"); attType = att.get("type"); options = att.get("options"); attVal = item.get(attId) }
+						<tr>
+							<td><label for="@{attId}">@{attId}</label></td>
+							<td>
+							@if{(attType == "text") || (attType == "password")}
+							<input type="@{attType}" id="@{att.get("id")}" name="@{att.get("id")}" @if{attVal != null}value="@{attVal}" @end{}/>
+							@else{(attType == "select")}
+							<select id="@{att.get("id")}" name="@{att.get("id")}" @if{attVal != null}value="@{attVal}" @end{}>
+								@foreach{o : options}
+								<option value="@{o.getKey()}" @{o.getKey().equals(attVal) ? "selected" : ""}>@{o.getValue()}</option>
+								@end{}
+							</select>
+							@end{}
+							</td>
+						</tr>			  
+						@end{}
+					</table>
+					<input type="hidden" id="path" name="path" value="@{path}">
+			  <input type="submit" value="Submit">
+			</form>
+    </body>
+</html>

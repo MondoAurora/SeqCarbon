@@ -4,5 +4,19 @@
 		"type": "Entity",
 		"version": "1.0"
 	},
-	"data": []
+	"data": [
+		{
+			"entityType": "Platform",
+			"nextId": 100,
+			"extId": {
+				"LEI": "TestCode1234"
+			},
+			"site": "SeqCarbon:Site:1",
+			"id": "SeqCarbon:Entity:0"
+		},
+		{
+			"id": "SeqCarbon:Site:1",
+			"address": "123 SeqCarbon Street, Smallville, AA11 2BB"
+		}
+	]
 }

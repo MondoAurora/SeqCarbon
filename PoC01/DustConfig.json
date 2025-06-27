@@ -14,16 +14,20 @@
 		"portal": {
 			"javaClass": "eco.earth21.dust.utils.net.httpsrv.DustHttpServerJetty",
 			"port": 8080,
+			"auth": true,
 			"dispatch": [
 				{
 					"prefix": "admin",
-					"target": "portal"
+					"target": "portal",
+					"targetStream": "targetStream",
+					"auth": "auth"
 				},
 				{
 					"prefix": "data",
 					"target": "seqCarbon",
 					"targetStream": "targetStream",
-					"payloadName": "item"
+					"payloadName": "item",
+					"auth": "auth"
 				},
 				{
 					"prefix": "xbrl",
@@ -33,7 +37,8 @@
 				{
 					"prefix": "binary",
 					"target": "binary",
-					"targetStream": "targetStream"
+					"targetStream": "targetStream",
+					"auth": "auth"
 				},
 				{
 					"prefix": "qrcode",
@@ -42,10 +47,12 @@
 				},
 				{
 					"prefix": "job",
-					"target": "job"
+					"target": "job",
+					"targetStream": "targetStream",
+					"auth": "auth"
 				},
 				{
-					"prefix": "login",
+					"prefix": "auth",
 					"target": "auth",
 					"targetStream": "targetStream",
 					"payloadName": "item"
@@ -59,11 +66,26 @@
 			"fallback": "/file/index.html"
 		},
 		"auth": {
-			"javaClass": "eco.earth21.dust.utils.aaa.DustAaaAgent",
+			"javaClass": "eco.earth21.seqcarbon.poc01.SeqCarbonAuth",
 			"salt": "lRePwJR8WQSgFBVudfmCyw==",
-			"credAtt": "userPassword",
 			"roleAtt": "roles",
-			"template": "expr",
+			"seqCarbon": "seqCarbon",
+			"login": "data/web/login.mvel.html",
+			"denied": "data/web/accessDenied.mvel.html",
+			"userInput": [
+				{
+					"id": "entity",
+					"type": "select"
+				}
+				{
+					"id": "user",
+					"type": "text"
+				}
+				{
+					"id": "password",
+					"type": "password"
+				}
+			]
 			"devFlags": [
 				"test"
 			]
@@ -124,7 +146,7 @@
 			"entities": "data/entities",
 			"protocolRoot": "data/protocols",
 			"protocols": {
-				"seqcarbon": "SeqCarbon/1.0"
+				"seqcarbon": "SeqCarbon/1.0",
 				"dewing": "Dewing/1.0"
 			},
 			"mainProtocol": "seqcarbon",

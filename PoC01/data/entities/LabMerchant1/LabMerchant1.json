@@ -12,6 +12,9 @@
 				"hmrc": "201",
 				"LEI": "TestCode1234"
 			},
+			"auth": {
+				"trusted": ["SeqCarbon:trusted"]
+			},
 			"site": "LabMerchant1:Site:1",
 			"id": "LabMerchant1:Entity:0"
 		},

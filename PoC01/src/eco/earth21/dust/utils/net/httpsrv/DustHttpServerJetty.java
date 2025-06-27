@@ -13,6 +13,9 @@ import org.eclipse.jetty.server.HttpConnectionFactory;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.ServerConnector;
 import org.eclipse.jetty.server.handler.HandlerList;
+import org.eclipse.jetty.server.session.HashSessionIdManager;
+import org.eclipse.jetty.server.session.HashSessionManager;
+import org.eclipse.jetty.server.session.SessionHandler;
 import org.eclipse.jetty.servlet.ServletContextHandler;
 import org.eclipse.jetty.servlet.ServletHolder;
 
@@ -79,6 +82,16 @@ public class DustHttpServerJetty extends DustConsts.GenAgent implements DustNetC
 			ctxHandler.addServlet(new ServletHolder(new DustHttpServletDispatcher(params)), "/*");
 
 			jetty.setHandler(handlers);
+
+			if ((boolean) Dust.access(MindAccess.Peek, false, params, XDC_auth)) {
+				HashSessionIdManager idmanager = new HashSessionIdManager();
+				jetty.setSessionIdManager(idmanager);
+
+				HashSessionManager manager = new HashSessionManager();
+				SessionHandler sessions = new SessionHandler(manager);
+				ctxHandler.setSessionHandler(sessions);
+			}
+
 			jetty.start();
 
 			return MindStatus.Accept;
