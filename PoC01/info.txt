@@ -1,3 +1,7 @@
+after Job execution, reload the entity page and scroll to Jobs.
+Execute footprint calculation on Sell execution
+
+
  - MVP bugfix if found during the testing/demo (can be...)
  2 add a nice "landing page" about the project
  1 QR code (because I am interested)

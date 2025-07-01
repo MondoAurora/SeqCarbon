@@ -1,0 +1,67 @@
+<html>
+	<head>
+	  <title>SeqCarbon Prototype 1.0</title>
+		<link rel="stylesheet" href="/file/seqCarbon.css"> </link>
+	</head>
+    <body>
+			<h1>SeqCarbon Project</h1>
+			<p> Agriculture is our global, critical, direct and most significant interaction with nature.
+			Science shows that changes in agricultural methods can not only significantly reduce our emissions 
+			but also remove CO2 from the atmosphere and put back into the soil from where it was removed by the industrial methods.
+			However, many example show that fraudulent actors can distort any benevolent projects and erode general trust 
+			without fully transparent data management.</p>
+
+			<p><a href="https://dewinggrain.co.uk/meet-the-team/" target="_blank">Josh Dewing</a> 
+			from <a href="https://dewinggroup.co.uk/" target="_blank">Dewing Grain</a>
+			organised a catalyst group from their partners to start detailed agricultural data collection. 
+			In 2025 they joined forces with <a href="https://www.uea.ac.uk/" target="_blank">University of East Anglia</a> 
+			and started SeqCarbon project, involving 
+			<a href="https://research-portal.uea.ac.uk/en/persons/denis-lima-e-alves" target="_blank">Denis Lima e Alves</a> (project manager), 
+			<a href="https://research-portal.uea.ac.uk/en/persons/brian-reid" target="_blank">Brian Reid</a> and 
+			<a href="https://research-portal.uea.ac.uk/en/persons/sam-keenor" target="_blank">Sam Keenor</a> 
+			(soil scientists, carbon sequestration experts).</p>
+
+			<p>The project focuses on core data collection and management with both strategic and short-term goals:
+				<ol>
+				<li>Understand the motivations of the different players, from the small farmers to multinational food production companies, 
+					national / global regulators (official ESG reporting) and experts.</li>
+				<li>Design a fundamental architecture for a reliable, auditable core data collection from all agricultural activities, 
+					and transparent indicator calculation / transfer both along the supply network and towards external entities.</li>
+				<li>Build a “proof-of-concept” prototype, a partial implementation of the architecture that fulfils an actual need 
+					in a way that the related parties can accept.  That is, calculate selected indicators (like CO2 equivalent emission) 
+					for a product delivered to a buyer by combining the action data collected at the farm with emission factors 
+					assigned to the used fuel, fertiliser, etc.</li>
+				</ol>
+			</p>
+			<h1>Prototype</h1>
+			<p>The current prototype is designed and created by <a href="https://www.linkedin.com/in/lorand-kedves/" target="_blank">Lorand Kedves</a>
+				(IT research engineer at <a href="https://admissions.sze.hu/welcome" target="_blank"> Szechenyi Istvan University</a>) 
+				as a volunteer contributor, after an initial investigation in 6 weeks (3 sprints).</p>
+				<ul>
+					<li>Sprint 1 - Analysis and design</li>
+					<li>Sprint 2 - Static process flow modeling</li>
+					<li>Sprint 3 - Dynamic Job execution, footprint calculation</li>
+				</ul></p>
+
+			<h1>Demo</h1>
+			
+			<table>
+				<tr>
+					<td><b>Static demo </b></td>
+					<td><a href="/data/get/LabFarm1/Entity/0">LabFarm1</a> </td>
+					<td><a href="/data/get/LabMerchant1/Entity/0">LabMerchant1</a> </td>
+					<td><a href="/data/get/LabProcessor1/Entity/0">LabProcessor1</a> </td>
+				</tr>
+			<tr>
+				<td><b>Dynamic demo </b></td>
+				<td><a href="/data/load">Reset all data</a> </td>
+				<td>Review <a href="/data/get/LabFarm2/Entity/0">LabFarm2</a>, <a href="/data/get/LabMerchant2/Entity/0">LabMerchant2</a>, <a href="/data/get/LabProcessor2/Entity/0">LabProcessor2</a> </td>
+				<td>LabFarm2 <a href="/binary/import/LabFarm2/Binary/3">import</a>, <a href="/data/get/LabFarm2/Entity/0">execute jobs</a>, <a href="/job/calcFootprints/LabFarm2/Product/1000">calculate footprint</a> , 
+					<a href="/xbrl/LabFarm2/Footprint/195" target="_blank">check XBRL</a> </td>
+				<td>LabMerchant2 <a href="/data/get/LabMerchant2/Entity/0">execute jobs</a>, <a href="/job/calcFootprints/LabMerchant2/Product/201">calculate footprint</a> </td>
+				<td>LabProcessor2 <a href="/data/get/LabProcessor2/Entity/0">execute buy job</a></td>
+			</tr>
+			</table>
+
+    </body>
+</html>

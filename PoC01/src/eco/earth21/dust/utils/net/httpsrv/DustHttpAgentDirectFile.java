@@ -1,6 +1,5 @@
 package eco.earth21.dust.utils.net.httpsrv;
 
-
 import java.io.File;
 import java.io.OutputStream;
 import java.nio.file.Files;
@@ -29,19 +28,23 @@ public class DustHttpAgentDirectFile extends GenAgent implements DustNetConsts, 
 			File f = null;
 
 			String reqPath = Dust.access(MindAccess.Peek, "", params, XDC_command);
-			Map<String, String> alias = Dust.access(MindAccess.Peek, getConfig(), Collections.EMPTY_MAP, XDC_alias);
-			reqPath = alias.getOrDefault(reqPath, reqPath);
+			Map<String, String> alias = Dust.access(MindAccess.Peek, Collections.EMPTY_MAP, getConfig(), XDC_alias);
+			String a = alias.get(reqPath);
 
-			String path = Dust.access(MindAccess.Peek, null, getConfig(), XDC_path);
-			if (!DustUtils.isEmpty(path)) {
-				File rootDir = new File(path);
-				if (rootDir.isDirectory()) {
-					f = new File(rootDir, reqPath);
+			if (null == a) {
+				String path = Dust.access(MindAccess.Peek, null, getConfig(), XDC_path);
+				if (!DustUtils.isEmpty(path)) {
+					File rootDir = new File(path);
+					if (rootDir.isDirectory()) {
+						f = new File(rootDir, reqPath);
 
-					if (!f.getCanonicalPath().startsWith(rootDir.getCanonicalPath())) {
-						return MindStatus.Reject;
+						if (!f.getCanonicalPath().startsWith(rootDir.getCanonicalPath())) {
+							return MindStatus.Reject;
+						}
 					}
 				}
+			} else {
+				f = new File(a);
 			}
 
 			if ((null != f) && f.isFile()) {
@@ -58,7 +61,7 @@ public class DustHttpAgentDirectFile extends GenAgent implements DustNetConsts, 
 				Collection<String> agents = Dust.access(MindAccess.Peek, getConfig(), Collections.EMPTY_LIST, XDC_members);
 				for (String agent : agents) {
 					ret = Dust.getAgent(agent).agentProcess(params);
-					if ( ret.ok ) {
+					if (ret.ok) {
 						break;
 					}
 				}

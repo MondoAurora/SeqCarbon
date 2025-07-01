@@ -11,6 +11,9 @@
 			"extId": {
 				"hmrc": "302"
 			},
+			"auth": {
+				"trusted": ["SeqCarbon:trusted"]
+			},
 			"site": "LabProcessor2:Site:2",
 			"id": "LabProcessor2:Entity:0"
 		},

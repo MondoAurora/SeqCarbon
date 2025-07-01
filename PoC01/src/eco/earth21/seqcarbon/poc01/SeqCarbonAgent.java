@@ -22,12 +22,13 @@ import eco.earth21.dust.DustException;
 import eco.earth21.dust.utils.DustUtils;
 import eco.earth21.dust.utils.DustUtilsFile;
 import eco.earth21.dust.utils.DustUtilsFile.FileProcessor;
+import eco.earth21.dust.utils.aaa.DustAaaConsts;
 import eco.earth21.dust.utils.net.DustNetUtils;
 import eco.earth21.dust.utils.stream.DustStreamCsv;
 import eco.earth21.dust.utils.stream.DustStreamJson;
 
 @SuppressWarnings({ "unchecked", "rawtypes" })
-public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
+public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts, DustAaaConsts {
 
 	File dirEntities;
 	Map<String, Map<String, Object>> entityCatalog;
@@ -205,7 +206,9 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 				ctx.setSingleItem(item, items);
 
 				vars.put("Ctx", ctx);
-				vars.put("User", DustNetUtils.getSessionData(params).get("user"));
+				Map<String, Object> ud =  Dust.access(MindAccess.Peek, null, DustNetUtils.getSessionData(params), "user");
+				vars.put("User", (null == ud) ? "Guest" : ud.get("entity") + ":" + ud.get("user"));
+				vars.put("Access", params.getOrDefault(DAC_access, DAC_accessPublicService));
 
 				os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
 				((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_UTF8_HTML);
@@ -502,12 +505,15 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts {
 		return null;
 	}
 
-	public void redirectEntityRoot(Map<String, Object> params, String entityId, boolean toRoot) throws IOException {
+	public void redirectEntityRoot(Map<String, Object> params, String entityId, boolean toRoot, String postfix) throws IOException {
 		HttpServletResponse response = Dust.access(MindAccess.Set, null, params, NET_ATT_SRVCALL_RESPONSE);
 		String redirect = toRoot ? Dust.access(MindAccess.Peek, null, getEntityItems(entityId, false), 0, XDC_id) : entityId;
 
 		if ((null != response) && (null != redirect)) {
 			redirect = redirect.replace(':', '/');
+			if ( !DustUtils.isEmpty(postfix)) {
+				redirect = redirect + postfix;
+			}
 			response.sendRedirect("/data/get/" + redirect);
 		}
 	}

@@ -13,7 +13,7 @@
 				"hmrc": "101"
 			},
 			"auth": {
-				"trusted": ["SeqCarbon:trusted"]
+				"state": "public"
 			},
 			"site": "LabFarm1:Site:1",
 			"id": "LabFarm1:Entity:0"

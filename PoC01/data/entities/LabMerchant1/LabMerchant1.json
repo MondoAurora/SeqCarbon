@@ -13,7 +13,7 @@
 				"LEI": "TestCode1234"
 			},
 			"auth": {
-				"trusted": ["SeqCarbon:trusted"]
+				"state": "public"
 			},
 			"site": "LabMerchant1:Site:1",
 			"id": "LabMerchant1:Entity:0"
@@ -232,7 +232,7 @@
 			"startJob": "LabMerchant1:Job:14",
 			"endJob": "LabMerchant1:Job:23",
 			"amount": {
-				"ton": 14.5
+				"ton": 15.0
 			},
 			"payload": {
 				"crop": "Spring Barley",
@@ -280,9 +280,6 @@
 			"jobStatus": "Done",
 			"date": "2025-04-06T07:00:00Z",
 			"duration": "P2H30M",
-			"difference": {
-				"ton": -0.5
-			},
 			"id": "LabMerchant1:Job:21"
 		},
 		{
@@ -332,11 +329,11 @@
 					"kg": 300.0
 				}
 			},
-			"id": "LabMerchant1:Footprint:201",
 			"protocols": {
 				"seqcarbon": "SeqCarbon/1.0"
 			},
-			"target": "LabMerchant1:Product:5"
+			"target": "LabMerchant1:Product:5",
+			"id": "LabMerchant1:Footprint:201"
 		},
 		{
 			"footprintScope3": {
@@ -355,11 +352,126 @@
 					"kg": 90.0
 				}
 			},
-			"id": "LabMerchant1:Footprint:202",
 			"protocols": {
 				"seqcarbon": "SeqCarbon/1.0"
 			},
-			"target": "LabMerchant1:Product:10"
+			"target": "LabMerchant1:Product:10",
+			"id": "LabMerchant1:Footprint:202"
+		},
+		{
+			"footprintScope3": {
+				"CO2": {
+					"kg": 1066.66
+				},
+				"N2O": {
+					"kg": 200.0
+				}
+			},
+			"footprintTotal": {
+				"CO2": {
+					"kg": 1066.66
+				},
+				"N2O": {
+					"kg": 200.0
+				}
+			},
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"target": "LabMerchant1:Product:8",
+			"id": "LabMerchant1:Footprint:203"
+		},
+		{
+			"footprintScope3": {
+				"CO2": {
+					"kg": 533.33
+				},
+				"N2O": {
+					"kg": 100.0
+				}
+			},
+			"footprintTotal": {
+				"CO2": {
+					"kg": 533.33
+				},
+				"N2O": {
+					"kg": 100.0
+				}
+			},
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"target": "LabMerchant1:Product:9",
+			"id": "LabMerchant1:Footprint:204"
+		},
+		{
+			"footprintScope3": {
+				"CO2": {
+					"kg": 1033.33
+				},
+				"N2O": {
+					"kg": 190.0
+				}
+			},
+			"footprintTotal": {
+				"CO2": {
+					"kg": 1033.33
+				},
+				"N2O": {
+					"kg": 190.0
+				}
+			},
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"target": "LabMerchant1:Product:13",
+			"id": "LabMerchant1:Footprint:205"
+		},
+		{
+			"footprintScope3": {
+				"CO2": {
+					"kg": 723.33
+				},
+				"N2O": {
+					"kg": 133.0
+				}
+			},
+			"footprintTotal": {
+				"CO2": {
+					"kg": 723.33
+				},
+				"N2O": {
+					"kg": 133.0
+				}
+			},
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"target": "LabMerchant1:Product:15",
+			"id": "LabMerchant1:Footprint:206"
+		},
+		{
+			"footprintScope3": {
+				"CO2": {
+					"kg": 310.0
+				},
+				"N2O": {
+					"kg": 57.0
+				}
+			},
+			"footprintTotal": {
+				"CO2": {
+					"kg": 310.0
+				},
+				"N2O": {
+					"kg": 57.0
+				}
+			},
+			"protocols": {
+				"seqcarbon": "SeqCarbon/1.0"
+			},
+			"target": "LabMerchant1:Product:16",
+			"id": "LabMerchant1:Footprint:207"
 		}
 	]
 }

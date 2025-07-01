@@ -93,6 +93,9 @@
 		"file": {
 			"javaClass": "eco.earth21.dust.utils.net.httpsrv.DustHttpAgentDirectFile",
 			"path": "web",
+			"alias": {
+				"DustConfig.json" : "DustConfig.json"
+			}
 			"devFlags": [
 				"test"
 			]

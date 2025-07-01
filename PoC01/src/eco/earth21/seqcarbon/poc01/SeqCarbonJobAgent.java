@@ -355,6 +355,7 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 					case "Sell":
 						jobTarget.put(SQC_endJob, jobId);
 						jobTarget.remove("facility");
+						calcFootprints();
 						break;
 					}
 
@@ -402,6 +403,7 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 		JobCalc jc = new JobCalc(entityId, ei, job);
 
 		boolean redirectRoot = false;
+		String postfix = null;
 
 		switch (cmd) {
 		case XDC_CMD_GEN_execute:
@@ -410,6 +412,9 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 			}
 
 			jc.executeJobs();
+			redirectRoot = true;
+			eid = entityId;
+			postfix = "#refItem_Job";
 			break;
 		case SQC_calcFootprints:
 			jc.calcFootprints();
@@ -418,7 +423,7 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 			break;
 		}
 
-		seqCarbon.redirectEntityRoot(params, eid, redirectRoot);
+		seqCarbon.redirectEntityRoot(params, eid, redirectRoot, postfix);
 
 		return ret;
 	}

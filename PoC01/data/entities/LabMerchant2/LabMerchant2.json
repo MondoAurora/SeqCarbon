@@ -13,7 +13,9 @@
 				"LEI": "TestCode1234"
 			},
 			"auth": {
-				"trusted": ["SeqCarbon:trusted"]
+				"trusted": [
+					"SeqCarbon:trusted"
+				]
 			},
 			"site": "LabMerchant2:Site:1",
 			"id": "LabMerchant2:Entity:0"
@@ -131,9 +133,6 @@
 			"jobStatus": "Planned",
 			"date": "2024-09-05",
 			"duration": "P2H30M",
-			"difference": {
-				"kg": -100.0
-			},
 			"id": "LabMerchant2:Job:130"
 		},
 		{

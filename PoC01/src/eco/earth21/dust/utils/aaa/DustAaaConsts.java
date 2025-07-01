@@ -16,5 +16,14 @@ public interface DustAaaConsts extends DustUtilsConsts, DustStreamConsts {
 	String DAC_cmd_denied = "denied";
 	
 	String DAC_retryMsg = "retryMsg";
+	
+	String DAC_access = "access";
+	String DAC_accessPublicService = "PublicService";
+	String DAC_accessPublicOrg = "PublicOrg";
+	String DAC_accessPublicData = "PublicData";
+	String DAC_accessLocal = "Local";
+	String DAC_accessAdmin = "Admin";
+	String DAC_accessOwner = "Owner";
+	String DAC_accessTrusted = "Trusted";
 
 }

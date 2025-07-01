@@ -161,7 +161,8 @@ public class SeqCarbonPropertySheetCtx implements SeqCarbonConsts {
 		String path = ((String) ((Map) i).get(XDC_id)).replace(':', '/');
 
 		if (SQC_jobStatus.equals(attId) && (boolean) Dust.access(MindAccess.Check, SQC_Planned, i, SQC_jobStatus)) {
-			return " <a class=\"button\" href=\"/job/execute/" + path + "\" target=\"_blank\">Execute! -&gt;</a> ";
+			return " <a class=\"button\" href=\"/job/execute/" + path + "\" >Execute! -&gt;</a> ";
+//			return " <a class=\"button\" href=\"/job/execute/" + path + "\" target=\"_blank\">Execute! -&gt;</a> ";
 		}
 
 		Object ret = Dust.access(MindAccess.Peek, null, i, attId);

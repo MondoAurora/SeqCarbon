@@ -159,6 +159,7 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 		
 		String eType = cc[cc.length - 2];
 		if ( SQC_Type_Footprint.equals(eType)) {
+			request.put(DAC_access, DAC_accessPublicData);
 			return true;
 		}
 		
@@ -167,6 +168,7 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 		Map<String, Object> entity = Dust.access(MindAccess.Peek, null, seqCarbon.getEntityItems(eTarget, false), 0);
 
 		if ((null != entity)  && (boolean) Dust.access(MindAccess.Check, "public", entity, "auth", "state")) {
+			request.put(DAC_access, DAC_accessPublicOrg);
 			return true;
 		}
 
@@ -178,15 +180,18 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 		String cmd = (String) request.get(XDC_command);
 
 		if (cmd.contains("/" + ee + "/")) {
+			request.put(DAC_access, DAC_accessLocal);
 			return true;
 		}
 		
 		if ( "load".equals(cmd) ) {
+			request.put(DAC_access, DAC_accessAdmin);
 			return "SeqCarbon".equals(ee);
 		}
 
 		String pi = (String) request.get(NET_ATT_SRVCALL_PATHINFO);
 		if ( pi.startsWith("admin")) {
+			request.put(DAC_access, DAC_accessAdmin);
 			return "SeqCarbon".equals(ee);
 		}
 
@@ -203,6 +208,7 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 		if (null != trusted) {
 			String uid = user.get("entity") + ":" + user.get("user");
 			if (trusted.contains(uid)) {
+				request.put(DAC_access, DAC_accessTrusted);
 				return true;
 			}
 		}
@@ -212,6 +218,7 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 
 		for (Map<String, Object> item : seqCarbon.getEntityItems(ee, false)) {
 			if (DustUtils.findRec(eid, item)) {
+				request.put(DAC_access, DAC_accessOwner);
 				return true;
 			}
 		}

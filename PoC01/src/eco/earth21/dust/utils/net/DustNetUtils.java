@@ -72,6 +72,9 @@ public class DustNetUtils implements DustNetConsts {
 		case "csv":
 			ct = MEDIATYPE_UTF8_CSV;
 			break;
+		case "json":
+			ct = MEDIATYPE_JSON;
+			break;
 		case "xml":
 			ct = MEDIATYPE_UTF8_XML;
 			break;
@@ -305,7 +308,7 @@ public class DustNetUtils implements DustNetConsts {
 	}
 
 	@SuppressWarnings("unchecked")
-	public static Map<String, Object> getSessionData(Map<String, Object> params) {
+	public static <RetType> RetType getSessionData(Map<String, Object> params) {
 		HttpServletRequest request = (HttpServletRequest) params.get(NET_ATT_SRVCALL_REQUEST);
 		HttpSession session = request.getSession();
 		Object sd = session.getAttribute(NET_ATT_sessionData);
@@ -315,7 +318,7 @@ public class DustNetUtils implements DustNetConsts {
 			session.setAttribute(NET_ATT_sessionData, sd);
 		}
 		
-		return (Map<String, Object>) sd;
+		return (RetType) sd;
 	}
 
 	public static void redirect(Map<String, Object> params, String redirect) throws IOException {

@@ -6,6 +6,7 @@ th, td {
 	border:1px solid black;
 	padding: 5px;
 }
+
 .button {
   font: bold 11px Arial;
   text-decoration: none;
@@ -17,3 +18,32 @@ th, td {
 	border-bottom: 1px solid #333333;
 	border-left: 1px solid #CCCCCC;
 }
+
+.accessPublicService {
+  background-color: Khaki;
+}
+
+.accessPublicOrg {
+  background-color: Khaki;
+}
+
+.accessPublicData {
+  background-color: Khaki;
+}
+
+.accessLocal {
+  background-color: LightGreen;
+}
+
+.accessAdmin {
+  background-color: HotPink;
+}
+
+.accessOwner {
+  background-color: LightSkyBlue;
+}
+
+.accessTrusted {
+  background-color: LightSalmon;
+}
+
