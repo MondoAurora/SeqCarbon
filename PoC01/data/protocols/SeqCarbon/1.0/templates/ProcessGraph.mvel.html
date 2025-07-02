@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>SeqCarbon Prototype 1.0 - @{itemId} Graph</title>
+
+    <script type="text/javascript" src="/file/vis-network.min.js"></script>
+
+		<link rel="stylesheet" href="/file/seqCarbon.css"> </link>
+
+  </head>
+  <body>
+		
+		
+		<table style="width:100%;">
+			<tr>
+				<td> <h1 id="selItem">Process graph</h1> </td>
+				<td> <p align="center"><a class="button" href="/">Home</a> </p></td>
+			</tr>
+		</table>
+
+		<div style="width:100%;">
+
+		<table style="width:100%;">
+			<tr>
+				<td> <div id="mynetwork" style="width: 100%; height: 600px; border: 1px solid lightgray;"></div> </td>
+				<td style="width: 70%;"> <iframe name="selData" src="/data/get/@{itemId.replace(":", "/")}?embedded=true" style="width:100%; height: 600px;"></iframe></td>
+			</tr>
+		</table>
+		</div>
+		
+    <script type="text/javascript">
+      // create an array with nodes
+      var nodes = new vis.DataSet([
+			@foreach{n : Nodes}
+				@code{spl = n.split(":")}
+				{ id: "@{n}", label: "@{n.replace(":", "\\n")}", color: "@{itemId.equals(n) ? "Turquoise" : "Job".equals(spl[1]) ? "Plum" : "LightBlue"}", shape: "@{"Job".equals(spl[1]) ? "box" : "circle"}", dustLink: "/data/get/@{n.replace(":", "/")}?embedded=true" },
+			@end{}
+      ]);
+
+      // create an array with edges
+      var edges = new vis.DataSet([
+			@foreach{e : Edges}
+				@code{spl = e.split("-")}
+				{ from: "@{spl[0]}", to: "@{spl[1]}" },
+			@end{}
+      ]);
+
+      // create a network
+      var container = document.getElementById("mynetwork");
+      var data = {
+        nodes: nodes,
+        edges: edges,
+      };
+      var options = {};
+      var network = new vis.Network(container, data, options);
+			
+			network.on("click", function (params) {
+				var n = params.nodes[0];
+				var site = nodes.get(n);
+				if ( null != site ) {
+					document.getElementsByName('selData')[0].src = site.dustLink;
+				}
+			 });
+
+    </script>
+		
+  </body>
+</html>

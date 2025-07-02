@@ -148,7 +148,7 @@
 		},
 		{
 			"job": "LabMerchant1:Job:11",
-			"target": "LabFarm1:Product:102",
+			"target": "LabFarm1:Product:103",
 			"jobItemType": "ProductIn",
 			"amount": {
 				"ton": 20.0

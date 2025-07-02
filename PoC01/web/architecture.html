@@ -1,0 +1,53 @@
+<html>
+	<head>
+	  <title>SeqCarbon Prototype 1.0 - Architecture</title>
+		<link rel="stylesheet" href="/file/seqCarbon.css"> </link>
+	</head>
+    <body>
+			<h1>SeqCarbon - Architecture</h1>
+
+			<p>The system models the external environment and activities in a <span class="emphasis">graph of items of various types</span> that belong to the following segments:</p>
+			<ul>
+			<li><span class="emphasis">One “Entity” data item represents the organisation</span> and “owns” all other items. 
+				The Entity has one or more Users who can log in to the SeqCarbon portal, query and manage items, register activities under that Entity.
+			</li><li>Entities have <span class="emphasis">static data items</span> like one or more Sites; Assets like Facilities, Vehicles or Equipment; farmers also have Parcels where they grow plants. 
+				<span class="emphasis">Static items are managed by the Entity Users, the system does not follow their changes.</span>
+			</li><li>The <span class="emphasis">dynamic data items</span> are bought, sold, used and created during the activity. 
+				A farm has StockMaterial items (sowing grains, chemicals, water, etc.) used on the Plantations where Products 
+				(both primary like 25 tons of wheat and secondary like 56 bales of straw) are created. 
+				<span class="emphasis">These items are read-only for all Users</span>, managed by Job items.
+			</li><li><span class="emphasis">Job items are created by Users</span> in “Planned” state, 
+				at this point their data can be changed. 
+				General Jobs are like buy, sell, split, or merge; special ones are cultivation 
+				(apply StockMaterial items on a Parcel or Plantation), sowing, harvesting, drying, etc. 
+				Later a User executes the Job, giving the exact parameter values (used Vehicle and its fuel consumption, 
+				equipment like a sprayer and the amount of materials deployed, etc.) and the Job becomes “Done” and read-only.
+			</li><li>Along the <span class="emphasis">Job execution, the type-specific algorithm both updates the related inventory 
+				and creates / updates the UsedResources data item</span> assigned to the target item(s). 
+				The <span class="emphasis">UsedResources item contains properly identified materials</span> (Diesel fuel or Pesticide with a given product id), 
+				<span class="emphasis">can be verified</span> in a standard inventory review, <span class="emphasis">does not depend on any external algorithm</span>.
+			</li><li><span class="emphasis">The Split and Merge jobs are special</span> because their goal is to change the Product and would make the audit process complicated. 
+				To avoid this problem, <span class="emphasis">Split closes the source</span> e.g. a Product of 25 tons of wheat and <span class="emphasis">creates new ones</span> of 10 and 15 tons. 
+				The collected UsedResources values are distributed among the new Products according to their ratio. 
+				Merge follows similar but opposite process. The result is that <span class="emphasis">the Product item content does not change, 
+				it always represents a given amount and type</span>; and is closed on split or merge.
+			</li><li><span class="emphasis">The final goal is Footprint calculation for any Product</span>, that requires:
+			<ul>
+				<li>An <span class="emphasis">objective list of properly identified resources of given amounts</span> – that is available in the attached UsedResources collection.
+				</li><li><span class="emphasis">Emission factors and calculation methods assigned to the identified resources</span>. 
+					These factors <span class="emphasis">come from various sources and may even change among regions or over time</span>. 
+					The SeqCarbon system calls them “Protocols” and allows using <span class="emphasis">multiple protocols at the same time</span>.
+				</li>
+			</ul>
+			</li><li><span class="emphasis">The Footprint item contains two segments, Scope3 and Total</span>. 
+				Root Products like the wheat grown at a farm only has <span class="emphasis">Total footprint calculated from its UsedResources</span>, 
+				closed when a Sell job is executed on it. This Footprint becomes both the Scope3 and Total Footprint of the Product, 
+				the result of executing the related Buy Job at the buyer Entity. 
+				The <span class="emphasis">Scope3 Footprint only changes on executing Split or Merge as described above</span> and acts as the base for the 
+				Total Footprint calculation that increases it with the calculated emissions for the local UsedResource collection.
+			</li></ul>
+			
+			<p align="center"><a class="button" href="/">Home</a>
+				
+    </body>
+</html>

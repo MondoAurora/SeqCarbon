@@ -10,7 +10,10 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.Stack;
 import java.util.TreeMap;
+import java.util.TreeSet;
 
 import javax.servlet.http.HttpServletResponse;
 
@@ -172,7 +175,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts, DustAaa
 			loadStore();
 			ret = MindStatus.Pass;
 			break;
-		case XDC_CMD_GEN_list:
+		case "json":
 			for (Map<String, Object> i : items) {
 				String id = (String) i.get(XDC_id);
 
@@ -201,14 +204,16 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts, DustAaa
 				String tmpl = DustUtilsFile.fileToString(f);
 
 				Map<String, Object> vars = new TreeMap<>();
+				String embedded = Dust.access(MindAccess.Peek, "false", params, "item", "embedded");
 
-				SeqCarbonPropertySheetCtx ctx = new SeqCarbonPropertySheetCtx(this);
+				SeqCarbonPropertySheetCtx ctx = new SeqCarbonPropertySheetCtx(this, Boolean.parseBoolean(embedded));
 				ctx.setSingleItem(item, items);
 
 				vars.put("Ctx", ctx);
-				Map<String, Object> ud =  Dust.access(MindAccess.Peek, null, DustNetUtils.getSessionData(params), "user");
+				Map<String, Object> ud = Dust.access(MindAccess.Peek, null, DustNetUtils.getSessionData(params), "user");
 				vars.put("User", (null == ud) ? "Guest" : ud.get("entity") + ":" + ud.get("user"));
 				vars.put("Access", params.getOrDefault(DAC_access, DAC_accessPublicService));
+				vars.put("Embedded", String.valueOf(embedded));
 
 				os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
 				((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_UTF8_HTML);
@@ -216,6 +221,37 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts, DustAaa
 				TemplateRuntime.eval(tmpl, vars, os);
 			}
 
+			break;
+		case "graph":
+			if (null != item) {
+				if (!DustUtils.isEqual(SeqCarbonUtils.getType(item), SQC_Type_Product)) {
+					ret = MindStatus.Reject;
+				}
+
+				Set<String> nodes = new TreeSet<String>();
+				Set<String> edges = new TreeSet<String>();
+
+				buildProductGraph(eid, nodes, edges);
+
+				f = templateFiles.get(CFG_processGraph);
+				String tmpl = DustUtilsFile.fileToString(f);
+
+				Map<String, Object> vars = new TreeMap<>();
+
+				vars.put("Nodes", nodes);
+				vars.put("Edges", edges);
+				vars.put("itemId", eid);
+
+				Map<String, Object> ud = Dust.access(MindAccess.Peek, null, DustNetUtils.getSessionData(params), "user");
+				vars.put("User", (null == ud) ? "Guest" : ud.get("entity") + ":" + ud.get("user"));
+				vars.put("Access", params.getOrDefault(DAC_access, DAC_accessPublicService));
+
+				os = Dust.access(MindAccess.Peek, null, params, XDC_targetStream);
+				((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(MEDIATYPE_UTF8_HTML);
+
+				TemplateRuntime.eval(tmpl, vars, os);
+
+			}
 			break;
 		case "csv":
 			Map<String, Map<String, Double>> fp = Dust.access(MindAccess.Peek, null, item, SQC_footprintTotal);
@@ -350,7 +386,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts, DustAaa
 
 	public void collectAttsFromType(String typeId, ArrayList<Map<String, Object>> ret, String delimitText) {
 		Object type = getTypeDef(typeId);
-		
+
 		int sepPos = typeId.indexOf("|");
 		String prefix = (-1 == sepPos) ? "" : typeId.substring(0, sepPos + 1);
 
@@ -426,6 +462,9 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts, DustAaa
 	}
 
 	public Collection<Map<String, Object>> getEntityItems(String entityId, boolean createMissing) {
+		if ( DustUtils.isEmpty(entityId)) {
+			return null;
+		}
 		Collection<Map<String, Object>> ret = entityItems.get(entityId);
 
 		if ((null == ret)) {
@@ -511,7 +550,7 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts, DustAaa
 
 		if ((null != response) && (null != redirect)) {
 			redirect = redirect.replace(':', '/');
-			if ( !DustUtils.isEmpty(postfix)) {
+			if (!DustUtils.isEmpty(postfix)) {
 				redirect = redirect + postfix;
 			}
 			response.sendRedirect("/data/get/" + redirect);
@@ -529,6 +568,58 @@ public class SeqCarbonAgent extends GenAgent implements SeqCarbonConsts, DustAaa
 		}
 
 		return null;
+	}
+
+	public void buildProductGraph(String product, Set<String> nodes, Set<String> edges) {
+		String eid = product.split(XDC_SEP_ID)[0];
+
+		nodes.clear();
+		edges.clear();
+		Set<String> allEdges = new TreeSet<String>();
+
+		for (Map<String, Object> i : getEntityItems(eid, false)) {
+			if (SQC_Type_Product.equals(SeqCarbonUtils.getTypeFromId((String) i.get(XDC_target)))) {
+				switch (SeqCarbonUtils.getType(i)) {
+				case SQC_Type_Job:
+					allEdges.add(DustUtils.buildKey(i, "-", "?", XDC_target, XDC_id));
+					break;
+				case SQC_Type_JobItem:
+					allEdges.add(DustUtils.buildKey(i, "-", "?", XDC_target, SQC_job));
+					break;
+				}
+			}
+		}
+
+		Set<String> newJob = new TreeSet<String>();
+		Stack<String> newProd = new Stack<String>();
+		newProd.add(product);
+		String p;
+
+		while (!newProd.isEmpty()) {
+			p = newProd.pop();
+			nodes.add(p);
+			newJob.clear();
+
+			for (String e : allEdges) {
+				String[] l = e.split("-");
+				if (DustUtils.isEqual(l[0], p)) {
+					if (edges.add(e)) {
+						newJob.add(l[1]);
+						nodes.add(l[1]);
+					}
+				}
+			}
+
+			for (String e : allEdges) {
+				String[] l = e.split("-");
+				if (newJob.contains(l[1])) {
+					p = l[0];
+					if (!nodes.contains(p) && !newProd.contains(p)) {
+						newProd.add(p);
+					}
+				}
+			}
+		}
 	}
 
 }

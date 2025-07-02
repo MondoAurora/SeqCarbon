@@ -1,16 +1,25 @@
 
 table {
-  border:1px solid black;
+	border:1px solid black;
 }
+
 th, td {
 	border:1px solid black;
 	padding: 5px;
 }
 
+li {
+	margin-bottom: 6px;
+}
+
+.emphasis {
+	font-weight: bold;
+}
+
 .button {
-  font: bold 11px Arial;
-  text-decoration: none;
-  background-color: #EEEEEE;
+	font: bold 11px Arial;
+	text-decoration: none;
+	background-color: #EEEEEE;
 	color: #333333;
 	padding: 2px 6px 2px 6px;
 	border-top: 1px solid #CCCCCC;
@@ -20,30 +29,30 @@ th, td {
 }
 
 .accessPublicService {
-  background-color: Khaki;
+	background-color: Khaki;
 }
 
 .accessPublicOrg {
-  background-color: Khaki;
+	background-color: Khaki;
 }
 
 .accessPublicData {
-  background-color: Khaki;
+	background-color: Khaki;
 }
 
 .accessLocal {
-  background-color: LightGreen;
+	background-color: LightGreen;
 }
 
 .accessAdmin {
-  background-color: HotPink;
+	background-color: HotPink;
 }
 
 .accessOwner {
-  background-color: LightSkyBlue;
+	background-color: LightSkyBlue;
 }
 
 .accessTrusted {
-  background-color: LightSalmon;
+	background-color: LightSalmon;
 }
 

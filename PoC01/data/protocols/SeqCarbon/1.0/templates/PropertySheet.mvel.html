@@ -1,10 +1,12 @@
 <html>
 	<head>
-	  <title>SeqCarbon Prototype 1.0 - </title>
+	  <title>SeqCarbon Prototype 1.0 - @{Ctx.getItemHead()} Information</title>
 		<link rel="stylesheet" href="/file/seqCarbon.css"> </link>
 	</head>
 		
 <body>
+	@if{"true".equals(Embedded)} 
+	@else{}
 	<table>
 		<tr>
 			<td rowspan=2><a class="button" href="/">Home</a></td>
@@ -19,12 +21,13 @@
 		<td><b>Dynamic demo </b></td>
 		<td><a href="/data/load">Reset all data</a> </td>
 		<td>Review <a href="/data/get/LabFarm2/Entity/0">LabFarm2</a>, <a href="/data/get/LabMerchant2/Entity/0">LabMerchant2</a>, <a href="/data/get/LabProcessor2/Entity/0">LabProcessor2</a> </td>
-		<td>LabFarm2 <a href="/binary/import/LabFarm2/Binary/3">import</a>, <a href="/data/get/LabFarm2/Entity/0">execute jobs</a>, <a href="/job/calcFootprints/LabFarm2/Product/1000">calculate footprint</a> , 
-			<a href="/xbrl/LabFarm2/Footprint/195" target="_blank">check XBRL</a> </td>
-		<td>LabMerchant2 <a href="/data/get/LabMerchant2/Entity/0">execute jobs</a>, <a href="/job/calcFootprints/LabMerchant2/Product/201">calculate footprint</a> </td>
-		<td>LabProcessor2 <a href="/data/get/LabProcessor2/Entity/0">execute buy job</a></td>
+		<td>LabFarm2 <a href="/binary/import/LabFarm2/Binary/3">import</a>, <a href="/data/get/LabFarm2/Entity/0#refItem_Job">execute jobs</a>, <a href="/job/calcFootprints/LabFarm2/Entity/0#refItem_Footprint">check footprint</a> , 
+			use the XBRL button to generate report.</td>
+		<td>LabMerchant2 <a href="/data/get/LabMerchant2/Entity/0#refItem_Job">execute jobs</a>, <a href="/job/calcFootprints/LabMerchant2/Entity/0#refItem_Footprint">check footprint</a> </td>
+		<td>LabProcessor2 <a href="/data/get/LabProcessor2/Entity/0#refItem_Job">execute buy job</a></td>
 	</tr>
 	</table>
+	@end{}
 	
 	<h1 id="selItem">Selected item</h1>
 

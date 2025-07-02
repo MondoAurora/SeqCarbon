@@ -26,4 +26,8 @@ public interface DustAaaConsts extends DustUtilsConsts, DustStreamConsts {
 	String DAC_accessOwner = "Owner";
 	String DAC_accessTrusted = "Trusted";
 
+	String DAC_publicTypes = "publicTypes";
+	
+	
+
 }

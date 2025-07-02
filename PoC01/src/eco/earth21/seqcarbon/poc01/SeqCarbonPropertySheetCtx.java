@@ -15,6 +15,7 @@ public class SeqCarbonPropertySheetCtx implements SeqCarbonConsts {
 
 	SeqCarbonAgent seqCarbon;
 	Object protocol;
+	boolean embedded;
 
 	Map item;
 	String itemId;
@@ -23,9 +24,10 @@ public class SeqCarbonPropertySheetCtx implements SeqCarbonConsts {
 
 	Map<String, Map<String, Object>> items = new TreeMap<>();
 
-	public SeqCarbonPropertySheetCtx(SeqCarbonAgent seqCarbon) {
+	public SeqCarbonPropertySheetCtx(SeqCarbonAgent seqCarbon, boolean embedded) {
 		this.seqCarbon = seqCarbon;
 		this.protocol = seqCarbon.mainProtocol;
+		this.embedded = embedded;
 	}
 
 	public void setSingleItem(Map item, Collection<Map<String, Object>> allItems) {
@@ -121,11 +123,9 @@ public class SeqCarbonPropertySheetCtx implements SeqCarbonConsts {
 			ret = " <a class=\"button\" href=\"/xbrl/" + path + "\" target=\"_blank\">XBRL -&gt;</a>";
 			ret += " <a class=\"button\" href=\"/data/csv/" + path + "\">CSV -&gt;</a>";
 			break;
-//		case SQC_Type_Job:
-//			if ((boolean) Dust.access(MindAccess.Check, SQC_Planned, i, SQC_jobStatus)) {
-//				ret = " || <a href=\"/job/execute/" + path + "\" target=\"_blank\">Do!</a>";
-//			}
-//			break;
+		case SQC_Type_Product:
+			ret = " <a class=\"button\" href=\"/data/graph/" + path + "\" target=\"_blank\">Graph</a>";
+			break;
 		}
 
 		return ret;
@@ -175,7 +175,7 @@ public class SeqCarbonPropertySheetCtx implements SeqCarbonConsts {
 
 	public String strToHtml(String str) {
 		if (SeqCarbonUtils.isRef(str)) {
-			str = "<a href=\"/data/get/" + str.replace(XDC_SEP_ID, "/") + "\">" + idToString(str) + "</a>";
+			str = "<a href=\"/data/get/" + str.replace(XDC_SEP_ID, "/") + (embedded ? "?embedded=true" : "") + "\">" + idToString(str) + "</a>";
 		}
 
 		return str;

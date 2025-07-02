@@ -9,7 +9,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.file.Files;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import java.util.Collections;
@@ -17,7 +16,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 import java.util.TreeMap;
-import java.util.zip.GZIPInputStream;
 
 import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.HttpsURLConnection;
@@ -29,7 +27,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-import org.apache.commons.compress.utils.IOUtils;
 import org.xml.sax.InputSource;
 
 import eco.earth21.dust.Dust;
@@ -248,10 +245,11 @@ public class DustNetUtils implements DustNetConsts {
 		InputStream is = conn.getInputStream();
 
 		if ("gzip".equals(conn.getContentEncoding())) {
-			try (GZIPInputStream i = new GZIPInputStream(is)) {
-				OutputStream o = Files.newOutputStream(file.toPath());
-				IOUtils.copy(i, o);
-			}
+			DustException.wrap(null, "Add Apache commons compress lib to the classpath");
+//			try (GZIPInputStream i = new GZIPInputStream(is)) {
+//				OutputStream o = Files.newOutputStream(file.toPath());
+//				IOUtils.copy(i, o);
+//			}
 		} else {
 			try (BufferedInputStream in = new BufferedInputStream(is); FileOutputStream fileOutputStream = new FileOutputStream(file)) {
 				byte dataBuffer[] = new byte[1024];

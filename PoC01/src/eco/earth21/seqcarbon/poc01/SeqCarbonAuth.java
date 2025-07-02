@@ -42,8 +42,8 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 		Map<String, Object> sd;
 
 		if ((Boolean) Dust.access(MindAccess.Check, DAC_cmd_check, params, XDC_auth)) {
-			
-			if ( checkAccessNouser(params)) {
+
+			if (checkAccessNouser(params)) {
 				return MindStatus.Pass;
 			}
 
@@ -86,7 +86,7 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 							sd.clear();
 							sd.put(DAC_user, pl);
 							if (DustUtils.isEmpty(url)) {
-								
+
 								url = "/data/get/" + pl.get("entity") + "/Entity/0";
 							}
 							DustNetUtils.redirect(params, url);
@@ -152,24 +152,28 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 	protected boolean checkAccessNouser(Map<String, Object> request) {
 		String cmd = (String) request.get(XDC_command);
 		String[] cc = cmd.split("/");
-		
-		if ( cc.length < 3 ) { 
-			return false;
-		}
-		
-		String eType = cc[cc.length - 2];
-		if ( SQC_Type_Footprint.equals(eType)) {
-			request.put(DAC_access, DAC_accessPublicData);
-			return true;
-		}
-		
-		String eTarget = cc[cc.length - 3];
+
+		String eTarget = (1 < cc.length) ? "json".equals(cc[0]) ? cc[1] : cc[cc.length - 3] : null;
 
 		Map<String, Object> entity = Dust.access(MindAccess.Peek, null, seqCarbon.getEntityItems(eTarget, false), 0);
 
-		if ((null != entity)  && (boolean) Dust.access(MindAccess.Check, "public", entity, "auth", "state")) {
+		if ((null != entity) && (boolean) Dust.access(MindAccess.Check, "public", entity, "auth", "state")) {
 			request.put(DAC_access, DAC_accessPublicOrg);
 			return true;
+		}
+
+		if (cc.length < 3) {
+			return false;
+		}
+
+		Collection<String> pubTypes = (Collection<String>) getConfig().get(DAC_publicTypes);
+
+		if (null != pubTypes) {
+			String eType = "json".equals(cc[0]) ? cc[2] : cc[cc.length - 2];
+			if (pubTypes.contains(eType)) {
+				request.put(DAC_access, DAC_accessPublicData);
+				return true;
+			}
 		}
 
 		return false;
@@ -179,31 +183,31 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 		String ee = (String) user.get("entity");
 		String cmd = (String) request.get(XDC_command);
 
-		if (cmd.contains("/" + ee + "/")) {
-			request.put(DAC_access, DAC_accessLocal);
-			return true;
-		}
-		
-		if ( "load".equals(cmd) ) {
+		if ("load".equals(cmd)) {
 			request.put(DAC_access, DAC_accessAdmin);
 			return "SeqCarbon".equals(ee);
 		}
 
 		String pi = (String) request.get(NET_ATT_SRVCALL_PATHINFO);
-		if ( pi.startsWith("admin")) {
+		if (pi.startsWith("admin")) {
 			request.put(DAC_access, DAC_accessAdmin);
 			return "SeqCarbon".equals(ee);
 		}
 
 		String[] cc = cmd.split("/");
-		String eTarget = cc[cc.length - 3];
+		String eTarget = "json".equals(cc[0]) ? cc[1] : cc[cc.length - 3];
 
 		Map<String, Object> entity = Dust.access(MindAccess.Peek, null, seqCarbon.getEntityItems(eTarget, false), 0);
 
 		if (null == entity) {
 			return false;
 		}
-		
+
+		if (DustUtils.isEqual(eTarget, ee)) {
+			request.put(DAC_access, DAC_accessLocal);
+			return true;
+		}
+
 		Collection<String> trusted = Dust.access(MindAccess.Peek, null, entity, "auth", "trusted");
 		if (null != trusted) {
 			String uid = user.get("entity") + ":" + user.get("user");

@@ -76,16 +76,19 @@
 				{
 					"id": "entity",
 					"type": "select"
-				}
+				},
 				{
 					"id": "user",
 					"type": "text"
-				}
+				},
 				{
 					"id": "password",
 					"type": "password"
 				}
-			]
+			],
+			"publicTypes": [
+				"Footprint"
+			],
 			"devFlags": [
 				"test"
 			]
@@ -94,8 +97,14 @@
 			"javaClass": "eco.earth21.dust.utils.net.httpsrv.DustHttpAgentDirectFile",
 			"path": "web",
 			"alias": {
-				"DustConfig.json" : "DustConfig.json"
-			}
+				"DustConfig.json": "DustConfig.json",
+				"LabFarm2_2024.xlsx": "data/entities/LabFarm2/files/entityUpload/LabFarm2_2024.xlsx",
+				"LabMerchant1.json": "data/entities/LabMerchant1/LabMerchant1.json",
+				"PropertySheet.mvel.html": "data/protocols/SeqCarbon/1.0/templates/PropertySheet.mvel.html",
+				"SeqCarbonProtocol.json": "data/protocols/SeqCarbon/1.0/SeqCarbonProtocol.json",
+				"DewingProtocol.json": "data/protocols/Dewing/1.0/DewingProtocol.json",
+				"DewingTest.job.mvel": "data/protocols/Dewing/1.0/action/DewingTest.job.mvel"
+			},
 			"devFlags": [
 				"test"
 			]
@@ -154,7 +163,8 @@
 			},
 			"mainProtocol": "seqcarbon",
 			"templates": {
-				"propertySheet": "seqcarbon:PropertySheet.mvel.html"
+				"propertySheet": "seqcarbon:PropertySheet.mvel.html",
+				"processGraph": "seqcarbon:ProcessGraph.mvel.html"
 			},
 			"csv": [
 				"Product=target",

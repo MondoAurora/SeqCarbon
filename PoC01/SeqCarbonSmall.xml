@@ -10,7 +10,7 @@
         <jar destfile="${dir.jarfile}/SeqCarbonSmall.jar">
             <manifest>
                 <attribute name="Main-Class" value="eco.earth21.dust.Dust"/>
-                <attribute name="Class-Path" value=". SeqCarbon_lib/jetty-http-9.3.7.v20160115.jar SeqCarbon_lib/jetty-io-9.3.7.v20160115.jar SeqCarbon_lib/jetty-security-9.3.7.v20160115.jar SeqCarbon_lib/jetty-server-9.3.7.v20160115.jar SeqCarbon_lib/jetty-servlet-9.3.7.v20160115.jar SeqCarbon_lib/jetty-util-9.3.7.v20160115.jar SeqCarbon_lib/jetty-webapp-9.3.7.v20160115.jar SeqCarbon_lib/servlet-api-3.1.jar SeqCarbon_lib/json-simple-1.1.1.jar SeqCarbon_lib/mvel2-2.4.15.Final.jar SeqCarbon_lib/commons-compress-1.23.0.jar SeqCarbon_lib/poi-3.14-20160307.jar SeqCarbon_lib/poi-ooxml-3.14-20160307.jar SeqCarbon_lib/poi-ooxml-schemas-3.14-20160307.jar SeqCarbon_lib/xmlbeans-2.6.0.jar"/>
+                <attribute name="Class-Path" value=". SeqCarbon_lib/jetty-http-9.3.7.v20160115.jar SeqCarbon_lib/jetty-io-9.3.7.v20160115.jar SeqCarbon_lib/jetty-security-9.3.7.v20160115.jar SeqCarbon_lib/jetty-server-9.3.7.v20160115.jar SeqCarbon_lib/jetty-servlet-9.3.7.v20160115.jar SeqCarbon_lib/jetty-util-9.3.7.v20160115.jar SeqCarbon_lib/jetty-webapp-9.3.7.v20160115.jar SeqCarbon_lib/servlet-api-3.1.jar SeqCarbon_lib/json-simple-1.1.1.jar SeqCarbon_lib/mvel2-2.4.15.Final.jar SeqCarbon_lib/poi-3.14-20160307.jar SeqCarbon_lib/poi-ooxml-3.14-20160307.jar SeqCarbon_lib/poi-ooxml-schemas-3.14-20160307.jar SeqCarbon_lib/xmlbeans-2.6.0.jar"/>
             </manifest>
             <fileset dir="${dir.jarfile}/bin"/>
         </jar>
@@ -26,7 +26,6 @@
         <copy file="${dir.jarfile}/lib/servlet/servlet-api-3.1.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
         <copy file="${dir.jarfile}/lib/json/json-simple-1.1.1.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
         <copy file="${dir.jarfile}/lib/expr/mvel2-2.4.15.Final.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
-        <copy file="${dir.jarfile}/lib/zip/commons-compress-1.23.0.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
         <copy file="${dir.jarfile}/lib/poi/poi-3.14-20160307.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
         <copy file="${dir.jarfile}/lib/poi/poi-ooxml-3.14-20160307.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>
         <copy file="${dir.jarfile}/lib/poi/poi-ooxml-schemas-3.14-20160307.jar" todir="${dir.jarfile}/SeqCarbon_lib"/>

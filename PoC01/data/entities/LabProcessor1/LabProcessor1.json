@@ -54,6 +54,14 @@
 			"id": "LabProcessor1:JobItem:102"
 		},
 		{
+			"footprintTotal": {
+				"CO2": {
+					"kg": 310.0
+				},
+				"N2O": {
+					"kg": 57.0
+				}
+			},
 			"footprintScope3": {
 				"CO2": {
 					"kg": 310.0

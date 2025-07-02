@@ -22,7 +22,7 @@ public class SeqCarbonUtils implements SeqCarbonConsts {
 	}
 
 	public static String getTypeFromId(String id) {
-		return id.split(XDC_SEP_ID)[1];
+		return (null == id) ? null : id.split(XDC_SEP_ID)[1];
 	}
 
 	public static <RetType> RetType getValue(Object item, String key) {

@@ -1,67 +1,115 @@
 <html>
 	<head>
-	  <title>SeqCarbon Prototype 1.0</title>
+	  <title>SeqCarbon Prototype 1.0 - Architecture</title>
 		<link rel="stylesheet" href="/file/seqCarbon.css"> </link>
 	</head>
     <body>
-			<h1>SeqCarbon Project</h1>
-			<p> Agriculture is our global, critical, direct and most significant interaction with nature.
-			Science shows that changes in agricultural methods can not only significantly reduce our emissions 
-			but also remove CO2 from the atmosphere and put back into the soil from where it was removed by the industrial methods.
-			However, many example show that fraudulent actors can distort any benevolent projects and erode general trust 
-			without fully transparent data management.</p>
+			<h1>SeqCarbon - Demo</h1>
 
-			<p><a href="https://dewinggrain.co.uk/meet-the-team/" target="_blank">Josh Dewing</a> 
-			from <a href="https://dewinggroup.co.uk/" target="_blank">Dewing Grain</a>
-			organised a catalyst group from their partners to start detailed agricultural data collection. 
-			In 2025 they joined forces with <a href="https://www.uea.ac.uk/" target="_blank">University of East Anglia</a> 
-			and started SeqCarbon project, involving 
-			<a href="https://research-portal.uea.ac.uk/en/persons/denis-lima-e-alves" target="_blank">Denis Lima e Alves</a> (project manager), 
-			<a href="https://research-portal.uea.ac.uk/en/persons/brian-reid" target="_blank">Brian Reid</a> and 
-			<a href="https://research-portal.uea.ac.uk/en/persons/sam-keenor" target="_blank">Sam Keenor</a> 
-			(soil scientists, carbon sequestration experts).</p>
-
-			<p>The project focuses on core data collection and management with both strategic and short-term goals:
-				<ol>
-				<li>Understand the motivations of the different players, from the small farmers to multinational food production companies, 
-					national / global regulators (official ESG reporting) and experts.</li>
-				<li>Design a fundamental architecture for a reliable, auditable core data collection from all agricultural activities, 
-					and transparent indicator calculation / transfer both along the supply network and towards external entities.</li>
-				<li>Build a “proof-of-concept” prototype, a partial implementation of the architecture that fulfils an actual need 
-					in a way that the related parties can accept.  That is, calculate selected indicators (like CO2 equivalent emission) 
-					for a product delivered to a buyer by combining the action data collected at the farm with emission factors 
-					assigned to the used fuel, fertiliser, etc.</li>
-				</ol>
-			</p>
-			<h1>Prototype</h1>
-			<p>The current prototype is designed and created by <a href="https://www.linkedin.com/in/lorand-kedves/" target="_blank">Lorand Kedves</a>
-				(IT research engineer at <a href="https://admissions.sze.hu/welcome" target="_blank"> Szechenyi Istvan University</a>) 
-				as a volunteer contributor, after an initial investigation in 6 weeks (3 sprints).</p>
-				<ul>
-					<li>Sprint 1 - Analysis and design</li>
-					<li>Sprint 2 - Static process flow modeling</li>
-					<li>Sprint 3 - Dynamic Job execution, footprint calculation</li>
-				</ul></p>
-
-			<h1>Demo</h1>
+			<p>Agriculture is a fundamental and global human operation, unfortunately its current form focuses on financial profitability, not sustainability. 
+				The first step of changing this is reliable and viable data collection. This is a complex task: our models are partial and should improve along 
+				the process of data collection and evaluation, while different actors with different motivations already use the system.</p>
+			<p>This prototype demonstrates a working approach to this data collection, local footprint calculation and communication over the value chain. 
+				If this is your first time here, please <a href="architecture.html">familiarise yourself with the system architecture</a>, then follow the links on this page to the <a href="#static">Static</a>, 
+				<a href="#static">Dynamic</a> and <a href="#static">Technical</a> sections of the demo.</p>
+			<p>As you will see, all pages have the same structure:</p>
+			<ul>
+			<li>A navigation / access control information in a top bar.</li>
+			<li>The property sheet and QR code of the selected item appears in the middle.</li>
+			<li>All data items related to the selected one appear below in data grids grouped by their type.</li>
+			<li>All item references appear as a link, you can click on them to navigate to a new page displaying that in the same structure.</li>
+			</ul>
+			<p>Please be aware that this is a public portal and you may not be the only one interacting with the Dynamic part, the data may change due to someone else’s activity.</p>
+			<p>You can <a href="/data/load">reload all data</a> to return to the original state (login with "SeqCarbon"" entity, "trusted" user).</p>
 			
-			<table>
-				<tr>
-					<td><b>Static demo </b></td>
-					<td><a href="/data/get/LabFarm1/Entity/0">LabFarm1</a> </td>
-					<td><a href="/data/get/LabMerchant1/Entity/0">LabMerchant1</a> </td>
-					<td><a href="/data/get/LabProcessor1/Entity/0">LabProcessor1</a> </td>
-				</tr>
-			<tr>
-				<td><b>Dynamic demo </b></td>
-				<td><a href="/data/load">Reset all data</a> </td>
-				<td>Review <a href="/data/get/LabFarm2/Entity/0">LabFarm2</a>, <a href="/data/get/LabMerchant2/Entity/0">LabMerchant2</a>, <a href="/data/get/LabProcessor2/Entity/0">LabProcessor2</a> </td>
-				<td>LabFarm2 <a href="/binary/import/LabFarm2/Binary/3">import</a>, <a href="/data/get/LabFarm2/Entity/0">execute jobs</a>, <a href="/job/calcFootprints/LabFarm2/Product/1000">calculate footprint</a> , 
-					<a href="/xbrl/LabFarm2/Footprint/195" target="_blank">check XBRL</a> </td>
-				<td>LabMerchant2 <a href="/data/get/LabMerchant2/Entity/0">execute jobs</a>, <a href="/job/calcFootprints/LabMerchant2/Product/201">calculate footprint</a> </td>
-				<td>LabProcessor2 <a href="/data/get/LabProcessor2/Entity/0">execute buy job</a></td>
-			</tr>
-			</table>
-
+			<h2 id="static">Static Demo</h2>
+			<p>This first section was used to verify the technical components and some of the core architecture concepts in a “snapshot”. 
+				The values are calculated manually, there is no UsedResource collection, only Assets, Jobs, Products and Footprints.</p>
+				<p>However, you can see the activities of its three entities:</p>
+				<ul>
+					<li><a href="/data/get/LabFarm1/Entity/0">LabFarm1</a> that produced Products with a given Footprint and sells them.</li>
+					<li><a href="/data/get/LabMerchant1/Entity/0">LabMerchant1</a> who executed the generic <a href="/data/get/LabMerchant1/Entity/0#refItem_Job">Buy, Merge, Split and Sell jobs</a>, 
+						thus demonstrates the <a href="/data/get/LabMerchant1/Entity/0#refItem_Product">Product lifecycle</a> 
+						and <a href="/data/get/LabMerchant1/Entity/0#refItem_Footprint">Footprint split/merge actions</a>.
+						The top line of the Product property sheet contains a <a href="/data/graph/LabMerchant1/Product/16">Graph button</a> that displays the lifecycle of the product in a new tab.</li>
+					<li><a href="/data/get/LabProcessor1/Entity/0">LabProcessor1</a> buys one product from LabMerchant1, transfers the Total Footprint of the 
+						incoming product to the <a href="/data/get/LabProcessor1/Footprint/200">Scope3 and Total Footprint</a> of the 
+						local <a href="/data/get/LabProcessor1/Product/100">Product item</a>.</li>
+				</ul>
+				
+				<h2 id="dynamic">Dynamic Demo</h2>
+				<p>The dynamic part has access control, but for your convenience, the login page is pre-loaded with the test user and its password. 
+					You only should check the Entity and click Login. If you want to check all Entities without security issues, please select the 
+					SeqCarbon entity and use the “trusted” user with the same password. The three entities are similar
+					(<a href="/data/get/LabFarm2/Entity/0">LabFarm2</a>, <a href="/data/get/LabMerchant2/Entity/0">LabMerchant2</a>, 
+					<a href="/data/get/LabProcessor2/Entity/0">LabProcessor2</a>), but you should complete actions here.</p>
+				<ol>
+					<li><a href="/data/get/LabFarm2/Entity/0">LabFarm2</a> is an empty placeholder, but the demo contains 
+						the <a href="/file/LabFarm2_2024.xlsx">LabFarm2_2024.xlsx</a> file with a complete configuration.</li>
+					<li>Use <a href="/binary/import/LabFarm2/Binary/3">this import link</a> to load the content of the file, 
+						then check the <a href="/data/get/LabFarm2/Entity/0">LabFarm2</a> page again, you will see all items loaded.</li>
+					<li>Scroll down to the <a href="/data/get/LabFarm2/Entity/0#refItem_Job">Job list</a>, where initially all Jobs are in Planned state, 
+						and you have an Execute button. Clicking it executes the selected one together with all the previous ones in date order, 
+						they modify various data items and switch to Done state, the Execute button disappears.</li>
+					<li>The first two Buy Jobs fill the <a href="/data/get/LabFarm2/Entity/0#refItem_StockMaterial">StockMaterial inventory</a>, 
+						the next ones prepare the <a href="/data/get/LabFarm2/Entity/0#refItem_Parcel">Parcel</a>, 
+						Sowing creates the Plantation, further Cultivation Jobs treat it with StockMaterials, Harvesting creates the Crop and Straw Products, etc. 
+						You can execute the Jobs in blocks or go down and execute the last Sell job to see all changes at once.</li>
+					<li>While executing the Jobs, you can follow the <a href="/data/get/LabFarm2/Entity/0#refItem_UsedResources">UsedResources collection</a> growing for the target items.</li>
+					<ol>	
+						<li>First everything is added to the Parcel.</li>
+						<li>Sowing creates the Plantation that inherits the collection from the Parcel and after this, it starts growing.</li>
+						<li>Harvesting creates the Crop Product that inherits its attributes and resource collection from the Plantation.</li>
+					</ol>
+					<li>Then you can switch to <a href="/data/get/LabMerchant2/Entity/0">LabMerchant2</a>, and follow a similar roadmap, 
+						here you can see how <a href="/data/get/LabMerchant2/Entity/0#refItem_Job">various local Jobs</a> work with 
+						<a href="/data/get/LabMerchant2/Entity/0#refItem_UsedResources">UsedResources</a>, 
+						<a href="/data/get/LabMerchant2/Entity/0#refItem_Footprint">Total and Scope3 Footprint</a> (updated after executing Sell). 
+						You will also see some “Test” Jobs that simulate some taking some locally defined measurements by creating 
+						<a href="/data/get/LabMerchant2/Entity/0#refItem_ExtItem">ExtItem instances</a> filled with random values. 
+						After you executed the Sell Job, you can switch to 
+						<a href="/data/get/LabProcessor2/Entity/0">LabProcessor2</a> and execute Buy to see the 
+						<a href="/data/get/LabProcessor2/Product/100">Product</a> data loaded from the source at LabMerchant2.</li>
+					<li>The top line of the Footprint property sheet contains an XBRL button that generates an XBRL instance 
+						following the VSME standard. This could be the primary form of sending Footprint information to an external buyer, 
+						utilising the extensible nature and the mature infrastructure behind the established XBRL standard. 
+						However, you can also save a CSV export of the same data to demonstrate that 
+						the system can fulfil other requirements as well.</li>
+				</ol>
+			<h2 id="technical">Technical Notes</h2>
+			<ul>
+				<li>The persistent store is a simple JSON file for each entity, e.g. this is <a href="/file/LabMerchant1.json">LabMerchant1</a>.
+				This works without any database module in any environment, allows flexible meta structure and general queries.					</li>
+				<li>You can peek into the system knowledge base by the general "json" service: /data/json/&lt;Entity&gt;[/&lt;Type&gt;[/&lt;ID&gt;]]. 
+				Check all items of LabFarm2 here: <a href="/data/json/LabFarm2">/data/json/LabFarm2</a> (before and after the Excel import), 
+				or <a href="/data/json/LabMerchant1/Job">/data/json/LabMerchant1/Job</a> for all jobs in LabMerchant1.</li>
+				<li>Accessing data mostly follows configuration, the top right shows why you can see the data item. 
+					<ul>
+						<li>The "auth" state of <a href="/data/json/LabFarm1/Entity/0">/data/json/LabFarm1/Entity/0</a> is public, so visible without login.</li>
+						<li>The Footprint type is on the pubTypes list of the auth agent in <a href="/file/DustConfig.json">DustConfig.json</a> 
+							, therefore all Footprint items are visible without login.</li>
+						<li>The "trusted" user of SeqCarbon entity can see all <a href="/data/json/LabFarm2/Entity/0">LabFarm2</a>,
+							<a href="/data/json/LabMerchant2/Entity/0">LabMerchant2</a> and <a href="/data/json/LabProcessor2/Entity/0">LabProcessor2</a> 
+							data because "SeqCarbon:trusted" is on their trusted list.</li>
+					</ul>					
+					The test user of LabProcessor2 can see the property sheet of <a href="/data/get/LabMerchant2/Product/201">LabMerchant2:Product:201</a>
+					because LabProcessor2 bought that Product, but all other items are denied. This is checked by an algorithm.
+				<li>The prototype user interfaces are generated HTMLs, without any framework, using the MVEL engine with the 
+					<a href="/file/PropertySheet.mvel.html">PropertySheet.mvel.html</a> template. For "fat clients", the plan is to improve the 
+					direct data access and provide a full JSON:API interface.</li>
+				<li>The primary metadata description is in "protocol" configurations. The SeqCarbon system relies on the 
+					<a href="/file/SeqCarbonProtocol.json">SeqCarbonProtocol.json</a> that defines all attributes, types, etc. that its algorithms require.
+					Other parties can provide their own protocols like <a href="/file/DewingProtocol.json">DewingProtocol.json</a> and add their
+					algorithms, like  <a href="/file/DewingTest.job.mvel">DewingTest.job.mvel</a> calculates all values for the specified test type.</li>
+				<li>This is 4400 lines of code "plain old Java" application, the single .jar version is 13MB, without the referred libraries 182kB.
+					The referred Java libraries are: 
+					<a href="http://mvel.documentnode.com/" target="blank">MVEL script and template engine</a>, 
+					<a href="https://code.google.com/archive/p/json-simple/" target="blank">json-simple</a>, 
+					<a href="https://jetty.org" target="blank">Eclipse Jetty server</a>, 
+					<a href="https://poi.apache.org/" target="blank">Apache POI</a> for Excel handling, 
+					<a href="https://www.nayuki.io/page/fast-qr-code-generator-library" target="blank">Nayuki fast QR generator</a>.
+					The process graph GUI uses the <a href="https://visjs.org/" target="blank">vis.js library</a> community edition.
+				</li>
+			</ul>
     </body>
 </html>
