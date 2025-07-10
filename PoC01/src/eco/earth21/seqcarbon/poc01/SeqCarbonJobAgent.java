@@ -57,8 +57,8 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 					String key = e.getKey();
 					if (SQC_Type_StockMaterial.equals(type)) {
 						Map<String, Object> st = seqCarbon.findByData(entityId, SQC_Type_StockMaterial, sti, false);
-						
-						if ( null == st ) {
+
+						if (null == st) {
 							continue;
 						}
 						sti.put("extId", key);
@@ -83,15 +83,15 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 
 			for (Map<String, Object> i : prodResources) {
 				Map<String, Object> r = (Map) i.get("resource");
-				if ( null == r ) {
+				if (null == r) {
 					continue;
 				}
 
 				String tid = (String) i.get(XDC_target);
-				
+
 				Map<String, Map> fp3 = Dust.access(MindAccess.Peek, null, seqCarbon.getCalcInfo(tid, SQC_Type_Footprint, false), SQC_footprintScope3);
-				
-				Map<String, Map> calcEmission =  ( null == fp3 ) ? new TreeMap<>() : SeqCarbonUtils.clone(fp3);
+
+				Map<String, Map> calcEmission = (null == fp3) ? new TreeMap<>() : SeqCarbonUtils.clone(fp3);
 
 				for (Map.Entry<String, Object> e1 : r.entrySet()) {
 					String type = e1.getKey();
@@ -137,7 +137,7 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 				}
 			}
 		}
-		
+
 		void executeJobs() throws Exception {
 			for (Map<String, Object> j : jobs) {
 				if (SQC_Planned.equals(j.get(SQC_jobStatus))) {
@@ -201,22 +201,23 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 									Map mfp = SeqCarbonUtils.clone(scope3FP);
 									SeqCarbonUtils.applyRatio(mfp, ratio);
 									s3FPOut.put(SQC_footprintScope3, mfp);
+									s3FPOut.put(SQC_footprintTotal, SeqCarbonUtils.clone(mfp));
 								}
 							}
 						}
 					}
-					
+
 					String jobAction = seqCarbon.optGetJobAction(jt);
-					
-					if ( null != jobAction ) {
+
+					if (null != jobAction) {
 						Dust.log(EventLevel.Trace, "Executing configured action", jobAction);
 						SeqCarbonJobCtx jCtx = new SeqCarbonJobCtx(seqCarbon, entityId);
-						
+
 						jCtx.data.put(XDC_target, jobTarget);
 						jCtx.data.put(SQC_job, j);
 						jCtx.data.put("JobItems", ji);
 						Object result = DustExprMvelUtils.eval(jobAction, jCtx.data);
-						
+
 						Dust.log(EventLevel.Trace, "Result", result);
 					}
 
@@ -252,7 +253,7 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 						if (null != ta) {
 							jobTarget.put("facility", ta);
 						}
-						if ( (null != jobTarget) && SQC_Type_Product.equals(SeqCarbonUtils.getType(jobTarget))) {
+						if ((null != jobTarget) && SQC_Type_Product.equals(SeqCarbonUtils.getType(jobTarget))) {
 							jobTarget.put(SQC_startJob, jobId);
 						}
 						break;
@@ -327,7 +328,7 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 							if (null != ta1) {
 								m.put("facility", ta1);
 							}
-							if ( SQC_Type_Product.equals(m.get(XDC_type))) {
+							if (SQC_Type_Product.equals(SeqCarbonUtils.getType(miId))) {
 								m.put(SQC_startJob, jobId);
 							}
 
@@ -337,17 +338,16 @@ public class SeqCarbonJobAgent extends GenAgent implements SeqCarbonConsts {
 							m = DustUtils.safeGet(m, SQC_amount, SORTEDMAP_CREATOR);
 							SeqCarbonUtils.mergeAmount(m, amount, 1.0);
 
-							m = seqCarbon.getCalcInfo(miId, SQC_Type_Footprint, false);
-							if (null != m) {
-								Map fpTarget = seqCarbon.getCalcInfo(jobTargetId, SQC_Type_Footprint, true);
-								SeqCarbonUtils.clone(m, fpTarget, SQC_footprintTotal, SQC_footprintScope3);
-							}
-						}
-						
-						if ( SQC_Type_Product.equals(jobTarget.get(XDC_type))) {
-							jobTarget.put(SQC_endJob, jobId);
+//							m = seqCarbon.getCalcInfo(miId, SQC_Type_Footprint, false);
+//							if (null != m) {
+//								Map fpTarget = seqCarbon.getCalcInfo(jobTargetId, SQC_Type_Footprint, true);
+//								SeqCarbonUtils.clone(m, fpTarget, SQC_footprintTotal, SQC_footprintScope3);
+//							}
 						}
 
+						if (SQC_Type_Product.equals(SeqCarbonUtils.getType(jobTargetId))) {
+							jobTarget.put(SQC_endJob, jobId);
+						}
 
 						break;
 					case "Merge":

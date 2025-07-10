@@ -141,8 +141,9 @@ public class SeqCarbonAuth extends DustAaaAgent implements SeqCarbonConsts {
 
 				OutputStream os = DustNetUtils.getOutStream(params, XDC_targetStream, MEDIATYPE_UTF8_HTML);
 
-				TemplateRuntime.eval(template, vars, os);
-
+				if (null != os) {
+					TemplateRuntime.eval(template, vars, os);
+				}
 			}
 		}
 		return ret;

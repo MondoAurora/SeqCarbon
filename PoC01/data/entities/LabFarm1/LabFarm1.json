@@ -32,6 +32,7 @@
 		},
 		{
 			"productType": "Crop",
+			"startJob": "LabFarm1:Job:301",
 			"endJob": "LabFarm1:Job:101",
 			"amount": {
 				"ton": 90.72
@@ -60,6 +61,7 @@
 		},
 		{
 			"productType": "Crop",
+			"startJob": "LabFarm1:Job:304",
 			"endJob": "LabFarm1:Job:104",
 			"amount": {
 				"ton": 20.0
@@ -115,6 +117,20 @@
 				"seqcarbon": "SeqCarbon/1.0"
 			},
 			"target": "LabFarm1:Product:103"
+		},
+		{
+			"jobType": "Harvest",
+			"target": "LabFarm1:Product:100",
+			"jobStatus": "Done",
+			"date": "2025-02-06T06:45:12Z",
+			"id": "LabFarm1:Job:301"
+		},
+		{
+			"jobType": "Harvest",
+			"target": "LabFarm1:Product:102",
+			"jobStatus": "Done",
+			"date": "2025-02-10T06:45:12Z",
+			"id": "LabFarm1:Job:304"
 		}
 	]
 }

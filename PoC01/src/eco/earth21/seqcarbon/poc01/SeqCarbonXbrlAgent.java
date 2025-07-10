@@ -78,7 +78,8 @@ public class SeqCarbonXbrlAgent extends GenAgent implements SeqCarbonConsts {
 		}
 
 		eRef.put(SQC_startJob, getDate(target, SQC_startJob));
-		eRef.put(SQC_endJob, getDate(target, SQC_endJob));
+		String ed = getDate(target, SQC_endJob);
+		eRef.put(SQC_endJob, DustUtils.isEmpty(ed) ? DustUtils.strDate() : ed);
 
 
 		String nsXbrli = Dust.access(MindAccess.Peek, null, def, "nsXbrli") + ":";

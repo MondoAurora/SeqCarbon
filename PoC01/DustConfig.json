@@ -103,7 +103,10 @@
 				"PropertySheet.mvel.html": "data/protocols/SeqCarbon/1.0/templates/PropertySheet.mvel.html",
 				"SeqCarbonProtocol.json": "data/protocols/SeqCarbon/1.0/SeqCarbonProtocol.json",
 				"DewingProtocol.json": "data/protocols/Dewing/1.0/DewingProtocol.json",
-				"DewingTest.job.mvel": "data/protocols/Dewing/1.0/action/DewingTest.job.mvel"
+				"DewingTest.job.mvel": "data/protocols/Dewing/1.0/action/DewingTest.job.mvel",
+				"SeqCarbon_Vision.pdf": "data/doc/SeqCarbon_Vision_20250129.pdf",
+				"SeqCarbon_Analysis.pdf": "data/doc/SeqCarbon_Analysis_20250630.pdf",
+				"SeqCarbon_Architecture.pdf": "data/doc/SeqCarbon_Architecture_20250630.pdf"
 			},
 			"devFlags": [
 				"test"

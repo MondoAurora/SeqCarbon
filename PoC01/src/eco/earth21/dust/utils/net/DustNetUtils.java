@@ -262,7 +262,11 @@ public class DustNetUtils implements DustNetConsts {
 	}
 
 	public static OutputStream getOutStream(Map<String, Object> params, String streamKey, String contentType) {
-		((HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE)).setContentType(contentType);
+		HttpServletResponse resp = (HttpServletResponse) Dust.access(MindAccess.Peek, null, params, NET_ATT_SRVCALL_RESPONSE);
+		if ( null == resp ) {
+			return null;
+		}
+		resp.setContentType(contentType);
 		OutputStream os = Dust.access(MindAccess.Peek, null, params, streamKey);
 		return os;
 	}

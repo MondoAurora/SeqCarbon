@@ -164,7 +164,7 @@
 		{
 			"job": "LabMerchant2:Job:140",
 			"jobItemType": "Target",
-			"target": "LabProcessor2:Entity:0",
+			"target": "LabProcessor2:Product:100",
 			"id": "LabMerchant2:JobItem:141"
 		},
 		{

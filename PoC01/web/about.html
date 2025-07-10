@@ -1,16 +1,23 @@
 <html>
 	<head>
-	  <title>SeqCarbon Prototype 1.0</title>
+	  <title>SeqCarbon Prototype 1.0 - About</title>
 		<link rel="stylesheet" href="/file/seqCarbon.css"> </link>
 	</head>
     <body>
 			<h1>SeqCarbon Project</h1>
 			<p> Agriculture is our global, critical, direct and most significant interaction with nature.
 			Science shows that changes in agricultural methods can not only significantly reduce our emissions 
-			but also remove CO2 from the atmosphere and put back into the soil from where it was removed by the industrial methods.
-			However, many example show that fraudulent actors can distort any benevolent projects and erode general trust 
-			without fully transparent data management.</p>
-
+			but also remove CO2 from the atmosphere and put back into the soil from where it was removed by the industrial methods.</p>
+			
+			<div width="100%" align="center" >
+				<iframe width="560" height="315" src="https://www.youtube.com/embed/nZMJjTkbhYc?start=790" title="YouTube video player" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+			</div>
+			
+			<p>However, many example show that fraudulent actors can distort any benevolent projects and erode general trust 
+			without fully transparent data management. This is the strategic goal of SeqCarbon project while serving 
+			actual needs of farmers (to reduce their administrative burden) and processors who must decrease their emissions
+			but without such data colletcion they cannot influence how they are produced (and that is often ~80% of the total emission).</p>
+						
 			<p><a href="https://dewinggrain.co.uk/meet-the-team/" target="_blank">Josh Dewing</a> 
 			from <a href="https://dewinggroup.co.uk/" target="_blank">Dewing Grain</a>
 			organised a catalyst group from their partners to start detailed agricultural data collection. 
@@ -34,34 +41,15 @@
 				</ol>
 			</p>
 			<h1>Prototype</h1>
-			<p>The current prototype is designed and created by <a href="https://www.linkedin.com/in/lorand-kedves/" target="_blank">Lorand Kedves</a>
-				(IT research engineer at <a href="https://admissions.sze.hu/welcome" target="_blank"> Szechenyi Istvan University</a>) 
-				as a volunteer contributor, after an initial investigation in 6 weeks (3 sprints).</p>
-				<ul>
-					<li>Sprint 1 - Analysis and design</li>
-					<li>Sprint 2 - Static process flow modeling</li>
-					<li>Sprint 3 - Dynamic Job execution, footprint calculation</li>
-				</ul></p>
+			<p>The current prototype is designed and created by <a href="https://www.linkedin.com/in/lorand-kedves/" target="_blank">Lorand Kedves</a>.
+				When first learned about the project, wrote <a href="/file/SeqCarbon_Vision.pdf" download> a vision document</a>.
+				The prototype took 3 sprints (6 weeks, one person, no fancy tools). 
+				The first week of sprint 1 spent on <a href="/file/SeqCarbon_Analysis.pdf" download>finalising the analysis</a> of the environment and data structures,
+				the second week on <a href="/file/SeqCarbon_Architecture.pdf" download>the detailed system specification</a>.   
+				The second sprint result was <a href="/index.html#static">the static demo</a>, 
+				the last sprint gave <a href="/index.html#dynamic">the dynamic demo</a>.
+			</p>
 
-			<h1>Demo</h1>
-			
-			<table>
-				<tr>
-					<td><b>Static demo </b></td>
-					<td><a href="/data/get/LabFarm1/Entity/0">LabFarm1</a> </td>
-					<td><a href="/data/get/LabMerchant1/Entity/0">LabMerchant1</a> </td>
-					<td><a href="/data/get/LabProcessor1/Entity/0">LabProcessor1</a> </td>
-				</tr>
-			<tr>
-				<td><b>Dynamic demo </b></td>
-				<td><a href="/data/load">Reset all data</a> </td>
-				<td>Review <a href="/data/get/LabFarm2/Entity/0">LabFarm2</a>, <a href="/data/get/LabMerchant2/Entity/0">LabMerchant2</a>, <a href="/data/get/LabProcessor2/Entity/0">LabProcessor2</a> </td>
-				<td>LabFarm2 <a href="/binary/import/LabFarm2/Binary/3">import</a>, <a href="/data/get/LabFarm2/Entity/0">execute jobs</a>, <a href="/job/calcFootprints/LabFarm2/Product/1000">calculate footprint</a> , 
-					<a href="/xbrl/LabFarm2/Footprint/195" target="_blank">check XBRL</a> </td>
-				<td>LabMerchant2 <a href="/data/get/LabMerchant2/Entity/0">execute jobs</a>, <a href="/job/calcFootprints/LabMerchant2/Product/201">calculate footprint</a> </td>
-				<td>LabProcessor2 <a href="/data/get/LabProcessor2/Entity/0">execute buy job</a></td>
-			</tr>
-			</table>
-
+				<p align="center"><a class="button" href="/">Home</a>
     </body>
 </html>
